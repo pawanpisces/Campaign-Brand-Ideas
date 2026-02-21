@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holi Ride — Royal Enfield Color Customizer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --card: #141414;
+    --border: #1e1e1e;
+    --accent: #ff4500;
+    --gold: #f5a623;
+    --text: #ffffff;
+    --muted: #888;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; overflow-x: hidden; }
+
+  /* ── HEADER ── */
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 40px; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,10,10,0.96); backdrop-filter: blur(12px);
+  }
+  .logo { font-family: 'Bebas Neue'; font-size: 26px; letter-spacing: 4px; color: var(--accent); }
+  .festival-pill {
+    font-family: 'Bebas Neue'; font-size: 18px; letter-spacing: 2px;
+    background: linear-gradient(90deg,#ff6b35,#e91e8c,#9c27b0,#2196f3,#4caf50);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .date-tag { font-size: 12px; color: var(--muted); }
+
+  /* ── HERO ── */
+  .hero { text-align: center; padding: 48px 20px 24px; }
+  .hero h1 { font-family: 'Bebas Neue'; font-size: clamp(52px,9vw,96px); line-height: 0.9; letter-spacing: 5px; }
+  .hero h1 .c1 { color: #e91e8c; } .hero h1 .c2 { color: #ff6b35; } .hero h1 .c3 { color: #2196f3; }
+  .hero p { margin-top: 14px; color: var(--muted); font-size: 15px; max-width: 420px; margin-inline: auto; line-height: 1.6; }
+
+  /* ── WORKSPACE ── */
+  .workspace {
+    display: grid; grid-template-columns: 1fr 300px; gap: 24px;
+    padding: 24px 40px 60px; max-width: 1160px; margin: 0 auto;
+  }
+
+  /* ── BIKE AREA ── */
+  .bike-area {
+    background: var(--card); border-radius: 20px; border: 1px solid var(--border);
+    min-height: 420px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    cursor: crosshair;
+  }
+  .bike-area::after {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 90%, rgba(255,69,0,0.07), transparent 65%);
+    pointer-events: none;
+  }
+  #bikeCanvas { width: 92%; max-width: 560px; position: relative; z-index: 2;
+    filter: drop-shadow(0 16px 48px rgba(0,0,0,0.9)); transition: filter 0.4s; }
+
+  .splash-layer { position: absolute; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+  .blob { position: absolute; border-radius: 50%; pointer-events: none;
+    animation: blobPop 1.4s ease-out forwards; }
+  @keyframes blobPop {
+    0%   { transform: scale(0) rotate(0deg); opacity: 1; }
+    50%  { opacity: 0.8; }
+    100% { transform: scale(5) rotate(45deg); opacity: 0; }
+  }
+
+  .hint-bar {
+    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+    background: rgba(0,0,0,0.75); border: 1px solid #2a2a2a;
+    border-radius: 24px; padding: 7px 18px; font-size: 12px; color: #666;
+    pointer-events: none; white-space: nowrap; transition: opacity 0.5s;
+  }
+
+  /* ── PANEL ── */
+  .panel { display: flex; flex-direction: column; gap: 16px; }
+
+  .pcard { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+  .pcard-title { font-family: 'Bebas Neue'; font-size: 17px; letter-spacing: 2px; color: #ccc; margin-bottom: 14px; }
+
+  /* Color swatches */
+  .swatches { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+  .swatch {
+    aspect-ratio: 1; border-radius: 50%; cursor: pointer;
+    border: 3px solid transparent; transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+  }
+  .swatch:hover { transform: scale(1.18); }
+  .swatch.active { border-color: #fff; box-shadow: 0 0 14px currentColor; transform: scale(1.22); }
+
+  /* Parts */
+  .parts { display: flex; flex-direction: column; gap: 7px; }
+  .pbtn {
+    background: #1e1e1e; border: 1px solid #2a2a2a; color: #aaa;
+    padding: 9px 13px; border-radius: 9px; cursor: pointer;
+    font-family: 'DM Sans'; font-size: 13px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .pbtn:hover { background: #222; }
+  .pbtn.active { border-color: var(--accent); color: #fff; }
+  .pdot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #333; transition: background 0.3s; }
+
+  /* Progress */
+  .prog-wrap { margin-top: 14px; }
+  .prog-labels { display: flex; justify-content: space-between; font-size: 11px; color: #555; margin-bottom: 5px; }
+  .prog-track { height: 5px; background: #1e1e1e; border-radius: 99px; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; border-radius: 99px; transition: width 0.5s;
+    background: linear-gradient(90deg,#ff6b35,#e91e8c,#9c27b0); }
+
+  /* Throw button */
+  .throw-btn {
+    width: 100%; padding: 14px; border: none; border-radius: 11px; cursor: pointer;
+    font-family: 'Bebas Neue'; font-size: 20px; letter-spacing: 3px; color: #fff;
+    background: linear-gradient(135deg,#ff6b35,#e91e8c,#9c27b0,#2196f3);
+    background-size: 200%; transition: background-position 0.4s, transform 0.1s;
+  }
+  .throw-btn:hover { background-position: right; }
+  .throw-btn:active { transform: scale(0.97); }
+
+  .counter-line { text-align: center; font-size: 12px; color: #555; margin-top: 8px; }
+  .counter-line .cnt { color: var(--gold); font-weight: 700; font-size: 16px; }
+
+  /* Progress dots row */
+  .dot-track { display: flex; gap: 6px; justify-content: center; margin-top: 6px; }
+  .dot-step { width: 28px; height: 6px; border-radius: 3px; background: #222; transition: background 0.3s; }
+  .dot-step.done { background: linear-gradient(90deg,#e91e8c,#9c27b0); }
+
+  /* Reward */
+  .reward-box {
+    background: linear-gradient(135deg,#1a0f00,#2a1800);
+    border: 1px solid var(--gold); border-radius: 14px; padding: 20px;
+    text-align: center; display: none;
+  }
+  .reward-box.show { display: block; animation: popUp 0.45s cubic-bezier(0.34,1.56,0.64,1); }
+  @keyframes popUp { from { transform: scale(0.75); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .reward-icon { font-size: 36px; margin-bottom: 8px; }
+  .reward-title { font-family: 'Bebas Neue'; font-size: 20px; color: var(--gold); letter-spacing: 2px; }
+  .reward-sub { font-size: 12px; color: #aaa; margin-top: 4px; line-height: 1.5; }
+  .coupon {
+    background: #0a0a0a; border: 1px dashed var(--gold); border-radius: 8px;
+    padding: 9px 14px; font-family: monospace; font-size: 17px;
+    color: var(--gold); letter-spacing: 4px; margin-top: 10px;
+    cursor: pointer; user-select: all; title: "Click to copy";
+  }
+  .validity { font-size: 11px; color: #555; margin-top: 6px; }
+
+  @media (max-width: 720px) {
+    .workspace { grid-template-columns: 1fr; padding: 16px 16px 40px; }
+    header { padding: 14px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Royal Enfield</div>
+  <div class="festival-pill">🎨 HOLI SPECIAL</div>
+  <div class="date-tag">4 March 2025</div>
+</header>
+
+<div class="hero">
+  <h1><span class="c1">PAINT</span><br><span class="c2">YOUR</span><br><span class="c3">RIDE</span></h1>
+  <p>This Holi, splash festival colors on your Royal Enfield. Paint every part — throw Holi 5 times — unlock an exclusive accessories discount.</p>
+</div>
+
+<div class="workspace">
+
+  <!-- BIKE DISPLAY -->
+  <div class="bike-area" id="bikeArea">
+    <div class="splash-layer" id="splashLayer"></div>
+    <svg id="bikeCanvas" viewBox="0 0 600 290" xmlns="http://www.w3.org/2000/svg">
+      <!-- Ground shadow -->
+      <ellipse cx="300" cy="272" rx="200" ry="10" fill="rgba(0,0,0,0.35)"/>
+
+      <!-- TANK -->
+      <path d="M205 138 Q255 100 325 106 Q382 108 404 132 L394 158 Q352 172 278 167 L205 162 Z" fill="#c0392b" id="tank"/>
+      <!-- Tank highlight -->
+      <path d="M230 115 Q270 104 310 108" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="2"/>
+
+      <!-- SEAT -->
+      <path d="M278 158 Q342 152 393 156 L398 170 Q342 176 278 173 Z" fill="#111" id="seat"/>
+
+      <!-- FRAME / ENGINE BLOCK -->
+      <rect x="252" y="166" width="92" height="46" rx="7" fill="#1e1e1e" id="frame"/>
+      <rect x="262" y="175" width="72" height="13" rx="3" fill="#2a2a2a"/>
+      <rect x="262" y="192" width="72" height="9" rx="3" fill="#2a2a2a"/>
+      <!-- Frame pipes -->
+      <path d="M252 175 L205 165" stroke="#2a2a2a" stroke-width="5" stroke-linecap="round"/>
+      <path d="M344 175 L392 158" stroke="#2a2a2a" stroke-width="5" stroke-linecap="round"/>
+
+      <!-- EXHAUST -->
+      <path d="M258 198 Q234 214 204 220 Q188 223 176 230" stroke="#555" stroke-width="7" fill="none" stroke-linecap="round" id="exhaust"/>
+
+      <!-- FRONT FORK -->
+      <line x1="398" y1="136" x2="432" y2="202" stroke="#666" stroke-width="6" stroke-linecap="round" id="fork"/>
+      <line x1="412" y1="136" x2="446" y2="202" stroke="#666" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- HEADLIGHT -->
+      <rect x="392" y="120" width="36" height="22" rx="6" fill="#444" id="headlight"/>
+      <circle cx="410" cy="131" r="7" fill="#f5c518" opacity="0.85"/>
+      <path d="M394 122 Q410 116 428 124" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+
+      <!-- HANDLEBAR -->
+      <path d="M388 118 Q405 100 432 99 Q444 99 446 109" stroke="#555" stroke-width="5" fill="none" stroke-linecap="round" id="handlebar"/>
+      <rect x="432" y="93" width="14" height="24" rx="6" fill="#444"/>
+
+      <!-- FUEL CAP -->
+      <ellipse cx="298" cy="116" rx="19" ry="8" fill="#777" id="fuelcap"/>
+
+      <!-- REAR FENDER -->
+      <path d="M216 148 Q196 162 192 188" stroke="#555" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+      <!-- REAR WHEEL -->
+      <circle cx="218" cy="218" r="58" fill="none" stroke="#1a1a1a" stroke-width="14"/>
+      <circle cx="218" cy="218" r="58" fill="none" stroke="#0a0a0a" stroke-width="8"/>
+      <circle cx="218" cy="218" r="46" fill="none" stroke="#222" stroke-width="2"/>
+      <line x1="218" y1="160" x2="218" y2="276" stroke="#333" stroke-width="1.5"/>
+      <line x1="160" y1="218" x2="276" y2="218" stroke="#333" stroke-width="1.5"/>
+      <line x1="177" y1="177" x2="259" y2="259" stroke="#333" stroke-width="1.5"/>
+      <line x1="259" y1="177" x2="177" y2="259" stroke="#333" stroke-width="1.5"/>
+      <circle cx="218" cy="218" r="13" fill="#1a1a1a" id="rim-rear"/>
+      <circle cx="218" cy="218" r="6" fill="#444"/>
+
+      <!-- FRONT WHEEL -->
+      <circle cx="442" cy="226" r="52" fill="none" stroke="#1a1a1a" stroke-width="14"/>
+      <circle cx="442" cy="226" r="52" fill="none" stroke="#0a0a0a" stroke-width="8"/>
+      <circle cx="442" cy="226" r="41" fill="none" stroke="#222" stroke-width="2"/>
+      <line x1="442" y1="174" x2="442" y2="278" stroke="#333" stroke-width="1.5"/>
+      <line x1="390" y1="226" x2="494" y2="226" stroke="#333" stroke-width="1.5"/>
+      <line x1="405" y1="189" x2="479" y2="263" stroke="#333" stroke-width="1.5"/>
+      <line x1="479" y1="189" x2="405" y2="263" stroke="#333" stroke-width="1.5"/>
+      <circle cx="442" cy="226" r="13" fill="#1a1a1a" id="rim-front"/>
+      <circle cx="442" cy="226" r="6" fill="#444"/>
+    </svg>
+    <div class="hint-bar" id="hintBar">← Select a color & part, then click the bike</div>
+  </div>
+
+  <!-- CONTROL PANEL -->
+  <div class="panel">
+
+    <!-- Colors -->
+    <div class="pcard">
+      <div class="pcard-title">🎨 Holi Colors</div>
+      <div class="swatches" id="swatchGrid"></div>
+    </div>
+
+    <!-- Parts -->
+    <div class="pcard">
+      <div class="pcard-title">Paint Part</div>
+      <div class="parts" id="partsGrid"></div>
+      <div class="prog-wrap">
+        <div class="prog-labels"><span>Painted</span><span id="progTxt">0 / 4 parts</span></div>
+        <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      </div>
+    </div>
+
+    <!-- Throw button -->
+    <div class="pcard" style="padding:14px;">
+      <button class="throw-btn" onclick="throwColor(event)">🎊 THROW HOLI COLOR!</button>
+      <div class="counter-line">Throws: <span class="cnt" id="throwCount">0</span> / 5</div>
+      <div class="dot-track" id="dotTrack"></div>
+    </div>
+
+    <!-- Reward -->
+    <div class="reward-box" id="rewardBox">
+      <div class="reward-icon">🏆</div>
+      <div class="reward-title">Holi Offer Unlocked!</div>
+      <div class="reward-sub">Use this code to get 25% off on<br>Royal Enfield accessories</div>
+      <div class="coupon" onclick="navigator.clipboard.writeText('HOLI25RE')" title="Click to copy">HOLI25RE</div>
+      <div class="validity">Valid till 10 March · Tap coupon to copy</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const COLORS = [
+  { name:'Gulal Pink',   hex:'#e91e8c' },
+  { name:'Flame Red',    hex:'#e63946' },
+  { name:'Marigold',     hex:'#ff9800' },
+  { name:'Turmeric',     hex:'#f5c518' },
+  { name:'Gulal Green',  hex:'#4caf50' },
+  { name:'Sky Blue',     hex:'#2196f3' },
+  { name:'Deep Purple',  hex:'#9c27b0' },
+  { name:'Midnight',     hex:'#1a1a2e' },
+];
+
+const PARTS = [
+  { id:'tank',      label:'Fuel Tank',  el:['tank'] },
+  { id:'frame',     label:'Frame & Engine', el:['frame'] },
+  { id:'rims',      label:'Wheel Rims', el:['rim-rear','rim-front'] },
+  { id:'handlebar', label:'Handlebar',  el:['handlebar','headlight'] },
+];
+
+let activePart = PARTS[0];
+let activeColor = COLORS[0].hex;
+let painted = {};
+let throws = 0;
+let unlocked = false;
+
+// Build swatches
+const swatchGrid = document.getElementById('swatchGrid');
+COLORS.forEach((c,i) => {
+  const d = document.createElement('div');
+  d.className = 'swatch' + (i===0?' active':'');
+  d.style.background = c.hex;
+  d.style.color = c.hex;
+  d.title = c.name;
+  d.onclick = () => {
+    document.querySelectorAll('.swatch').forEach(s=>s.classList.remove('active'));
+    d.classList.add('active');
+    activeColor = c.hex;
+  };
+  swatchGrid.appendChild(d);
+});
+
+// Build parts
+const partsGrid = document.getElementById('partsGrid');
+PARTS.forEach((p,i) => {
+  const btn = document.createElement('button');
+  btn.className = 'pbtn' + (i===0?' active':'');
+  btn.id = 'pbtn-'+p.id;
+  btn.innerHTML = `<span>${p.label}</span><div class="pdot" id="pdot-${p.id}"></div>`;
+  btn.onclick = () => {
+    document.querySelectorAll('.pbtn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    activePart = p;
+  };
+  partsGrid.appendChild(btn);
+});
+
+// Build throw dots
+const dotTrack = document.getElementById('dotTrack');
+for(let i=0;i<5;i++){
+  const d = document.createElement('div');
+  d.className = 'dot-step';
+  d.id = 'throwdot-'+i;
+  dotTrack.appendChild(d);
+}
+
+// Click bike area = paint
+document.getElementById('bikeArea').addEventListener('click', function(e){
+  paintPart();
+  spawnBlob(e.clientX, e.clientY, false);
+});
+
+function paintPart(){
+  activePart.el.forEach(id => {
+    const el = document.getElementById(id);
+    if(!el) return;
+    const tag = el.tagName.toLowerCase();
+    if(tag==='line' || (tag==='path' && el.getAttribute('fill')==='none'))
+      el.setAttribute('stroke', activeColor);
+    else if(tag==='rect'||tag==='circle'||tag==='path'||tag==='ellipse')
+      el.setAttribute('fill', activeColor);
+  });
+  painted[activePart.id] = activeColor;
+  document.getElementById('pdot-'+activePart.id).style.background = activeColor;
+  const count = Object.keys(painted).length;
+  document.getElementById('progFill').style.width = (count/PARTS.length*100)+'%';
+  document.getElementById('progTxt').textContent = count+' / '+PARTS.length+' parts';
+  document.getElementById('hintBar').style.opacity = '0';
+}
+
+function throwColor(e){
+  if(e) e.stopPropagation();
+  throws = Math.min(throws+1, 5);
+  document.getElementById('throwCount').textContent = throws;
+  document.getElementById('throwdot-'+(throws-1)).classList.add('done');
+
+  const area = document.getElementById('bikeArea').getBoundingClientRect();
+  for(let i=0;i<14;i++){
+    spawnBlob(
+      area.left + Math.random()*area.width,
+      area.top  + Math.random()*area.height,
+      true
+    );
+  }
+  if(throws>=5 && !unlocked){
+    unlocked = true;
+    setTimeout(()=>{
+      document.getElementById('rewardBox').classList.add('show');
+      document.getElementById('rewardBox').scrollIntoView({behavior:'smooth',block:'nearest'});
+    }, 400);
+  }
+}
+
+function spawnBlob(cx, cy, randomColor){
+  const layer = document.getElementById('splashLayer');
+  const rect  = layer.getBoundingClientRect();
+  const b = document.createElement('div');
+  b.className = 'blob';
+  const allHex = COLORS.map(c=>c.hex);
+  const col = randomColor ? allHex[Math.floor(Math.random()*allHex.length)] : activeColor;
+  const sz  = 14 + Math.random()*20;
+  b.style.cssText=`left:${cx-rect.left-sz/2}px;top:${cy-rect.top-sz/2}px;width:${sz}px;height:${sz}px;background:${col};opacity:0.9;`;
+  layer.appendChild(b);
+  setTimeout(()=>b.remove(), 1500);
+}
+</script>
+</body>
+</html>

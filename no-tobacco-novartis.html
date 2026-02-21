@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World No Tobacco Day — Novartis</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f0f4ff; --blue:#0a3d8f; --teal:#0a7a6a; --fresh:#e8f0ff; --text:#0a1a3a; --muted:#5a6a8a; --white:#fff; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); font-family:'Sora',sans-serif; color:var(--text); }
+  header { background:var(--blue); padding:14px 40px; display:flex; align-items:center; justify-content:space-between; }
+  .logo { font-size:22px; font-weight:800; color:#fff; letter-spacing:-0.5px; }
+  .logo span { color:#a8c8ff; font-weight:400; font-size:14px; display:block; letter-spacing:2px; text-transform:uppercase; }
+  .hpill { background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3); color:#fff; font-size:12px; font-weight:700; padding:6px 16px; border-radius:999px; }
+  .hero { background:linear-gradient(150deg,#050f2a,#0a1a50,#050f2a); padding:52px 24px 44px; text-align:center; position:relative; overflow:hidden; }
+  .hero-bg { position:absolute; font-size:160px; opacity:0.04; top:50%; left:50%; transform:translate(-50%,-50%); }
+  .hero-tag { color:#a8c8ff; font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; margin-bottom:12px; }
+  .hero h1 { font-size:clamp(32px,5vw,56px); font-weight:800; color:#fff; line-height:1.1; margin-bottom:12px; }
+  .hero h1 span { color:#a8c8ff; }
+  .hero p { color:rgba(255,255,255,0.5); font-size:15px; max-width:440px; margin:0 auto; line-height:1.68; }
+  .flow { max-width:600px; margin:0 auto; padding:28px 20px 80px; display:flex; flex-direction:column; gap:16px; }
+  .ocard { background:var(--white); border-radius:18px; padding:22px 24px; box-shadow:0 4px 18px rgba(0,0,0,0.07); }
+  .ocard-title { font-size:16px; font-weight:700; margin-bottom:14px; }
+  .opt-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .opt-btn { padding:13px 10px; border-radius:12px; border:1.5px solid #d0d8f0; background:var(--bg); cursor:pointer; text-align:center; font-family:'Sora'; font-size:12px; font-weight:600; color:var(--text); transition:all 0.18s; }
+  .opt-btn:hover { border-color:var(--blue); }
+  .opt-btn.active { background:var(--blue); border-color:var(--blue); color:#fff; }
+  .opt-ico { font-size:24px; display:block; margin-bottom:4px; }
+  .streak-row { display:flex; gap:6px; flex-wrap:wrap; }
+  .streak-btn { padding:10px 14px; border-radius:10px; border:1.5px solid #d0d8f0; background:var(--bg); cursor:pointer; font-size:12px; font-weight:600; font-family:'Sora'; color:var(--text); transition:all 0.18s; }
+  .streak-btn:hover { border-color:var(--blue); }
+  .streak-btn.active { background:var(--blue); border-color:var(--blue); color:#fff; }
+  /* RESULT */
+  .result-card { background:var(--white); border-radius:18px; overflow:hidden; box-shadow:0 8px 36px rgba(0,0,0,0.1); }
+  .prod-stage { padding:28px 24px; text-align:center; position:relative; overflow:hidden; min-height:190px; display:flex; align-items:center; justify-content:center; flex-direction:column; }
+  .prod-emoji { font-size:72px; margin-bottom:12px; filter:drop-shadow(0 6px 20px rgba(0,0,0,0.2)); position:relative; z-index:2; }
+  .prod-name { font-size:20px; font-weight:800; position:relative; z-index:2; }
+  .prod-sub { font-size:13px; color:rgba(255,255,255,0.5); margin-top:4px; position:relative; z-index:2; }
+  .result-body { padding:16px 24px 0; }
+  .result-title { font-size:17px; font-weight:800; }
+  .result-desc { font-size:13px; color:var(--muted); margin-top:6px; line-height:1.6; }
+  .tag-row { display:flex; gap:8px; flex-wrap:wrap; padding:12px 24px; }
+  .tag { background:var(--blue); color:#fff; border-radius:999px; padding:4px 12px; font-size:12px; font-weight:600; }
+  .tag.light { background:var(--bg); color:var(--muted); border:1px solid #d0d8f0; }
+  /* Commitment banner */
+  .commit-banner { margin:0 24px 14px; background:linear-gradient(135deg,var(--blue),var(--teal)); border-radius:14px; padding:16px 20px; }
+  .cb-title { font-size:14px; font-weight:800; color:#fff; margin-bottom:4px; }
+  .cb-sub { font-size:12px; color:rgba(255,255,255,0.7); margin-bottom:12px; }
+  .commit-opts { display:flex; gap:8px; flex-wrap:wrap; }
+  .commit-opt { padding:7px 14px; border-radius:8px; background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.25); color:#fff; font-size:12px; font-weight:700; cursor:pointer; font-family:'Sora'; transition:all 0.18s; }
+  .commit-opt:hover { background:rgba(255,255,255,0.25); }
+  .commit-opt.chosen { background:#fff; color:var(--blue); }
+  /* Summary */
+  .summary-box { margin:0 24px 14px; padding:16px 18px; background:linear-gradient(135deg,#f0f4ff,#e8f0ff); border:1px solid #b0c0e8; border-radius:14px; }
+  .sum-hd { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--blue); margin-bottom:10px; }
+  .sum-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .si { background:#fff; border-radius:8px; padding:9px 12px; }
+  .si-lbl { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:2px; font-weight:600; }
+  .si-val { font-size:14px; font-weight:700; }
+  .si-result { grid-column:1/-1; background:var(--blue); border-radius:8px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; }
+  .si-result .si-lbl { color:rgba(255,255,255,0.6); }
+  .si-result .si-val { color:#fff; font-size:15px; font-weight:800; }
+  .action-row { display:flex; gap:10px; padding:0 24px 22px; }
+  .act-btn { flex:1; padding:14px; border-radius:12px; border:none; cursor:pointer; font-family:'Sora'; font-size:14px; font-weight:700; transition:all 0.18s; }
+  .act-p { background:var(--blue); color:#fff; }
+  .act-p:hover { background:#062a6a; }
+  .act-s { background:var(--bg); color:var(--text); border:1.5px solid #d0d8f0; }
+  .coupon-card { background:linear-gradient(135deg,#050f2a,#0a1a50); border:1px solid #a8c8ff; border-radius:18px; padding:26px; text-align:center; display:none; }
+  .coupon-card.show { display:block; animation:popUp 0.45s cubic-bezier(0.34,1.56,0.64,1); }
+  @keyframes popUp { from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1} }
+  .c-ico { font-size:38px; margin-bottom:10px; }
+  .c-title { font-size:22px; font-weight:800; color:#fff; margin-bottom:6px; }
+  .c-sub { font-size:13px; color:rgba(255,255,255,0.5); margin-bottom:16px; line-height:1.5; }
+  .c-code { background:rgba(255,255,255,0.08); border:1.5px dashed #a8c8ff; border-radius:10px; padding:12px; font-family:monospace; font-size:22px; color:#a8c8ff; letter-spacing:5px; font-weight:800; cursor:pointer; user-select:all; margin-bottom:8px; }
+  .c-note { font-size:11px; color:rgba(255,255,255,0.3); }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Novartis <span>Reimagining Medicine</span></div>
+  <div class="hpill">🚭 No Tobacco Day · 31 May</div>
+</header>
+<div class="hero">
+  <div class="hero-bg">🚭</div>
+  <div class="hero-tag">World No Tobacco Day · 31 May 2025</div>
+  <h1>Science Says<br><span>You Can Quit.</span></h1>
+  <p>Novartis has spent decades studying addiction and recovery. Tell us your situation — and we'll show you the clinically-backed path to freedom from tobacco.</p>
+</div>
+<div class="flow">
+  <div class="ocard">
+    <div class="ocard-title">How many cigarettes / tobacco uses per day?</div>
+    <div class="opt-grid" id="smokeGrid"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">How long have you been using tobacco?</div>
+    <div class="opt-grid" id="durationGrid"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">What triggers your tobacco use most?</div>
+    <div class="opt-grid" id="triggerGrid"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">Days tobacco-free so far</div>
+    <div class="streak-row" id="streakRow"></div>
+  </div>
+  <!-- RESULT -->
+  <div class="result-card" id="resultCard">
+    <div class="prod-stage" id="prodStage">
+      <div class="prod-emoji" id="prodEmoji">🔬</div>
+      <div class="prod-name" id="prodName">Novartis Quit Programme</div>
+      <div class="prod-sub" id="prodSub">Clinically Backed Cessation Support</div>
+    </div>
+    <div class="result-body">
+      <div class="result-title" id="resultTitle">Your Quit Plan</div>
+      <div class="result-desc" id="resultDesc">A science-based programme to help you quit for good.</div>
+    </div>
+    <div class="tag-row" id="tagRow"></div>
+    <div class="commit-banner">
+      <div class="cb-title">🌱 Make Your Quit Commitment</div>
+      <div class="cb-sub">Patients who set a quit date are 2× more likely to succeed</div>
+      <div class="commit-opts" id="commitOpts"></div>
+    </div>
+    <div class="summary-box">
+      <div class="sum-hd">🚭 Your Quit Profile</div>
+      <div class="sum-grid">
+        <div class="si"><div class="si-lbl">Daily Usage</div><div class="si-val" id="sumSmoke">—</div></div>
+        <div class="si"><div class="si-lbl">Duration</div><div class="si-val" id="sumDuration">—</div></div>
+        <div class="si"><div class="si-lbl">Main Trigger</div><div class="si-val" id="sumTrigger">—</div></div>
+        <div class="si"><div class="si-lbl">Days Free</div><div class="si-val" id="sumStreak">—</div></div>
+        <div class="si-result">
+          <div><div class="si-lbl">Recommended Programme</div><div class="si-val" id="sumProduct">—</div></div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5)">Evidence-based</div>
+        </div>
+      </div>
+    </div>
+    <div class="action-row">
+      <button class="act-btn act-p" onclick="startPlan()">🚀 Start My Quit Journey</button>
+      <button class="act-btn act-s" onclick="talkDoctor()">👨‍⚕️ Talk to a Specialist</button>
+    </div>
+  </div>
+  <div class="coupon-card" id="couponCard">
+    <div class="c-ico">🌱</div>
+    <div class="c-title">Quit & Get Support!</div>
+    <div class="c-sub">Free first consultation with a Novartis cessation specialist<br>this World No Tobacco Day — your health is worth it</div>
+    <div class="c-code" onclick="copyCode(this,'NOVAQUIT')">NOVAQUIT</div>
+    <div class="c-note">Valid 31 May 2025 · Free consultation · Tap to copy</div>
+  </div>
+</div>
+<script>
+const SMOKES=[{id:'light',ico:'🌬️',l:'1–5 / day'},{id:'moderate',ico:'💨',l:'6–10 / day'},{id:'heavy',ico:'🚬',l:'11–20 / day'},{id:'vheavy',ico:'🔥',l:'20+ / day'}];
+const DURATIONS=[{id:'recent',ico:'📅',l:'Less than 1 year'},{id:'few',ico:'🗓️',l:'1–5 years'},{id:'long',ico:'📆',l:'5–10 years'},{id:'vlong',ico:'⏳',l:'10+ years'}];
+const TRIGGERS=[{id:'stress',ico:'😰',l:'Stress & Work Pressure'},{id:'social',ico:'👥',l:'Social Situations'},{id:'boredom',ico:'🥱',l:'Boredom'},{id:'habit',ico:'⏰',l:'After Meals / Coffee'}];
+const PRODUCTS={
+  'light':{name:'Nicotine Replacement Starter',emoji:'🌿',sub:'Low Dependency Programme',desc:'For light users — a gentle 8-week NRT programme combining behavioural therapy with low-dose nicotine patches.',tags:['🌿 8-Week Plan','🧠 Behaviour Therapy','✅ Clinically Proven'],bg:'linear-gradient(160deg,#050f2a,#0a2a50)'},
+  'moderate':{name:'Structured Cessation Programme',emoji:'🔬',sub:'Moderate Dependency Support',desc:'12-week evidence-based programme with medication support, weekly check-ins, and coping strategy training.',tags:['🔬 12-Week Plan','💊 Medication Support','📋 Weekly Check-ins'],bg:'linear-gradient(160deg,#050f2a,#0a1a50)'},
+  'heavy':{name:'Comprehensive Quit Programme',emoji:'💊',sub:'High Dependency Treatment',desc:'Advanced 16-week programme with prescription-grade cessation medication, group support, and daily monitoring.',tags:['💊 Prescription Grade','👥 Group Support','📊 Daily Monitoring'],bg:'linear-gradient(160deg,#0a050f,#1a0a30)'},
+  'vheavy':{name:'Intensive Clinical Programme',emoji:'🏥',sub:'Specialist-Led Intensive Care',desc:'Our most comprehensive programme — specialist consultations, combination therapy, and 24/7 crisis support for heavy users.',tags:['🏥 Specialist Led','🔄 Combination Therapy','🆘 24/7 Support'],bg:'linear-gradient(160deg,#0a0a14,#14141e)'},
+};
+const COMMITS=['Today, 31 May','This Week','By End of June','Within 3 Months'];
+let selSmoke=SMOKES[0],selDuration=DURATIONS[0],selTrigger=TRIGGERS[0],selStreak='0 days',interacted=0,couponShown=false;
+function buildGrid(id,arr,onSelect,ai=0){const g=document.getElementById(id);arr.forEach((x,i)=>{const b=document.createElement('div');b.className='opt-btn'+(i===ai?' active':'');b.innerHTML=`<span class="opt-ico">${x.ico}</span>${x.l}`;b.onclick=()=>{document.querySelectorAll('#'+id+' .opt-btn').forEach(e=>e.classList.remove('active'));b.classList.add('active');onSelect(x);updateResult();track();};g.appendChild(b);});}
+buildGrid('smokeGrid',SMOKES,x=>selSmoke=x);
+buildGrid('durationGrid',DURATIONS,x=>selDuration=x);
+buildGrid('triggerGrid',TRIGGERS,x=>selTrigger=x);
+const sr=document.getElementById('streakRow');
+['0 days','1–3 days','1 week','2+ weeks','1 month+'].forEach((s,i)=>{const b=document.createElement('div');b.className='streak-btn'+(i===0?' active':'');b.textContent=s;b.onclick=()=>{document.querySelectorAll('.streak-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');selStreak=s;updateResult();track();};sr.appendChild(b);});
+const co=document.getElementById('commitOpts');
+COMMITS.forEach(c=>{const b=document.createElement('div');b.className='commit-opt';b.textContent=c;b.onclick=()=>{document.querySelectorAll('.commit-opt').forEach(x=>x.classList.remove('chosen'));b.classList.add('chosen');track();};co.appendChild(b);});
+function updateResult(){
+  const p=PRODUCTS[selSmoke.id];
+  document.getElementById('prodStage').style.background=p.bg;
+  document.getElementById('prodEmoji').textContent=p.emoji;
+  document.getElementById('prodName').textContent=p.name;
+  document.getElementById('prodSub').textContent=p.sub;
+  document.getElementById('resultTitle').textContent=p.name;
+  document.getElementById('resultDesc').textContent=p.desc;
+  document.getElementById('tagRow').innerHTML=p.tags.map(t=>`<div class="tag">${t}</div>`).join('')+'<div class="tag light">No Tobacco Day Special</div>';
+  document.getElementById('sumSmoke').textContent=selSmoke.l;
+  document.getElementById('sumDuration').textContent=selDuration.l;
+  document.getElementById('sumTrigger').textContent=selTrigger.l;
+  document.getElementById('sumStreak').textContent=selStreak;
+  document.getElementById('sumProduct').textContent=p.name;
+}
+function track(){interacted++;if(interacted>=3&&!couponShown){couponShown=true;document.getElementById('couponCard').classList.add('show');}}
+function copyCode(el,code){navigator.clipboard.writeText(code).catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+function startPlan(){const p=PRODUCTS[selSmoke.id];alert(`🚀 Starting your journey with ${p.name}!\n\n🏷️ Apply NOVAQUIT for your free first consultation!\n\nNovartis science is on your side. You can do this! 🌱`);}
+function talkDoctor(){alert(`👨‍⚕️ Connecting you with a Novartis cessation specialist!\n\nA specialist will call you within 24 hours to discuss your personalised quit plan.\n\n🌱 Your tobacco-free life starts today!`);}
+updateResult();
+</script>
+</body>
+</html>

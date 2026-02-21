@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mother's Day — Johnson & Johnson</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#fdf8f5; --red:#c0001a; --pink:#f5e8f0; --rose:#8b1a4a; --text:#1a0808; --muted:#8a6060; --white:#fff; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); font-family:'Jost',sans-serif; color:var(--text); }
+  header { background:var(--red); padding:14px 40px; display:flex; align-items:center; justify-content:space-between; }
+  .logo { font-family:'Playfair Display'; font-size:22px; font-weight:700; color:#fff; letter-spacing:1px; }
+  .hpill { background:rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.4); color:#fff; font-size:12px; font-weight:600; padding:6px 16px; border-radius:999px; }
+  .hero { background:linear-gradient(150deg,#1a0808,#3d1020,#1a0808); padding:56px 24px 48px; text-align:center; position:relative; overflow:hidden; }
+  .hero-heart { position:absolute; font-size:200px; opacity:0.04; top:50%; left:50%; transform:translate(-50%,-50%); }
+  .hero-tag { color:#f5c0d0; font-size:11px; font-weight:600; letter-spacing:3px; text-transform:uppercase; margin-bottom:12px; }
+  .hero h1 { font-family:'Playfair Display'; font-size:clamp(34px,5vw,58px); color:#fff; line-height:1.15; margin-bottom:12px; font-weight:700; }
+  .hero h1 em { color:#f5c0d0; font-style:italic; }
+  .hero p { color:rgba(255,255,255,0.5); font-size:15px; max-width:440px; margin:0 auto; line-height:1.68; }
+  .flow { max-width:600px; margin:0 auto; padding:32px 20px 80px; display:flex; flex-direction:column; gap:16px; }
+  .ocard { background:var(--white); border-radius:18px; padding:22px 24px; box-shadow:0 4px 18px rgba(0,0,0,0.08); }
+  .ocard-title { font-family:'Playfair Display'; font-size:18px; font-weight:600; margin-bottom:14px; }
+  .opt-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .opt-btn { padding:13px 10px; border-radius:12px; border:1.5px solid #f0d8d8; background:var(--bg); cursor:pointer; text-align:center; font-family:'Jost'; font-size:12px; font-weight:600; color:var(--text); transition:all 0.18s; }
+  .opt-btn:hover { border-color:var(--red); }
+  .opt-btn.active { background:var(--red); border-color:var(--red); color:#fff; }
+  .opt-ico { font-size:24px; display:block; margin-bottom:4px; }
+  .age-row { display:flex; gap:8px; flex-wrap:wrap; }
+  .age-btn { padding:10px 16px; border-radius:10px; border:1.5px solid #f0d8d8; background:var(--bg); cursor:pointer; font-size:13px; font-weight:600; font-family:'Jost'; transition:all 0.18s; }
+  .age-btn:hover { border-color:var(--red); }
+  .age-btn.active { background:var(--red); border-color:var(--red); color:#fff; }
+  .result-card { background:var(--white); border-radius:18px; overflow:hidden; box-shadow:0 8px 36px rgba(0,0,0,0.1); }
+  .prod-stage { padding:32px 24px; text-align:center; position:relative; min-height:200px; display:flex; align-items:center; justify-content:center; flex-direction:column; }
+  .prod-emoji { font-size:80px; margin-bottom:12px; filter:drop-shadow(0 6px 20px rgba(0,0,0,0.2)); position:relative; z-index:2; }
+  .prod-name { font-family:'Playfair Display'; font-size:22px; font-weight:700; position:relative; z-index:2; }
+  .prod-sub { font-size:13px; color:rgba(255,255,255,0.5); margin-top:4px; position:relative; z-index:2; }
+  .result-body { padding:18px 24px 0; }
+  .result-title { font-family:'Playfair Display'; font-size:18px; font-weight:700; }
+  .result-desc { font-size:13px; color:var(--muted); margin-top:6px; line-height:1.6; }
+  .tag-row { display:flex; gap:8px; flex-wrap:wrap; padding:12px 24px; }
+  .tag { background:var(--red); color:#fff; border-radius:999px; padding:4px 12px; font-size:12px; font-weight:600; }
+  .tag.light { background:var(--bg); color:var(--muted); border:1px solid #f0d8d8; }
+  .summary-box { margin:0 24px 14px; padding:16px 18px; background:linear-gradient(135deg,#fff8f8,#fff0f5); border:1px solid #f0c0c8; border-radius:14px; }
+  .sum-hd { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--red); margin-bottom:10px; }
+  .sum-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .si { background:#fff; border-radius:8px; padding:9px 12px; }
+  .si-lbl { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:2px; font-weight:600; }
+  .si-val { font-size:14px; font-weight:700; }
+  .si-price { grid-column:1/-1; background:var(--red); border-radius:8px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; }
+  .si-price .si-lbl { color:rgba(255,255,255,0.6); }
+  .si-price .si-val { color:#fff; font-size:20px; font-family:'Playfair Display'; }
+  .action-row { display:flex; gap:10px; padding:0 24px 22px; }
+  .act-btn { flex:1; padding:14px; border-radius:12px; border:none; cursor:pointer; font-family:'Jost'; font-size:14px; font-weight:700; transition:all 0.18s; }
+  .act-p { background:var(--red); color:#fff; }
+  .act-p:hover { background:#8b0012; }
+  .act-s { background:var(--bg); color:var(--text); border:1.5px solid #f0d8d8; }
+  .coupon-card { background:linear-gradient(135deg,#1a0808,#3d1020); border:1px solid #f5c0d0; border-radius:18px; padding:26px; text-align:center; display:none; }
+  .coupon-card.show { display:block; animation:popUp 0.45s cubic-bezier(0.34,1.56,0.64,1); }
+  @keyframes popUp { from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1} }
+  .c-ico { font-size:38px; margin-bottom:10px; }
+  .c-title { font-family:'Playfair Display'; font-size:22px; color:#fff; margin-bottom:6px; font-weight:700; }
+  .c-sub { font-size:13px; color:rgba(255,255,255,0.5); margin-bottom:16px; line-height:1.5; }
+  .c-code { background:rgba(255,255,255,0.08); border:1.5px dashed #f5c0d0; border-radius:10px; padding:12px; font-family:monospace; font-size:22px; color:#f5c0d0; letter-spacing:5px; font-weight:800; cursor:pointer; user-select:all; margin-bottom:8px; }
+  .c-note { font-size:11px; color:rgba(255,255,255,0.3); }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Johnson's®</div>
+  <div class="hpill">💐 Mother's Day · 10 May</div>
+</header>
+<div class="hero">
+  <div class="hero-heart">💗</div>
+  <div class="hero-tag">Mother's Day · 10 May 2025</div>
+  <h1>For All the Love<br><em>She Gives Every Day</em></h1>
+  <p>A mother's care is like no other. Build a personalised Johnson's care gift set for the most important person in your life.</p>
+</div>
+<div class="flow">
+  <div class="ocard">
+    <div class="ocard-title">Who are you gifting this to?</div>
+    <div class="opt-grid" id="recipGrid"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">What does she need most?</div>
+    <div class="opt-grid" id="needGrid"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">Her age group</div>
+    <div class="age-row" id="ageRow"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">Gift set size</div>
+    <div class="opt-grid" id="sizeGrid"></div>
+  </div>
+  <div class="result-card" id="resultCard">
+    <div class="prod-stage" id="prodStage">
+      <div class="prod-emoji" id="prodEmoji">🎁</div>
+      <div class="prod-name" id="prodName">Johnson's Care Gift Set</div>
+      <div class="prod-sub" id="prodSub">Made with love, for her</div>
+    </div>
+    <div class="result-body">
+      <div class="result-title" id="resultTitle">Her Perfect Gift</div>
+      <div class="result-desc" id="resultDesc">A thoughtful care set she'll use and cherish every day.</div>
+    </div>
+    <div class="tag-row" id="tagRow"></div>
+    <div class="summary-box">
+      <div class="sum-hd">💐 Gift Summary</div>
+      <div class="sum-grid">
+        <div class="si"><div class="si-lbl">Gifting To</div><div class="si-val" id="sumRecip">—</div></div>
+        <div class="si"><div class="si-lbl">Her Need</div><div class="si-val" id="sumNeed">—</div></div>
+        <div class="si"><div class="si-lbl">Age Group</div><div class="si-val" id="sumAge">—</div></div>
+        <div class="si"><div class="si-lbl">Gift Set Size</div><div class="si-val" id="sumSize">—</div></div>
+        <div class="si-price">
+          <div><div class="si-lbl">Gift Set Price</div><div class="si-val" id="sumPrice">—</div></div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5)">Free gift wrap</div>
+        </div>
+      </div>
+    </div>
+    <div class="action-row">
+      <button class="act-btn act-p" onclick="giftNow()">💝 Gift Now</button>
+      <button class="act-btn act-s" onclick="viewSet()">🔍 See What's Inside</button>
+    </div>
+  </div>
+  <div class="coupon-card" id="couponCard">
+    <div class="c-ico">💐</div>
+    <div class="c-title">Mother's Day Special!</div>
+    <div class="c-sub">Free gift wrapping + personalised card<br>on all Johnson's gift sets this Mother's Day</div>
+    <div class="c-code" onclick="copyCode(this,'MOMCARE25')">MOMCARE25</div>
+    <div class="c-note">Valid 8–11 May 2025 · Tap to copy</div>
+  </div>
+</div>
+<script>
+const RECIPS=[{id:'mom',ico:'👩',l:'My Mother'},{id:'wife',ico:'💑',l:'My Wife'},{id:'grandma',ico:'👵',l:'Grandmother'},{id:'sister',ico:'👭',l:'Sister'}];
+const NEEDS=[{id:'skin',ico:'✨',l:'Skin Care'},{id:'body',ico:'🧴',l:'Body Care'},{id:'hair',ico:'💆',l:'Hair Care'},{id:'relax',ico:'🛁',l:'Relaxation'}];
+const SIZES=[{id:'mini',ico:'🎀',l:'Mini Set · 3 items'},{id:'classic',ico:'🎁',l:'Classic Set · 5 items'},{id:'premium',ico:'👑',l:'Premium Set · 8 items'},{id:'ultimate',ico:'🌟',l:'Ultimate Set · 12 items'}];
+const PRODUCTS={
+  'skin-classic':{name:'Johnson\'s Skin Care Gift Set',emoji:'✨',sub:'Glow & Nourish',price:'₹799',desc:'Body lotion, face wash, and moisturiser — the complete daily skin care routine, beautifully packaged.',tags:['✨ Daily Glow','💧 Deep Moisture','🌸 Gentle Formula']},
+  'body-classic':{name:'Johnson\'s Body Essentials Set',emoji:'🧴',sub:'Soft Skin Every Day',price:'₹699',desc:'Body wash, body lotion, and talcum powder — her daily essentials, gifted with love.',tags:['🧴 Body Wash','💆 Soothing','🌺 Floral Fragrance']},
+  'hair-classic':{name:'Johnson\'s Hair Care Gift Set',emoji:'💆',sub:'Smooth & Shiny Hair',price:'₹649',desc:'Shampoo, conditioner, and hair oil — complete hair care in one beautiful gift set.',tags:['💆 Nourishing','✨ Shine Boost','🌿 Gentle on Hair']},
+  'relax-premium':{name:'Johnson\'s Relaxation Set',emoji:'🛁',sub:'Her Spa at Home',price:'₹1,299',desc:'Bath salts, body oil, face mask, and lip balm — a complete at-home spa experience she deserves.',tags:['🛁 Spa At Home','🌸 Aromatherapy','💆 Full Relax Kit']},
+  'skin-premium':{name:'Johnson\'s Premium Skin Set',emoji:'👑',sub:'The Complete Glow Kit',price:'₹1,499',desc:'8 products — serum, toner, moisturiser, face wash, body lotion, sunscreen, lip care, and eye cream.',tags:['👑 Premium','✨ Complete Routine','🎁 Beautifully Packed']},
+  'default':{name:'Johnson\'s Mother\'s Day Gift Set',emoji:'💐',sub:'Made with Love',price:'₹899',desc:'A curated selection of Johnson\'s most loved products — thoughtfully packed for the most special person.',tags:['💐 Mother\'s Day','🎁 Gift Wrapped','❤️ Made with Love']},
+};
+let selRecip=RECIPS[0],selNeed=NEEDS[0],selAge='35–50',selSize=SIZES[1],interacted=0,couponShown=false;
+function buildGrid(id,arr,onSelect,ai=0){const g=document.getElementById(id);arr.forEach((x,i)=>{const b=document.createElement('div');b.className='opt-btn'+(i===ai?' active':'');b.innerHTML=`<span class="opt-ico">${x.ico}</span>${x.l}`;b.onclick=()=>{document.querySelectorAll('#'+id+' .opt-btn').forEach(e=>e.classList.remove('active'));b.classList.add('active');onSelect(x);updateResult();track();};g.appendChild(b);});}
+buildGrid('recipGrid',RECIPS,x=>selRecip=x);
+buildGrid('needGrid',NEEDS,x=>selNeed=x);
+const ar=document.getElementById('ageRow');
+['Under 30','30–45','45–60','60+'].forEach((a,i)=>{const b=document.createElement('div');b.className='age-btn'+(i===1?' active':'');b.textContent=a;b.onclick=()=>{document.querySelectorAll('.age-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');selAge=a;updateResult();track();};ar.appendChild(b);});
+buildGrid('sizeGrid',SIZES,x=>selSize=x,1);
+function updateResult(){
+  const key=selNeed.id+'-'+selSize.id;
+  const p=PRODUCTS[key]||PRODUCTS['default'];
+  document.getElementById('prodStage').style.background='linear-gradient(150deg,#1a0808,#3d1020)';
+  document.getElementById('prodEmoji').textContent=p.emoji;
+  document.getElementById('prodName').textContent=p.name;
+  document.getElementById('prodSub').textContent='For '+selRecip.l;
+  document.getElementById('resultTitle').textContent=p.name;
+  document.getElementById('resultDesc').textContent=p.desc;
+  document.getElementById('tagRow').innerHTML=p.tags.map(t=>`<div class="tag">${t}</div>`).join('')+'<div class="tag light">Mother\'s Day Special</div>';
+  document.getElementById('sumRecip').textContent=selRecip.l;
+  document.getElementById('sumNeed').textContent=selNeed.l;
+  document.getElementById('sumAge').textContent=selAge;
+  document.getElementById('sumSize').textContent=selSize.l;
+  document.getElementById('sumPrice').textContent=p.price;
+}
+function track(){interacted++;if(interacted>=3&&!couponShown){couponShown=true;document.getElementById('couponCard').classList.add('show');}}
+function copyCode(el,code){navigator.clipboard.writeText(code).catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+function giftNow(){const key=selNeed.id+'-'+selSize.id;const p=PRODUCTS[key]||PRODUCTS['default'];alert(`💝 Gifting ${p.name} to ${selRecip.l}!\n\n🎁 Includes free gift wrapping + personalised card.\n🏷️ Apply MOMCARE25 for 25% off!\n\nHappy Mother's Day! 💐`);}
+function viewSet(){const key=selNeed.id+'-'+selSize.id;const p=PRODUCTS[key]||PRODUCTS['default'];alert(`🔍 ${p.name}\n\n${p.desc}\n\nVisiting Johnson's gift set page...`);}
+updateResult();
+</script>
+</body>
+</html>

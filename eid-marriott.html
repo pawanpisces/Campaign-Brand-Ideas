@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid al-Adha — Marriott</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :var(--bg):#fdf8f0;--gold:#b8860b;--dark-gold:#8a6008;--maroon:#4a0a1a;--cream:#fdf5e8;--text:#1a0a08;--muted:#8a6a5a;--white:#fff;}
+  :root{--bg:#fdf8f0;--gold:#b8860b;--dark-gold:#8a6008;--maroon:#4a0a1a;--cream:#fdf5e8;--text:#1a0a08;--muted:#8a6a5a;--white:#fff;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);font-family:'Jost',sans-serif;color:var(--text);}
+  header{background:linear-gradient(135deg,#1a0808,#2d1a10);padding:14px 40px;display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:'Cormorant Garamond';font-size:24px;font-weight:700;color:#e8c87a;letter-spacing:2px;}
+  .logo span{font-weight:400;font-size:14px;color:rgba(232,200,122,0.6);display:block;letter-spacing:3px;text-transform:uppercase;}
+  .hpill{background:rgba(232,200,122,0.15);border:1px solid rgba(232,200,122,0.4);color:#e8c87a;font-size:12px;font-weight:600;padding:6px 16px;border-radius:999px;}
+  .hero{background:linear-gradient(150deg,#0a0508,#1a0a18,#0a0508);padding:52px 24px 44px;text-align:center;position:relative;overflow:hidden;}
+  .hero-crescent{position:absolute;font-size:200px;opacity:0.04;top:50%;left:50%;transform:translate(-50%,-50%);}
+  .hero-tag{color:#e8c87a;font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;}
+  .hero h1{font-family:'Cormorant Garamond';font-size:clamp(34px,5.5vw,66px);color:#fff;line-height:1.1;margin-bottom:12px;font-weight:700;}
+  .hero h1 em{color:#e8c87a;font-style:italic;}
+  .hero p{color:rgba(255,255,255,0.5);font-size:15px;max-width:440px;margin:0 auto;line-height:1.68;}
+  .flow{max-width:600px;margin:0 auto;padding:28px 20px 80px;display:flex;flex-direction:column;gap:16px;}
+  .ocard{background:var(--white);border-radius:18px;padding:22px 24px;box-shadow:0 4px 18px rgba(0,0,0,0.08);}
+  .ocard-title{font-family:'Cormorant Garamond';font-size:18px;font-weight:700;margin-bottom:14px;}
+  .opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .opt-btn{padding:13px 10px;border-radius:12px;border:1.5px solid #f0e0c8;background:var(--bg);cursor:pointer;text-align:center;font-family:'Jost';font-size:12px;font-weight:600;color:var(--text);transition:all 0.18s;}
+  .opt-btn:hover{border-color:var(--gold);}
+  .opt-btn.active{background:var(--maroon);border-color:var(--maroon);color:#fff;}
+  .opt-ico{font-size:24px;display:block;margin-bottom:4px;}
+  .city-row{display:flex;gap:8px;flex-wrap:wrap;}
+  .city-btn{padding:9px 16px;border-radius:10px;border:1.5px solid #f0e0c8;background:var(--bg);cursor:pointer;font-size:12px;font-weight:600;font-family:'Jost';transition:all 0.18s;}
+  .city-btn:hover{border-color:var(--gold);}
+  .city-btn.active{background:var(--maroon);border-color:var(--maroon);color:#fff;}
+  .nights-row{display:flex;gap:8px;}
+  .nights-btn{flex:1;padding:12px;border-radius:11px;border:1.5px solid #f0e0c8;background:var(--bg);cursor:pointer;text-align:center;font-family:'Jost';font-size:14px;font-weight:700;transition:all 0.18s;}
+  .nights-btn:hover{border-color:var(--gold);}
+  .nights-btn.active{background:var(--maroon);border-color:var(--maroon);color:#fff;}
+
+  /* RESULT */
+  .result-card{background:var(--white);border-radius:18px;overflow:hidden;box-shadow:0 8px 36px rgba(0,0,0,0.12);}
+  .hotel-stage{padding:32px 24px;text-align:center;position:relative;overflow:hidden;min-height:210px;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+  .hs-bg{position:absolute;font-family:'Cormorant Garamond';font-size:80px;font-weight:700;color:rgba(255,255,255,0.04);bottom:-10px;right:8px;font-style:italic;}
+  .hotel-ico{font-size:64px;margin-bottom:10px;filter:drop-shadow(0 6px 24px rgba(0,0,0,0.4));position:relative;z-index:2;}
+  .hotel-name{font-family:'Cormorant Garamond';font-size:22px;font-weight:700;color:#fff;position:relative;z-index:2;}
+  .hotel-location{font-size:13px;color:rgba(255,255,255,0.5);margin-top:3px;position:relative;z-index:2;}
+  .result-body{padding:16px 24px 0;}
+  .result-title{font-family:'Cormorant Garamond';font-size:18px;font-weight:700;}
+  .result-desc{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.6;}
+  .tag-row{display:flex;gap:8px;flex-wrap:wrap;padding:12px 24px;}
+  .tag{background:var(--maroon);color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;}
+  .tag.gold{background:linear-gradient(135deg,var(--gold),var(--dark-gold));}
+  .tag.light{background:var(--bg);color:var(--muted);border:1px solid #f0e0c8;}
+
+  /* Eid package breakdown */
+  .pkg-box{margin:0 24px 14px;background:linear-gradient(135deg,#fdf5e8,#fdf0d8);border:1px solid #e8c87a;border-radius:14px;overflow:hidden;}
+  .pkg-header{background:linear-gradient(135deg,var(--maroon),#3a0a10);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;}
+  .pkg-title{font-family:'Cormorant Garamond';font-size:16px;font-weight:700;color:#e8c87a;}
+  .pkg-badge{background:rgba(232,200,122,0.2);border:1px solid rgba(232,200,122,0.4);color:#e8c87a;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;}
+  .pkg-items{padding:14px 18px;display:flex;flex-direction:column;gap:8px;}
+  .pkg-item{display:flex;align-items:center;gap:10px;font-size:13px;}
+  .pkg-check{color:var(--gold);font-size:14px;flex-shrink:0;}
+
+  .summary-box{margin:0 24px 14px;padding:16px 18px;background:linear-gradient(135deg,#fdf8f0,#fdf2e8);border:1px solid #e8c87a;border-radius:14px;}
+  .sum-hd{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--gold);margin-bottom:10px;}
+  .sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .si{background:#fff;border-radius:8px;padding:9px 12px;}
+  .si-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;font-weight:600;}
+  .si-val{font-size:14px;font-weight:700;}
+  .si-price{grid-column:1/-1;background:linear-gradient(135deg,var(--maroon),#3a0a10);border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;}
+  .si-price .si-lbl{color:rgba(255,255,255,0.6);}
+  .si-price .si-val{color:#e8c87a;font-size:20px;font-family:'Cormorant Garamond';font-weight:700;}
+  .action-row{display:flex;gap:10px;padding:0 24px 22px;}
+  .act-btn{flex:1;padding:14px;border-radius:12px;border:none;cursor:pointer;font-family:'Jost';font-size:14px;font-weight:700;transition:all 0.18s;}
+  .act-p{background:linear-gradient(135deg,var(--maroon),#3a0a10);color:#e8c87a;}
+  .act-p:hover{opacity:0.88;}
+  .act-s{background:var(--bg);color:var(--text);border:1.5px solid #f0e0c8;}
+  .coupon-card{background:linear-gradient(135deg,#0a0508,#1a0a18);border:1px solid #e8c87a;border-radius:18px;padding:26px;text-align:center;display:none;}
+  .coupon-card.show{display:block;animation:popUp 0.45s cubic-bezier(0.34,1.56,0.64,1);}
+  @keyframes popUp{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
+  .c-ico{font-size:38px;margin-bottom:10px;}
+  .c-title{font-family:'Cormorant Garamond';font-size:24px;color:#fff;margin-bottom:6px;font-weight:700;}
+  .c-sub{font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:16px;line-height:1.5;}
+  .c-code{background:rgba(255,255,255,0.08);border:1.5px dashed #e8c87a;border-radius:10px;padding:12px;font-family:monospace;font-size:22px;color:#e8c87a;letter-spacing:5px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px;}
+  .c-note{font-size:11px;color:rgba(255,255,255,0.3);}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Marriott <span>Bonvoy Collection</span></div>
+  <div class="hpill">🌙 Eid al-Adha · 27 Jun</div>
+</header>
+<div class="hero">
+  <div class="hero-crescent">🌙</div>
+  <div class="hero-tag">Eid al-Adha · 27 June 2025</div>
+  <h1>Celebrate Eid<br>in <em>Grand Style</em></h1>
+  <p>This Eid al-Adha, let Marriott create an unforgettable celebration for your family. From festive stays to Eid feasts — plan your perfect experience.</p>
+</div>
+<div class="flow">
+  <div class="ocard">
+    <div class="ocard-title">What kind of Eid celebration?</div>
+    <div class="opt-grid" id="celebGrid"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">Your group</div>
+    <div class="opt-grid" id="groupGrid"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">Choose your city</div>
+    <div class="city-row" id="cityRow"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">Nights of stay</div>
+    <div class="nights-row" id="nightsRow"></div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="result-card">
+    <div class="hotel-stage" id="hotelStage">
+      <div class="hs-bg" id="hsBg">Marriott</div>
+      <div class="hotel-ico" id="hotelIco">🏨</div>
+      <div class="hotel-name" id="hotelName">Marriott Grand</div>
+      <div class="hotel-location" id="hotelLoc">Mumbai, India</div>
+    </div>
+    <div class="result-body">
+      <div class="result-title" id="resultTitle">Your Eid Package</div>
+      <div class="result-desc" id="resultDesc">A curated Eid experience for the whole family.</div>
+    </div>
+    <div class="tag-row" id="tagRow"></div>
+
+    <!-- Package breakdown -->
+    <div class="pkg-box">
+      <div class="pkg-header">
+        <div class="pkg-title">🌙 What's Included</div>
+        <div class="pkg-badge" id="pkgBadge">Eid Special</div>
+      </div>
+      <div class="pkg-items" id="pkgItems"></div>
+    </div>
+
+    <div class="summary-box">
+      <div class="sum-hd">🌙 Your Eid Summary</div>
+      <div class="sum-grid">
+        <div class="si"><div class="si-lbl">Celebration Type</div><div class="si-val" id="sumCeleb">—</div></div>
+        <div class="si"><div class="si-lbl">Group</div><div class="si-val" id="sumGroup">—</div></div>
+        <div class="si"><div class="si-lbl">City</div><div class="si-val" id="sumCity">—</div></div>
+        <div class="si"><div class="si-lbl">Nights</div><div class="si-val" id="sumNights">—</div></div>
+        <div class="si-price">
+          <div><div class="si-lbl">Package From</div><div class="si-val" id="sumPrice">—</div></div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.4)">Per night</div>
+        </div>
+      </div>
+    </div>
+    <div class="action-row">
+      <button class="act-btn act-p" onclick="bookNow()">🌙 Book Eid Package</button>
+      <button class="act-btn act-s" onclick="viewDetails()">🏨 View All Options</button>
+    </div>
+  </div>
+
+  <div class="coupon-card" id="couponCard">
+    <div class="c-ico">🌙</div>
+    <div class="c-title">Eid Mubarak Special!</div>
+    <div class="c-sub">20% off + complimentary Eid dinner for your family<br>— celebrate in Marriott style this Bakrid</div>
+    <div class="c-code" onclick="copyCode(this,'EIDMUBARAK')">EIDMUBARAK</div>
+    <div class="c-note">Valid 25–29 Jun 2025 · Tap to copy</div>
+  </div>
+</div>
+<script>
+const CELEBS=[
+  {id:'family',ico:'👨‍👩‍👧‍👦',l:'Family Gathering'},{id:'staycation',ico:'🛎️',l:'Festive Staycation'},
+  {id:'dining',ico:'🍽️',l:'Eid Feast & Dining'},{id:'getaway',ico:'✈️',l:'Weekend Getaway'},
+];
+const GROUPS=[
+  {id:'couple',ico:'💑',l:'Just the Two of Us'},{id:'family',ico:'👨‍👩‍👧‍👦',l:'Family with Kids'},
+  {id:'extended',ico:'👨‍👩‍👧‍👦👴',l:'Extended Family'},{id:'friends',ico:'👫',l:'Friends Group'},
+];
+const CITIES=['Mumbai','Delhi','Dubai','Hyderabad','Bengaluru','Chennai'];
+const NIGHTS=['1 Night','2 Nights','3 Nights','4+ Nights'];
+const PACKAGES={
+  'family-family':{name:'JW Marriott',ico:'🏰',loc:'Premier Location',price:'₹12,500',bg:'linear-gradient(150deg,#1a0a08,#3d1a10)',desc:'The grandest Eid gathering venue — banquet halls, private family dining, and kids\' Eid activities.',tags:['👨‍👩‍👧‍👦 Family First','🎉 Eid Banquet','🎈 Kids Activities'],pkg:['Eid Sehri & Iftar spread','Private family dining room','Kids Eid activity zone','Traditional Eid décor','Family photo session','Complimentary prayer space']},
+  'staycation-couple':{name:'The Westin',ico:'🏨',loc:'City Centre',price:'₹8,900',bg:'linear-gradient(150deg,#0a0a1a,#1a1a3a)',desc:'An intimate Eid staycation for two — spa, rooftop dining, and personal Eid decoration in your suite.',tags:['💑 Romantic','🛎️ Full Service','✨ Suite Upgrade'],pkg:['Eid suite decoration','Romantic rooftop Eid dinner','Couple\'s spa treatment','Late check-out included','Complimentary champagne','In-room Eid gift basket']},
+  'dining-extended':{name:'Marriott Hotel',ico:'🍽️',loc:'Central City',price:'₹4,500',bg:'linear-gradient(150deg,#0a1a0a,#1a3a1a)',desc:'A legendary Eid feast — traditional and modern cuisines, live cooking stations, whole family invited.',tags:['🍽️ Grand Feast','👨‍👩‍👧‍👦 Whole Family','🎶 Live Entertainment'],pkg:['Traditional Eid biryani station','Live mutton & kebab station','Dessert and mithai spread','Live ghazal performance','Eid flower decoration','Kids meal included']},
+  'getaway-friends':{name:'Courtyard by Marriott',ico:'🏖️',loc:'Resort Location',price:'₹6,800',bg:'linear-gradient(150deg,#001030,#001e50)',desc:'An Eid getaway with your crew — pool parties, late-night lounges, and a special Eid brunch.',tags:['👫 Group Fun','🏊 Pool & Party','🌙 Late Lounge'],pkg:['Group check-in package','Eid poolside brunch','Late night lounge access','Group photo experience','Traditional & modern Eid menu','Special group discount applied']},
+  'default':{name:'Marriott Bonvoy',ico:'🌟',loc:'Multiple Locations',price:'₹9,000',bg:'linear-gradient(150deg,#1a0a08,#3d1a20)',desc:'Wherever and however you celebrate — Marriott has the perfect Eid experience waiting for you.',tags:['🌟 Premium Stay','🌙 Eid Special','🎁 Complimentary Extras'],pkg:['Eid welcome amenity','Traditional Eid dinner','Festive room decoration','Bonvoy points earned','Complimentary breakfast','Late check-out']},
+};
+let selCeleb=CELEBS[0],selGroup=GROUPS[0],selCity='Dubai',selNights='2 Nights',interacted=0,couponShown=false;
+function buildGrid(id,arr,onSel,ai=0){const g=document.getElementById(id);arr.forEach((x,i)=>{const b=document.createElement('div');b.className='opt-btn'+(i===ai?' active':'');b.innerHTML=`<span class="opt-ico">${x.ico}</span>${x.l}`;b.onclick=()=>{document.querySelectorAll('#'+id+' .opt-btn').forEach(e=>e.classList.remove('active'));b.classList.add('active');onSel(x);updateResult();track();};g.appendChild(b);});}
+buildGrid('celebGrid',CELEBS,x=>selCeleb=x);
+buildGrid('groupGrid',GROUPS,x=>selGroup=x);
+const cr=document.getElementById('cityRow');
+CITIES.forEach((c,i)=>{const b=document.createElement('div');b.className='city-btn'+(i===0?' active':'');b.textContent=c;b.onclick=()=>{document.querySelectorAll('.city-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');selCity=c;updateResult();track();};cr.appendChild(b);});
+const nr=document.getElementById('nightsRow');
+NIGHTS.forEach((n,i)=>{const b=document.createElement('div');b.className='nights-btn'+(i===1?' active':'');b.textContent=n;b.onclick=()=>{document.querySelectorAll('.nights-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');selNights=n;updateResult();track();};nr.appendChild(b);});
+function updateResult(){
+  const key=selCeleb.id+'-'+selGroup.id;
+  const p=PACKAGES[key]||PACKAGES['default'];
+  document.getElementById('hotelStage').style.background=p.bg;
+  document.getElementById('hsBg').textContent=p.name;
+  document.getElementById('hotelIco').textContent=p.ico;
+  document.getElementById('hotelName').textContent=p.name;
+  document.getElementById('hotelLoc').textContent=selCity+', India';
+  document.getElementById('resultTitle').textContent=p.name+' Eid Package';
+  document.getElementById('resultDesc').textContent=p.desc;
+  document.getElementById('tagRow').innerHTML=p.tags.map((t,i)=>`<div class="${i===0?'tag':'tag gold'}">${t}</div>`).join('')+'<div class="tag light">Eid al-Adha Special</div>';
+  document.getElementById('pkgItems').innerHTML=p.pkg.map(item=>`<div class="pkg-item"><div class="pkg-check">✦</div><div>${item}</div></div>`).join('');
+  document.getElementById('pkgBadge').textContent=selCeleb.l;
+  document.getElementById('sumCeleb').textContent=selCeleb.l;
+  document.getElementById('sumGroup').textContent=selGroup.l;
+  document.getElementById('sumCity').textContent=selCity;
+  document.getElementById('sumNights').textContent=selNights;
+  document.getElementById('sumPrice').textContent=p.price;
+}
+function track(){interacted++;if(interacted>=3&&!couponShown){couponShown=true;document.getElementById('couponCard').classList.add('show');}}
+function copyCode(el,code){navigator.clipboard.writeText(code).catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+function bookNow(){const key=selCeleb.id+'-'+selGroup.id;const p=PACKAGES[key]||PACKAGES['default'];alert(`🌙 Booking ${p.name} Eid Package!\n\n📍 ${selCity} · ${selNights}\n💰 From ${p.price}/night\n\n🏷️ Apply EIDMUBARAK for 20% off + complimentary Eid dinner!\n\nEid Mubarak! 🌙`);}
+function viewDetails(){alert(`🏨 Viewing all Marriott Eid packages in ${selCity}...\n\nOpening Marriott Bonvoy website for full options and availability.`);}
+updateResult();
+</script>
+</body>
+</html>

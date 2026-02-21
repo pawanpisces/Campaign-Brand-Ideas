@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Friday Getaway — Agoda</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f7f4ef; --deep:#1a1208; --wine:#5c1a1a; --gold:#c9993a; --sand:#e8dcc8; --text:#1a1208; --muted:#8a7a62; --white:#fff; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:'DM Sans',sans-serif; min-height:100vh; }
+
+  header { background:var(--deep); padding:16px 48px; display:flex; align-items:center; justify-content:space-between; }
+  .logo { font-family:'Cormorant Garamond'; font-size:26px; font-weight:600; color:#fff; }
+  .logo span { color:var(--gold); }
+  .pill { background:rgba(201,153,58,0.2); border:1px solid var(--gold); color:var(--gold); padding:6px 18px; border-radius:999px; font-size:12px; font-weight:600; }
+
+  /* HERO */
+  .hero { background:linear-gradient(160deg,var(--deep),#2d1a08,#1a1208); padding:60px 24px 50px; text-align:center; position:relative; overflow:hidden; }
+  .hero-cross { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:180px; height:280px; opacity:0.04; pointer-events:none; }
+  .hero-cross::before { content:''; position:absolute; top:0; left:50%; transform:translateX(-50%); width:32px; height:100%; background:#fff; border-radius:4px; }
+  .hero-cross::after { content:''; position:absolute; top:28%; left:0; width:100%; height:32px; background:#fff; border-radius:4px; }
+  .hero-eyebrow { color:var(--gold); font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; margin-bottom:14px; }
+  .hero h1 { font-family:'Cormorant Garamond'; font-size:clamp(38px,6vw,68px); color:#fff; line-height:1.1; margin-bottom:12px; font-weight:600; }
+  .hero h1 em { color:var(--gold); font-style:italic; }
+  .hero p { color:rgba(255,255,255,0.55); font-size:15px; max-width:480px; margin:0 auto; line-height:1.7; }
+
+  /* MAIN FLOW — single column */
+  .flow { max-width:620px; margin:0 auto; padding:36px 20px 80px; display:flex; flex-direction:column; gap:18px; }
+
+  /* OPTION CARDS */
+  .ocard { background:var(--white); border-radius:18px; padding:22px 24px; box-shadow:0 4px 18px rgba(0,0,0,0.08); }
+  .ocard-title { font-family:'Cormorant Garamond'; font-size:17px; font-weight:600; margin-bottom:14px; color:var(--text); }
+
+  /* Mood */
+  .mood-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .mood-btn { padding:12px 10px; border-radius:11px; border:1.5px solid var(--sand); background:var(--bg); cursor:pointer; text-align:center; font-size:13px; font-family:'DM Sans'; font-weight:500; color:var(--text); transition:all 0.18s; }
+  .mood-btn:hover { border-color:var(--wine); }
+  .mood-btn.active { background:var(--wine); border-color:var(--wine); color:#fff; }
+  .mood-emoji { font-size:22px; display:block; margin-bottom:4px; }
+
+  /* People */
+  .people-row { display:flex; gap:9px; flex-wrap:wrap; }
+  .people-btn { width:46px; height:46px; border-radius:10px; border:1.5px solid var(--sand); background:var(--bg); cursor:pointer; font-size:15px; font-weight:700; color:var(--text); font-family:'DM Sans'; transition:all 0.18s; display:flex; align-items:center; justify-content:center; }
+  .people-btn:hover { border-color:var(--wine); }
+  .people-btn.active { background:var(--wine); border-color:var(--wine); color:#fff; }
+
+  /* Budget */
+  .budget-display { text-align:center; margin-bottom:12px; }
+  .budget-amt { font-family:'Cormorant Garamond'; font-size:32px; font-weight:600; color:var(--wine); }
+  .budget-lbl { font-size:12px; color:var(--muted); }
+  input[type=range] { width:100%; appearance:none; height:5px; border-radius:99px; outline:none; cursor:pointer; }
+  input[type=range]::-webkit-slider-thumb { appearance:none; width:22px; height:22px; border-radius:50%; background:var(--wine); cursor:pointer; box-shadow:0 2px 8px rgba(92,26,26,0.35); }
+  .range-labels { display:flex; justify-content:space-between; font-size:11px; color:#bbb; margin-top:6px; }
+
+  /* Duration */
+  .dur-row { display:flex; gap:10px; }
+  .dur-btn { flex:1; padding:12px 6px; border-radius:11px; border:1.5px solid var(--sand); background:var(--bg); text-align:center; cursor:pointer; font-family:'DM Sans'; font-size:14px; font-weight:600; color:var(--text); transition:all 0.18s; }
+  .dur-btn:hover { border-color:var(--wine); }
+  .dur-btn.active { background:var(--wine); border-color:var(--wine); color:#fff; }
+
+  /* Destinations */
+  .dest-list { display:flex; flex-direction:column; gap:9px; }
+  .dest-opt { display:flex; align-items:center; gap:14px; padding:12px 14px; border-radius:12px; border:1.5px solid var(--sand); cursor:pointer; transition:all 0.18s; background:var(--bg); }
+  .dest-opt:hover { border-color:var(--wine); background:#fff; }
+  .dest-opt.active { border-color:var(--wine); background:#fff8f3; }
+  .dest-emo { font-size:26px; flex-shrink:0; }
+  .dest-info { flex:1; }
+  .dest-iname { font-size:15px; font-weight:700; }
+  .dest-isub { font-size:12px; color:var(--muted); margin-top:2px; }
+  .dest-price { font-size:14px; font-weight:700; color:var(--wine); white-space:nowrap; }
+  .dest-check { color:var(--wine); font-size:18px; opacity:0; transition:opacity 0.2s; margin-left:6px; }
+  .dest-opt.active .dest-check { opacity:1; }
+
+  /* ── DESTINATION RESULT CARD (shown after selection) ── */
+  .result-card { background:var(--white); border-radius:22px; overflow:hidden; box-shadow:0 8px 36px rgba(0,0,0,0.12); }
+  @keyframes slideIn { from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none} }
+
+  .result-visual { height:240px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+  .result-art { font-family:'Cormorant Garamond'; font-size:90px; font-weight:600; color:rgba(255,255,255,0.07); position:absolute; bottom:-8px; right:8px; line-height:1; letter-spacing:-4px; }
+  .result-scene { position:relative; z-index:2; text-align:center; }
+  .result-emoji { font-size:72px; display:block; margin-bottom:8px; filter:drop-shadow(0 8px 24px rgba(0,0,0,0.3)); }
+  .result-name { font-family:'Cormorant Garamond'; font-size:28px; font-weight:600; color:#fff; text-shadow:0 2px 12px rgba(0,0,0,0.5); }
+
+  .result-body { padding:20px 24px 0; }
+  .result-title { font-family:'Cormorant Garamond'; font-size:22px; font-weight:600; }
+  .result-sub { font-size:13px; color:var(--muted); margin-top:3px; }
+  .tag-row { display:flex; gap:8px; flex-wrap:wrap; padding:12px 24px; }
+  .tag { background:var(--wine); color:#fff; border-radius:999px; padding:4px 12px; font-size:12px; font-weight:600; }
+  .tag.outline { background:var(--bg); color:var(--muted); border:1px solid var(--sand); }
+
+  /* Summary */
+  .summary-box { margin:0 24px 16px; padding:16px 18px; background:linear-gradient(135deg,#fffbf2,#fff8e8); border:1px solid var(--gold); border-radius:14px; }
+  .summary-hd { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--gold); margin-bottom:12px; }
+  .summary-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .si { background:#fff; border-radius:8px; padding:9px 12px; }
+  .si-lbl { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:2px; font-weight:600; }
+  .si-val { font-size:14px; font-weight:700; }
+  .si-total { grid-column:1/-1; background:var(--wine); border-radius:8px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; }
+  .si-total .si-lbl { color:rgba(255,255,255,0.6); }
+  .si-total .si-val { color:#fff; font-size:20px; font-family:'Cormorant Garamond'; }
+
+  .price-row { display:flex; align-items:center; justify-content:space-between; padding:0 24px 12px; }
+  .pl { font-family:'Cormorant Garamond'; font-size:24px; font-weight:600; color:var(--wine); }
+  .ps { font-size:12px; color:var(--muted); }
+  .disc-chip { background:#fff8ec; border:1px solid #ffd590; color:#a06800; padding:5px 13px; border-radius:6px; font-size:12px; font-weight:700; }
+
+  .action-row { display:flex; gap:10px; padding:0 24px 24px; }
+  .act-btn { flex:1; padding:14px; border-radius:12px; border:none; cursor:pointer; font-family:'DM Sans'; font-size:14px; font-weight:700; transition:all 0.18s; }
+  .act-p { background:var(--wine); color:#fff; }
+  .act-p:hover { background:#7a2020; }
+  .act-s { background:var(--bg); color:var(--text); border:1.5px solid var(--sand); }
+
+  /* COUPON */
+  .coupon-card { background:linear-gradient(135deg,var(--deep),#2d1a08); border:1px solid var(--gold); border-radius:20px; padding:28px; text-align:center; display:none; }
+  .coupon-card.show { display:block; animation:popUp 0.45s cubic-bezier(0.34,1.56,0.64,1); }
+  @keyframes popUp { from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1} }
+  .c-ico { font-size:40px; margin-bottom:12px; }
+  .c-title { font-family:'Cormorant Garamond'; font-size:22px; color:#fff; margin-bottom:8px; }
+  .c-sub { font-size:13px; color:rgba(255,255,255,0.5); margin-bottom:18px; line-height:1.6; }
+  .c-code { background:rgba(255,255,255,0.08); border:1.5px dashed var(--gold); border-radius:10px; padding:12px 20px; font-family:monospace; font-size:22px; color:var(--gold); letter-spacing:5px; font-weight:800; cursor:pointer; user-select:all; margin-bottom:8px; transition:background 0.2s; }
+  .c-code:hover { background:rgba(255,255,255,0.14); }
+  .c-note { font-size:11px; color:rgba(255,255,255,0.3); }
+
+  @media (max-width:480px) { header{padding:14px 18px;} .hero{padding:48px 18px 40px;} .mood-grid{grid-template-columns:1fr 1fr;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span>ago</span>da</div>
+  <div class="pill">✝ Good Friday Getaway · 3 April</div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-cross"></div>
+  <div class="hero-eyebrow">Good Friday · 3 April 2025</div>
+  <h1>A Long Weekend<br>to <em>Reset Your Soul</em></h1>
+  <p>Good Friday gives you a 3-day window. Use it to step away, slow down, and discover a place that restores you. Tell us your mood — we'll plan it.</p>
+</div>
+
+<!-- SINGLE COLUMN FLOW -->
+<div class="flow">
+
+  <!-- 1. MOOD -->
+  <div class="ocard">
+    <div class="ocard-title">What kind of escape do you need?</div>
+    <div class="mood-grid" id="moodGrid"></div>
+  </div>
+
+  <!-- 2. PEOPLE -->
+  <div class="ocard">
+    <div class="ocard-title">Number of People</div>
+    <div class="people-row" id="peopleRow"></div>
+  </div>
+
+  <!-- 3. BUDGET -->
+  <div class="ocard">
+    <div class="ocard-title">Your budget per person</div>
+    <div class="budget-display">
+      <div class="budget-amt" id="budgetAmt">₹10,000</div>
+      <div class="budget-lbl">per person for the trip</div>
+    </div>
+    <input type="range" id="budgetSlider" min="2000" max="30000" step="500" value="10000" oninput="updateBudget(this.value)">
+    <div class="range-labels"><span>₹2,000</span><span>₹30,000</span></div>
+  </div>
+
+  <!-- 4. DURATION -->
+  <div class="ocard">
+    <div class="ocard-title">Trip Length</div>
+    <div class="dur-row">
+      <div class="dur-btn" onclick="selectDur(this,'2 Nights')">2 Nights</div>
+      <div class="dur-btn active" onclick="selectDur(this,'3 Nights')">3 Nights</div>
+      <div class="dur-btn" onclick="selectDur(this,'4 Nights')">4 Nights</div>
+    </div>
+  </div>
+
+  <!-- 5. DESTINATION -->
+  <div class="ocard">
+    <div class="ocard-title">Choose your destination</div>
+    <div class="dest-list" id="destList"></div>
+  </div>
+
+  <!-- 6. DESTINATION RESULT CARD (appears after destination selected) -->
+  <div class="result-card" id="resultCard">
+    <div class="result-visual" id="resultVisual">
+      <div class="result-art" id="resultArt">GOA</div>
+      <div class="result-scene">
+        <span class="result-emoji" id="resultEmoji">🏖️</span>
+        <div class="result-name" id="resultName">Goa, India</div>
+      </div>
+    </div>
+
+    <div class="result-body">
+      <div class="result-title" id="resultTitle">Beachside Peace Retreat</div>
+      <div class="result-sub" id="resultSub">3 Nights · Beach resort · Quiet zones available</div>
+    </div>
+
+    <div class="tag-row" id="tagRow"></div>
+
+    <!-- Trip Summary -->
+    <div class="summary-box">
+      <div class="summary-hd">✈️ Your Trip Summary</div>
+      <div class="summary-grid">
+        <div class="si"><div class="si-lbl">Destination</div><div class="si-val" id="sumDest">—</div></div>
+        <div class="si"><div class="si-lbl">Mood</div><div class="si-val" id="sumMood">—</div></div>
+        <div class="si"><div class="si-lbl">Travellers</div><div class="si-val" id="sumPeople">—</div></div>
+        <div class="si"><div class="si-lbl">Duration</div><div class="si-val" id="sumDur">—</div></div>
+        <div class="si"><div class="si-lbl">Budget / Person</div><div class="si-val" id="sumBudget">—</div></div>
+        <div class="si"><div class="si-lbl">Price / Person</div><div class="si-val" id="sumPrice">—</div></div>
+        <div class="si-total">
+          <div><div class="si-lbl">Total Trip Cost</div><div class="si-val" id="sumTotal">—</div></div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5)">incl. breakfast</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="price-row">
+      <div><div class="pl" id="resultPrice">₹8,499</div><div class="ps">per person · incl. breakfast</div></div>
+      <div class="disc-chip">🏷️ 18% off this weekend</div>
+    </div>
+    <div class="action-row">
+      <button class="act-btn act-p" onclick="bookNow()">🏨 Book This Getaway</button>
+      <button class="act-btn act-s" onclick="saveTrip()">🔖 Save Trip</button>
+    </div>
+  </div>
+
+  <!-- 7. COUPON (last — unlocks after 3 interactions) -->
+  <div class="coupon-card" id="couponCard">
+    <div class="c-ico">✈️</div>
+    <div class="c-title">Good Friday Offer Unlocked!</div>
+    <div class="c-sub">Use this code for extra 12% off<br>on your Good Friday booking on Agoda</div>
+    <div class="c-code" onclick="copyCode()">GOODFRIDAY</div>
+    <div class="c-note">Valid 1–6 April 2025 · Tap to copy</div>
+  </div>
+
+</div>
+
+<script>
+const MOODS = [
+  { id:'beach',     label:'Beach & Sea',   emoji:'🏖️' },
+  { id:'mountain',  label:'Hills & Peace', emoji:'🏔️' },
+  { id:'spiritual', label:'Spiritual',     emoji:'🕊️' },
+  { id:'city',      label:'City Break',    emoji:'🌆' },
+];
+const DESTINATIONS = [
+  { id:'goa',       emoji:'🏖️', name:'Goa, India',         sub:'Beach · Resorts · Peaceful',   mood:'beach',    price:8499,  bg:'linear-gradient(160deg,#1a4a6e,#0d2d44)', art:'GOA',     tags:['🌊 Beach','🧘 Wellness','🌅 Sunrise views'] },
+  { id:'kerala',    emoji:'🌴', name:'Kerala Backwaters',   sub:'Houseboats · Nature · Calm',   mood:'beach',    price:9800,  bg:'linear-gradient(160deg,#0a3d1a,#1a5c2d)', art:'KERALA',  tags:['🌴 Nature','🛶 Houseboat','🌿 Serene'] },
+  { id:'coorg',     emoji:'☕', name:'Coorg, Karnataka',    sub:'Coffee · Mist · Hills',        mood:'mountain', price:7200,  bg:'linear-gradient(160deg,#2d3d1a,#1a2d0a)', art:'COORG',   tags:['🌿 Hills','☕ Coffee','🌫️ Mist'] },
+  { id:'shimla',    emoji:'🏔️', name:'Shimla, HP',          sub:'Mountains · Snow · Clean air', mood:'mountain', price:8100,  bg:'linear-gradient(160deg,#1a2d4a,#0d1a2d)', art:'SHIMLA',  tags:['❄️ Snow','🏔️ Mountains','🌲 Pine'] },
+  { id:'varanasi',  emoji:'🪔', name:'Varanasi, UP',         sub:'Spiritual · Ganges · Ancient', mood:'spiritual',price:5900,  bg:'linear-gradient(160deg,#3d2000,#5c3300)', art:'BANARAS', tags:['🪔 Spiritual','🌊 Ganges','🛕 Temples'] },
+  { id:'rishikesh', emoji:'🧘', name:'Rishikesh, UK',        sub:'Yoga · River · Meditation',   mood:'spiritual',price:6400,  bg:'linear-gradient(160deg,#1a3d2d,#0a2d1a)', art:'HRISHI',  tags:['🧘 Yoga','🌊 River','🌄 Mountains'] },
+  { id:'mumbai',    emoji:'🌆', name:'Mumbai, MH',           sub:'Urban · Art · Food trail',    mood:'city',     price:7800,  bg:'linear-gradient(160deg,#1a1a3d,#0d0d2d)', art:'MUMBAI',  tags:['🎭 Art','🍽️ Food','🌃 Nightlife'] },
+  { id:'delhi',     emoji:'🏛️', name:'Delhi, NCR',           sub:'History · Culture · Food',    mood:'city',     price:6200,  bg:'linear-gradient(160deg,#2d1a00,#1a0d00)', art:'DELHI',   tags:['🏛️ History','🍛 Food','🎨 Culture'] },
+];
+
+let selMood='beach', selDest=null, selPeople=2, selDur='3 Nights', selBudget=10000;
+let couponShown=false, interacted=0;
+
+/* ── MOODS ── */
+const mg = document.getElementById('moodGrid');
+MOODS.forEach((m,i)=>{
+  const b=document.createElement('div');
+  b.className='mood-btn'+(i===0?' active':''); b.id='mood-'+m.id;
+  b.innerHTML=`<span class="mood-emoji">${m.emoji}</span>${m.label}`;
+  b.onclick=()=>{
+    document.querySelectorAll('.mood-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); selMood=m.id;
+    buildDestList(); track();
+  };
+  mg.appendChild(b);
+});
+
+/* ── PEOPLE ── */
+const pr=document.getElementById('peopleRow');
+for(let i=1;i<=8;i++){
+  const b=document.createElement('div');
+  b.className='people-btn'+(i===2?' active':''); b.textContent=i;
+  b.onclick=()=>{
+    document.querySelectorAll('.people-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); selPeople=i;
+    if(selDest) updateResult(); track();
+  };
+  pr.appendChild(b);
+}
+
+/* ── BUDGET ── */
+function updateBudget(v){
+  selBudget=Number(v);
+  document.getElementById('budgetAmt').textContent='₹'+selBudget.toLocaleString('en-IN');
+  const pct=(v-2000)/(30000-2000)*100;
+  document.getElementById('budgetSlider').style.background=`linear-gradient(90deg,var(--wine) ${pct}%,var(--sand) ${pct}%)`;
+  if(selDest) updateResult();
+  track();
+}
+updateBudget(10000);
+
+/* ── DURATION ── */
+function selectDur(el,v){
+  document.querySelectorAll('.dur-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active'); selDur=v;
+  if(selDest) updateResult();
+  track();
+}
+
+/* ── DEST LIST ── */
+function buildDestList(){
+  const dl=document.getElementById('destList'); dl.innerHTML='';
+  DESTINATIONS.filter(d=>d.mood===selMood).forEach(d=>{
+    const el=document.createElement('div');
+    el.className='dest-opt'+(selDest&&d.id===selDest.id?' active':''); el.id='dopt-'+d.id;
+    el.innerHTML=`<span class="dest-emo">${d.emoji}</span>
+      <div class="dest-info"><div class="dest-iname">${d.name}</div><div class="dest-isub">${d.sub}</div></div>
+      <div class="dest-price">₹${d.price.toLocaleString('en-IN')}</div>
+      <span class="dest-check">✓</span>`;
+    el.onclick=()=>{ selectDest(d); track(); };
+    dl.appendChild(el);
+  });
+}
+
+function selectDest(d){
+  selDest=d;
+  document.querySelectorAll('.dest-opt').forEach(x=>x.classList.remove('active'));
+  const el=document.getElementById('dopt-'+d.id); if(el) el.classList.add('active');
+  updateResult();
+  const rc=document.getElementById('resultCard');
+  rc.classList.add('show');
+}
+
+function updateResult(){
+  if(!selDest) return;
+  const d=selDest;
+  const total=d.price*selPeople;
+  const moodLabel=MOODS.find(m=>m.id===selMood)?.label||selMood;
+
+  // Visual
+  document.getElementById('resultVisual').style.background=d.bg;
+  document.getElementById('resultArt').textContent=d.art;
+  document.getElementById('resultEmoji').textContent=d.emoji;
+  document.getElementById('resultName').textContent=d.name;
+  document.getElementById('resultTitle').textContent=d.sub.split('·')[0].trim()+' Retreat';
+  document.getElementById('resultSub').textContent=selDur+' · '+d.sub;
+  document.getElementById('resultPrice').textContent='₹'+d.price.toLocaleString('en-IN');
+
+  // Tags
+  document.getElementById('tagRow').innerHTML=
+    d.tags.map(t=>`<div class="tag">${t}</div>`).join('')+
+    '<div class="tag outline">Good Friday special</div>';
+
+  // Summary
+  document.getElementById('sumDest').textContent=d.name;
+  document.getElementById('sumMood').textContent=moodLabel;
+  document.getElementById('sumPeople').textContent=selPeople+(selPeople===1?' Person':' People');
+  document.getElementById('sumDur').textContent=selDur;
+  document.getElementById('sumBudget').textContent='₹'+selBudget.toLocaleString('en-IN');
+  document.getElementById('sumPrice').textContent='₹'+d.price.toLocaleString('en-IN');
+  document.getElementById('sumTotal').textContent='₹'+total.toLocaleString('en-IN');
+}
+
+function track(){
+  interacted++;
+  if(interacted>=3&&!couponShown){
+    couponShown=true;
+    const c=document.getElementById('couponCard');
+    c.classList.add('show');
+    setTimeout(()=>c.scrollIntoView({behavior:'smooth',block:'nearest'}),300);
+  }
+}
+
+function copyCode(){
+  navigator.clipboard.writeText('GOODFRIDAY').catch(()=>{});
+  const el=document.querySelector('.c-code');
+  el.textContent='✓ Copied!';
+  setTimeout(()=>{el.textContent='GOODFRIDAY';},2000);
+}
+function bookNow(){
+  if(!selDest){alert('Please choose a destination first!');return;}
+  alert(`✈️ Booking ${selDest.name}!\n\n👥 ${selPeople} ${selPeople===1?'Person':'People'} · ${selDur}\n💰 Total: ₹${(selDest.price*selPeople).toLocaleString('en-IN')}\n\n🏷️ Apply GOODFRIDAY at checkout for extra 12% off.`);
+}
+function saveTrip(){
+  if(!selDest){alert('Please choose a destination first!');return;}
+  alert(`🔖 ${selDest.name} saved to your Agoda wishlist!`);
+}
+
+buildDestList();
+selectDest(DESTINATIONS[0]); // show result card with default values on load
+</script>
+</body>
+</html>

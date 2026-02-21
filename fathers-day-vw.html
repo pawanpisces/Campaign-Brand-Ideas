@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Father's Day — Volkswagen</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f0f2f7;--vw-blue:#001e50;--silver:#c8ccd8;--red:#d0001c;--text:#001e50;--muted:#5a6a8a;--white:#fff;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);font-family:'Inter',sans-serif;color:var(--text);}
+  header{background:var(--vw-blue);padding:14px 40px;display:flex;align-items:center;justify-content:space-between;}
+  .logo{display:flex;align-items:center;gap:10px;}
+  .vw-circle{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.4);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:#fff;font-family:'Barlow Condensed';}
+  .logo-text{font-family:'Barlow Condensed';font-size:22px;font-weight:900;color:#fff;letter-spacing:2px;}
+  .hpill{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;font-size:12px;font-weight:700;padding:6px 16px;border-radius:999px;}
+  .hero{background:linear-gradient(150deg,#001030,#001e50,#000820);padding:52px 24px 44px;text-align:center;position:relative;overflow:hidden;}
+  .hero-road{position:absolute;font-size:160px;opacity:0.04;top:50%;left:50%;transform:translate(-50%,-50%);}
+  .hero-tag{color:#a0b8e8;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;}
+  .hero h1{font-family:'Barlow Condensed';font-size:clamp(44px,8vw,88px);color:#fff;line-height:0.95;letter-spacing:1px;margin-bottom:14px;text-transform:uppercase;}
+  .hero h1 span{color:#a0b8e8;}
+  .hero p{color:rgba(255,255,255,0.5);font-size:15px;max-width:440px;margin:0 auto;line-height:1.68;}
+  .flow{max-width:600px;margin:0 auto;padding:28px 20px 80px;display:flex;flex-direction:column;gap:16px;}
+  .ocard{background:var(--white);border-radius:18px;padding:22px 24px;box-shadow:0 4px 18px rgba(0,0,0,0.08);}
+  .ocard-title{font-family:'Barlow Condensed';font-size:20px;font-weight:700;letter-spacing:0.5px;margin-bottom:14px;}
+  .opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .opt-btn{padding:13px 10px;border-radius:12px;border:1.5px solid #d8dce8;background:var(--bg);cursor:pointer;text-align:center;font-family:'Inter';font-size:12px;font-weight:600;color:var(--text);transition:all 0.18s;}
+  .opt-btn:hover{border-color:var(--vw-blue);}
+  .opt-btn.active{background:var(--vw-blue);border-color:var(--vw-blue);color:#fff;}
+  .opt-ico{font-size:24px;display:block;margin-bottom:4px;}
+
+  /* Car visual */
+  .car-stage{background:linear-gradient(150deg,#001030,#001e50);border-radius:16px;padding:28px 20px;text-align:center;position:relative;overflow:hidden;margin-bottom:12px;}
+  .car-road{position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);}
+  .car-emoji{font-size:70px;filter:drop-shadow(0 8px 24px rgba(0,0,0,0.5));transition:all 0.3s;}
+  .car-model-name{font-family:'Barlow Condensed';font-size:20px;font-weight:900;color:#fff;letter-spacing:2px;margin-top:10px;text-transform:uppercase;}
+  .car-tagline{font-size:12px;color:rgba(255,255,255,0.4);margin-top:3px;}
+
+  /* Route builder */
+  .route-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+  .route-btn{padding:11px 8px;border-radius:10px;border:1.5px solid #d8dce8;background:var(--bg);cursor:pointer;text-align:center;font-family:'Inter';font-size:11px;font-weight:600;color:var(--text);transition:all 0.18s;}
+  .route-btn:hover{border-color:var(--vw-blue);}
+  .route-btn.active{background:var(--vw-blue);border-color:var(--vw-blue);color:#fff;}
+  .route-ico{font-size:20px;display:block;margin-bottom:3px;}
+
+  /* Summary */
+  .summary-box{margin:0 24px 14px;padding:16px 18px;background:linear-gradient(135deg,#f0f4ff,#e8eeff);border:1px solid #b0c0e8;border-radius:14px;}
+  .sum-hd{font-family:'Barlow Condensed';font-size:15px;font-weight:700;letter-spacing:1px;color:var(--vw-blue);margin-bottom:10px;}
+  .sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .si{background:#fff;border-radius:8px;padding:9px 12px;}
+  .si-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;font-weight:600;}
+  .si-val{font-size:14px;font-weight:700;}
+  .si-price{grid-column:1/-1;background:var(--vw-blue);border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;}
+  .si-price .si-lbl{color:rgba(255,255,255,0.6);}
+  .si-price .si-val{color:#fff;font-family:'Barlow Condensed';font-size:22px;letter-spacing:1px;}
+  .action-row{display:flex;gap:10px;padding:0 24px 22px;}
+  .act-btn{flex:1;padding:14px;border-radius:12px;border:none;cursor:pointer;font-family:'Inter';font-size:14px;font-weight:700;transition:all 0.18s;}
+  .act-p{background:var(--vw-blue);color:#fff;}
+  .act-p:hover{background:#000820;}
+  .act-s{background:var(--bg);color:var(--text);border:1.5px solid #d8dce8;}
+  .coupon-card{background:linear-gradient(135deg,#001030,#001e50);border:1px solid #a0b8e8;border-radius:18px;padding:26px;text-align:center;display:none;}
+  .coupon-card.show{display:block;animation:popUp 0.45s cubic-bezier(0.34,1.56,0.64,1);}
+  @keyframes popUp{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
+  .c-ico{font-size:38px;margin-bottom:10px;}
+  .c-title{font-family:'Barlow Condensed';font-size:26px;color:#fff;letter-spacing:1px;margin-bottom:6px;}
+  .c-sub{font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:16px;line-height:1.5;}
+  .c-code{background:rgba(255,255,255,0.08);border:1.5px dashed #a0b8e8;border-radius:10px;padding:12px;font-family:monospace;font-size:22px;color:#a0b8e8;letter-spacing:5px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px;}
+  .c-note{font-size:11px;color:rgba(255,255,255,0.3);}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><div class="vw-circle">VW</div><div class="logo-text">VOLKSWAGEN</div></div>
+  <div class="hpill">👨 Father's Day · 21 Jun</div>
+</header>
+<div class="hero">
+  <div class="hero-road">🛣️</div>
+  <div class="hero-tag">Father's Day · 21 June 2025</div>
+  <h1>Dad's Dream<br><span>Drive Awaits</span></h1>
+  <p>The best gift you can give Dad this Father's Day is a drive he'll never forget. Pick his personality, choose his VW, plan the perfect route.</p>
+</div>
+<div class="flow">
+  <!-- Dad personality -->
+  <div class="ocard">
+    <div class="ocard-title">What kind of dad is he?</div>
+    <div class="opt-grid" id="dadGrid"></div>
+  </div>
+
+  <!-- VW Model -->
+  <div class="ocard">
+    <div class="ocard-title">His dream Volkswagen</div>
+    <div class="car-stage">
+      <div class="car-road"></div>
+      <div class="car-emoji" id="carEmoji">🚗</div>
+      <div class="car-model-name" id="carModel">Volkswagen Virtus</div>
+      <div class="car-tagline" id="carTagline">Born to impress</div>
+    </div>
+    <div class="opt-grid" id="modelGrid"></div>
+  </div>
+
+  <!-- Road trip route -->
+  <div class="ocard">
+    <div class="ocard-title">Pick the perfect road trip route</div>
+    <div class="route-grid" id="routeGrid"></div>
+  </div>
+
+  <!-- Trip vibe -->
+  <div class="ocard">
+    <div class="ocard-title">Trip vibe</div>
+    <div class="opt-grid" id="vibeGrid"></div>
+  </div>
+
+  <!-- RESULT -->
+  <div style="background:var(--white);border-radius:18px;overflow:hidden;box-shadow:0 8px 36px rgba(0,0,0,0.1);">
+    <div style="background:linear-gradient(150deg,#001030,#001e50);padding:24px;text-align:center;position:relative;overflow:hidden;">
+      <div style="position:absolute;font-family:'Barlow Condensed';font-size:80px;font-weight:900;color:rgba(255,255,255,0.04);bottom:-10px;right:8px;text-transform:uppercase;" id="resultBg">DRIVE</div>
+      <div style="font-family:'Barlow Condensed';font-size:26px;font-weight:900;color:#fff;letter-spacing:2px;text-transform:uppercase;position:relative;z-index:2;" id="resultHeadline">DAD'S PERFECT DRIVE</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.45);margin-top:4px;position:relative;z-index:2;" id="resultTagline">An unforgettable Father's Day road trip</div>
+    </div>
+    <div style="padding:16px 24px 0;">
+      <div style="font-size:17px;font-weight:800;" id="resultTitle">The Classic Road Tripper</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:6px;line-height:1.6;" id="resultDesc">A scenic coastal drive in the Virtus — windows down, classic songs on, just Dad and the open road.</div>
+    </div>
+    <div class="tag-row" id="tagRow" style="display:flex;gap:8px;flex-wrap:wrap;padding:12px 24px;"></div>
+    <div class="summary-box">
+      <div class="sum-hd">🚗 TRIP SUMMARY</div>
+      <div class="sum-grid">
+        <div class="si"><div class="si-lbl">Dad Type</div><div class="si-val" id="sumDad">—</div></div>
+        <div class="si"><div class="si-lbl">His VW</div><div class="si-val" id="sumModel">—</div></div>
+        <div class="si"><div class="si-lbl">Route</div><div class="si-val" id="sumRoute">—</div></div>
+        <div class="si"><div class="si-lbl">Trip Vibe</div><div class="si-val" id="sumVibe">—</div></div>
+        <div class="si-price">
+          <div><div class="si-lbl">Starting Price</div><div class="si-val" id="sumPrice">—</div></div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.4)">Ex-showroom</div>
+        </div>
+      </div>
+    </div>
+    <div class="action-row">
+      <button class="act-btn act-p" onclick="bookTestDrive()">🚗 Book Test Drive for Dad</button>
+      <button class="act-btn act-s" onclick="shareTrip()">📤 Share This Trip Plan</button>
+    </div>
+  </div>
+
+  <div class="coupon-card" id="couponCard">
+    <div class="c-ico">👨</div>
+    <div class="c-title">Father's Day Special!</div>
+    <div class="c-sub">Free accessories worth ₹15,000 + priority test drive<br>on any VW booking this Father's Day</div>
+    <div class="c-code" onclick="copyCode(this,'DADDRIVE')">DADDRIVE</div>
+    <div class="c-note">Valid 19–22 Jun 2025 · Tap to copy</div>
+  </div>
+</div>
+<script>
+const DADS=[
+  {id:'adventurer',ico:'🏔️',l:'The Adventurer',desc:'Always looking for the next road to conquer',color:'#001e50'},
+  {id:'classic',ico:'🎵',l:'The Classic Man',desc:'Old school, loves a good cruise',color:'#1a0a00'},
+  {id:'family',ico:'👨‍👩‍👧',l:'The Family Man',desc:'Best trips are family trips',color:'#0a1a00'},
+  {id:'tech',ico:'💡',l:'The Tech Dad',desc:'Latest features, best performance',color:'#0a001a'},
+];
+const MODELS=[
+  {id:'virtus',ico:'🚗',l:'Virtus',price:'₹11.56L+',tagline:'Born to impress',desc:'The Virtus blends German precision with sporty styling — perfect for the dad who values elegance and performance.'},
+  {id:'taigun',ico:'🚙',l:'Taigun',price:'₹11.69L+',tagline:'Dominate every terrain',desc:'The Taigun SUV is built for dads who want commanding presence on both city roads and weekend escapes.'},
+  {id:'tiguan',ico:'🚐',l:'Tiguan',price:'₹35.17L+',tagline:'The ultimate family SUV',desc:'German engineering at its finest — the Tiguan gives Dad the space, power, and luxury he truly deserves.'},
+  {id:'id4',ico:'⚡',l:'ID.4 (EV)',price:'₹34.50L+',tagline:'Electric. Effortless.',desc:'The future-forward dad deserves the future-forward car. The ID.4 delivers zero emissions and maximum performance.'},
+];
+const ROUTES=[
+  {id:'coastal',ico:'🌊',l:'Coastal Drive'},
+  {id:'hills',ico:'🏔️',l:'Hill Station'},
+  {id:'heritage',ico:'🏛️',l:'Heritage Road'},
+  {id:'jungle',ico:'🌿',l:'Forest Route'},
+  {id:'desert',ico:'🏜️',l:'Desert Highway'},
+  {id:'city',ico:'🌆',l:'Sunset City Loop'},
+];
+const VIBES=[
+  {id:'music',ico:'🎵',l:'Old Songs, Windows Down'},
+  {id:'chat',ico:'💬',l:'Just Us Talking'},
+  {id:'food',ico:'🍽️',l:'Road Trip Food Stops'},
+  {id:'quiet',ico:'🧘',l:'Peaceful Drive, No Rush'},
+];
+let selDad=DADS[0],selModel=MODELS[0],selRoute=ROUTES[0],selVibe=VIBES[0],interacted=0,couponShown=false;
+function buildGrid(id,arr,onSel,ai=0){const g=document.getElementById(id);arr.forEach((x,i)=>{const b=document.createElement('div');b.className='opt-btn'+(i===ai?' active':'');b.innerHTML=`<span class="opt-ico">${x.ico}</span>${x.l}`;b.onclick=()=>{document.querySelectorAll('#'+id+' .opt-btn').forEach(e=>e.classList.remove('active'));b.classList.add('active');onSel(x);updateResult();track();};g.appendChild(b);});}
+buildGrid('dadGrid',DADS,x=>selDad=x);
+buildGrid('modelGrid',MODELS,x=>{selModel=x;updateCar();});
+const rg=document.getElementById('routeGrid');
+ROUTES.forEach((r,i)=>{const b=document.createElement('div');b.className='route-btn'+(i===0?' active':'');b.innerHTML=`<span class="route-ico">${r.ico}</span>${r.l}`;b.onclick=()=>{document.querySelectorAll('.route-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');selRoute=r;updateResult();track();};rg.appendChild(b);});
+buildGrid('vibeGrid',VIBES,x=>selVibe=x);
+function updateCar(){
+  document.getElementById('carEmoji').textContent=selModel.ico;
+  document.getElementById('carModel').textContent='Volkswagen '+selModel.l;
+  document.getElementById('carTagline').textContent=selModel.tagline;
+}
+function updateResult(){
+  updateCar();
+  const tags=[`${selModel.ico} ${selModel.l}`,`${selRoute.ico} ${selRoute.l}`,`${selVibe.ico} ${selVibe.l}`,`👨 Father's Day Special`];
+  document.getElementById('tagRow').innerHTML=tags.map((t,i)=>`<div class="${i===3?'tag light':'tag'}" style="${i===3?'':'background:var(--vw-blue)'}">${t}</div>`).join('');
+  document.getElementById('resultHeadline').textContent=`${selDad.l.toUpperCase()}'S DRIVE`;
+  document.getElementById('resultTitle').textContent=`${selModel.l} · ${selRoute.l}`;
+  document.getElementById('resultDesc').textContent=selModel.desc;
+  document.getElementById('sumDad').textContent=selDad.l;
+  document.getElementById('sumModel').textContent=selModel.l;
+  document.getElementById('sumRoute').textContent=selRoute.l;
+  document.getElementById('sumVibe').textContent=selVibe.l;
+  document.getElementById('sumPrice').textContent=selModel.price;
+}
+function track(){interacted++;if(interacted>=3&&!couponShown){couponShown=true;document.getElementById('couponCard').classList.add('show');}}
+function copyCode(el,code){navigator.clipboard.writeText(code).catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+function bookTestDrive(){alert(`🚗 Booking test drive for Dad!\n\nCar: Volkswagen ${selModel.l}\nRoute inspiration: ${selRoute.l}\n\n🏷️ Apply DADDRIVE for free accessories worth ₹15,000!\n\nHappy Father's Day! 👨`);}
+function shareTrip(){alert(`📤 Sharing Dad's Dream Drive plan!\n\nVW ${selModel.l} · ${selRoute.l} · ${selVibe.l}\n\nCopying share link to clipboard...`);}
+updateResult();
+</script>
+</body>
+</html>

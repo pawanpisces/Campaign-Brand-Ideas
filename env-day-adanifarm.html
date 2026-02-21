@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Environment Day — Adani Farm</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f0f7ee;--green:#1a5c2a;--lime:#4a8c2a;--earth:#7a5c2a;--cream:#fafdf5;--text:#0a1a08;--muted:#5a7a5a;--white:#fff;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);font-family:'Inter',sans-serif;color:var(--text);}
+  header{background:var(--green);padding:14px 40px;display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-size:20px;font-weight:800;color:#fff;letter-spacing:-0.5px;}
+  .logo span{color:#a8e8a8;font-weight:400;}
+  .hpill{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;font-size:12px;font-weight:700;padding:6px 16px;border-radius:999px;}
+  .hero{background:linear-gradient(150deg,#0a1a08,#1a3a10,#0a2a08);padding:52px 24px 44px;text-align:center;position:relative;overflow:hidden;}
+  .hero-leaf{position:absolute;font-size:180px;opacity:0.04;top:50%;left:50%;transform:translate(-50%,-50%);}
+  .hero-tag{color:#a8e8a8;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;}
+  .hero h1{font-family:'Playfair Display';font-size:clamp(34px,5vw,60px);color:#fff;line-height:1.1;margin-bottom:12px;font-weight:700;}
+  .hero h1 em{color:#a8e8a8;font-style:italic;}
+  .hero p{color:rgba(255,255,255,0.5);font-size:15px;max-width:440px;margin:0 auto;line-height:1.68;}
+  .flow{max-width:600px;margin:0 auto;padding:28px 20px 80px;display:flex;flex-direction:column;gap:16px;}
+  .ocard{background:var(--white);border-radius:18px;padding:22px 24px;box-shadow:0 4px 18px rgba(0,0,0,0.07);}
+  .ocard-title{font-size:16px;font-weight:700;margin-bottom:14px;}
+
+  /* Pledge cards */
+  .pledge-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .pledge-card{padding:14px 12px;border-radius:14px;border:1.5px solid #d0e8c8;background:var(--bg);cursor:pointer;text-align:center;transition:all 0.2s;position:relative;}
+  .pledge-card:hover{border-color:var(--green);}
+  .pledge-card.done{background:var(--green);border-color:var(--green);}
+  .pledge-card.done .pc-ico,.pledge-card.done .pc-lbl{color:#fff;}
+  .pledge-card .check{position:absolute;top:8px;right:10px;font-size:14px;opacity:0;transition:0.2s;}
+  .pledge-card.done .check{opacity:1;}
+  .pc-ico{font-size:28px;display:block;margin-bottom:6px;}
+  .pc-lbl{font-size:12px;font-weight:600;color:var(--text);}
+  .pledge-progress{margin-top:12px;background:#e0ecd8;border-radius:999px;height:8px;overflow:hidden;}
+  .pledge-bar{height:100%;background:var(--green);border-radius:999px;transition:width 0.4s ease;width:0%;}
+  .pledge-count{font-size:12px;color:var(--muted);margin-top:6px;text-align:right;}
+
+  /* Farm product */
+  .opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .opt-btn{padding:13px 10px;border-radius:12px;border:1.5px solid #d0e8c8;background:var(--bg);cursor:pointer;text-align:center;font-family:'Inter';font-size:12px;font-weight:600;color:var(--text);transition:all 0.18s;}
+  .opt-btn:hover{border-color:var(--green);}
+  .opt-btn.active{background:var(--green);border-color:var(--green);color:#fff;}
+  .opt-ico{font-size:24px;display:block;margin-bottom:4px;}
+
+  /* Region */
+  .region-row{display:flex;gap:8px;flex-wrap:wrap;}
+  .region-btn{padding:9px 16px;border-radius:10px;border:1.5px solid #d0e8c8;background:var(--bg);cursor:pointer;font-size:12px;font-weight:600;font-family:'Inter';transition:all 0.18s;}
+  .region-btn:hover{border-color:var(--green);}
+  .region-btn.active{background:var(--green);border-color:var(--green);color:#fff;}
+
+  /* RESULT */
+  .result-card{background:var(--white);border-radius:18px;overflow:hidden;box-shadow:0 8px 36px rgba(0,0,0,0.1);}
+  .farm-stage{padding:32px 24px;text-align:center;position:relative;overflow:hidden;min-height:190px;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+  .farm-emoji{font-size:72px;margin-bottom:12px;filter:drop-shadow(0 6px 20px rgba(0,0,0,0.2));position:relative;z-index:2;}
+  .farm-name{font-family:'Playfair Display';font-size:22px;font-weight:700;position:relative;z-index:2;}
+  .farm-sub{font-size:13px;color:rgba(255,255,255,0.5);margin-top:4px;position:relative;z-index:2;}
+  .result-body{padding:16px 24px 0;}
+  .result-title{font-size:17px;font-weight:800;}
+  .result-desc{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.6;}
+  .tag-row{display:flex;gap:8px;flex-wrap:wrap;padding:12px 24px;}
+  .tag{background:var(--green);color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;}
+  .tag.light{background:var(--bg);color:var(--muted);border:1px solid #d0e8c8;}
+  .summary-box{margin:0 24px 14px;padding:16px 18px;background:linear-gradient(135deg,#f2fdf0,#e8f8e0);border:1px solid #b0d8a0;border-radius:14px;}
+  .sum-hd{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--green);margin-bottom:10px;}
+  .sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .si{background:#fff;border-radius:8px;padding:9px 12px;}
+  .si-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;font-weight:600;}
+  .si-val{font-size:14px;font-weight:700;}
+  .si-impact{grid-column:1/-1;background:var(--green);border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;}
+  .si-impact .si-lbl{color:rgba(255,255,255,0.6);}
+  .si-impact .si-val{color:#fff;font-size:18px;font-weight:800;}
+  .action-row{display:flex;gap:10px;padding:0 24px 22px;}
+  .act-btn{flex:1;padding:14px;border-radius:12px;border:none;cursor:pointer;font-family:'Inter';font-size:14px;font-weight:700;transition:all 0.18s;}
+  .act-p{background:var(--green);color:#fff;}
+  .act-p:hover{background:#0f3a18;}
+  .act-s{background:var(--bg);color:var(--text);border:1.5px solid #d0e8c8;}
+
+  /* Coupon */
+  .coupon-card{background:linear-gradient(135deg,#0a1a08,#1a3a10);border:1px solid #a8e8a8;border-radius:18px;padding:26px;text-align:center;display:none;}
+  .coupon-card.show{display:block;animation:popUp 0.45s cubic-bezier(0.34,1.56,0.64,1);}
+  @keyframes popUp{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
+  .c-ico{font-size:38px;margin-bottom:10px;}
+  .c-title{font-family:'Playfair Display';font-size:22px;color:#fff;margin-bottom:6px;}
+  .c-sub{font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:16px;line-height:1.5;}
+  .c-code{background:rgba(255,255,255,0.08);border:1.5px dashed #a8e8a8;border-radius:10px;padding:12px;font-family:monospace;font-size:22px;color:#a8e8a8;letter-spacing:5px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px;}
+  .c-note{font-size:11px;color:rgba(255,255,255,0.3);}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Adani <span>Farm Fresh</span></div>
+  <div class="hpill">🌍 World Environment Day · 5 Jun</div>
+</header>
+<div class="hero">
+  <div class="hero-leaf">🌿</div>
+  <div class="hero-tag">World Environment Day · 5 June 2025</div>
+  <h1>Plant a Promise,<br><em>Feed the Earth</em></h1>
+  <p>Every sustainable choice you make starts a chain reaction. Make your environment pledge and discover Adani Farm's farm-to-table products that care for the planet.</p>
+</div>
+<div class="flow">
+  <!-- Pledges -->
+  <div class="ocard">
+    <div class="ocard-title">🌱 Make your 4 Environment Pledges</div>
+    <div class="pledge-grid" id="pledgeGrid"></div>
+    <div class="pledge-progress"><div class="pledge-bar" id="pledgeBar"></div></div>
+    <div class="pledge-count" id="pledgeCount">0 of 4 pledges made</div>
+  </div>
+
+  <!-- Product category -->
+  <div class="ocard">
+    <div class="ocard-title">What farm-fresh product do you want?</div>
+    <div class="opt-grid" id="prodGrid"></div>
+  </div>
+
+  <!-- Lifestyle -->
+  <div class="ocard">
+    <div class="ocard-title">Your food lifestyle</div>
+    <div class="opt-grid" id="lifestyleGrid"></div>
+  </div>
+
+  <!-- Region -->
+  <div class="ocard">
+    <div class="ocard-title">Your region</div>
+    <div class="region-row" id="regionRow"></div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="result-card">
+    <div class="farm-stage" id="farmStage">
+      <div class="farm-emoji" id="farmEmoji">🌾</div>
+      <div class="farm-name" id="farmName">Adani Farm Fresh</div>
+      <div class="farm-sub" id="farmSub">Sustainably Grown</div>
+    </div>
+    <div class="result-body">
+      <div class="result-title" id="resultTitle">Your Farm Match</div>
+      <div class="result-desc" id="resultDesc">Fresh from sustainable farms directly to your table.</div>
+    </div>
+    <div class="tag-row" id="tagRow"></div>
+    <div class="summary-box">
+      <div class="sum-hd">🌍 Your Green Summary</div>
+      <div class="sum-grid">
+        <div class="si"><div class="si-lbl">Pledges Made</div><div class="si-val" id="sumPledges">0 / 4</div></div>
+        <div class="si"><div class="si-lbl">Product Choice</div><div class="si-val" id="sumProd">—</div></div>
+        <div class="si"><div class="si-lbl">Food Lifestyle</div><div class="si-val" id="sumLife">—</div></div>
+        <div class="si"><div class="si-lbl">Region</div><div class="si-val" id="sumRegion">—</div></div>
+        <div class="si-impact">
+          <div><div class="si-lbl">Your Environmental Impact</div><div class="si-val" id="sumImpact">Make pledges to see impact</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="action-row">
+      <button class="act-btn act-p" onclick="shopFarm()">🛒 Shop Farm Fresh</button>
+      <button class="act-btn act-s" onclick="learnMore()">🌿 Our Sustainability Story</button>
+    </div>
+  </div>
+
+  <div class="coupon-card" id="couponCard">
+    <div class="c-ico">🌍</div>
+    <div class="c-title">Environment Day Offer!</div>
+    <div class="c-sub">25% off your first Adani Farm Fresh order<br>— because every sustainable choice matters</div>
+    <div class="c-code" onclick="copyCode(this,'EARTHDAY25')">EARTHDAY25</div>
+    <div class="c-note">Valid 5–7 Jun 2025 · Tap to copy</div>
+  </div>
+</div>
+<script>
+const PLEDGES=[
+  {id:'p1',ico:'🚰',lbl:'Save Water Daily'},
+  {id:'p2',ico:'♻️',lbl:'Reduce, Reuse, Recycle'},
+  {id:'p3',ico:'🛒',lbl:'Buy Local & Seasonal'},
+  {id:'p4',ico:'🌳',lbl:'Plant a Tree This Month'},
+];
+const PRODS=[
+  {id:'grains',ico:'🌾',l:'Grains & Pulses',emoji:'🌾',name:'Adani Farm Organic Grains',sub:'Sustainably Grown',desc:'Pesticide-free rice, wheat, and pulses grown with zero-waste water systems. Direct from 50,000 farm partners.',tags:['🌾 Organic','💧 Water-Smart','🤝 Farmer Direct'],bg:'linear-gradient(150deg,#0a1a08,#1a3a10)',impact:'You save 200L of water per kg purchased'},
+  {id:'oils',ico:'🫒',l:'Cold Press Oils',emoji:'🫒',name:'Adani Farm Cold Press Oil',sub:'First Extract, Chemical-Free',desc:'Cold-pressed groundnut, mustard, and sesame oils — no chemicals, no heat processing. Nutrition fully preserved.',tags:['🫒 Cold Pressed','🚫 No Chemicals','✅ Full Nutrition'],bg:'linear-gradient(150deg,#1a1008,#3a2008)',impact:'Zero chemical runoff into the soil'},
+  {id:'veggies',ico:'🥦',l:'Fresh Vegetables',emoji:'🥦',name:'Adani Farm Veg Box',sub:'Picked Today, Delivered Tomorrow',desc:'24-hour farm-to-door vegetables. No cold storage chemicals. Grown using natural composts only.',tags:['🥦 24hr Fresh','🌱 No Cold Chem','📦 Weekly Box'],bg:'linear-gradient(150deg,#0a200a,#1a4010)',impact:'50% lower carbon than supermarket veg'},
+  {id:'honey',ico:'🍯',l:'Natural Honey',emoji:'🍯',name:'Adani Farm Raw Honey',sub:'Wildflower, Unfiltered',desc:'Unfiltered raw honey from natural wildflower meadows. No heating, no blending, no adulteration.',tags:['🍯 Raw Unfiltered','🌸 Wildflower','🐝 Bee-friendly'],bg:'linear-gradient(150deg,#1a1008,#3a2808)',impact:'Supports 10,000 native bee colonies'},
+];
+const LIFESTYLES=[
+  {id:'veg',ico:'🥗',l:'Vegetarian'},{id:'vegan',ico:'🌱',l:'Vegan'},
+  {id:'organic',ico:'✅',l:'Organic Only'},{id:'any',ico:'😊',l:'No Preference'},
+];
+const REGIONS=['North India','South India','West India','East India','Central India'];
+
+let donePledges=new Set(),selProd=PRODS[0],selLife=LIFESTYLES[0],selRegion='North India',interacted=0,couponShown=false;
+
+// Build pledges
+const pg=document.getElementById('pledgeGrid');
+PLEDGES.forEach(p=>{
+  const el=document.createElement('div');el.className='pledge-card';el.id='pc-'+p.id;
+  el.innerHTML=`<span class="check">✓</span><span class="pc-ico">${p.ico}</span><span class="pc-lbl">${p.lbl}</span>`;
+  el.onclick=()=>{
+    if(donePledges.has(p.id)){donePledges.delete(p.id);el.classList.remove('done');}
+    else{donePledges.add(p.id);el.classList.add('done');}
+    updatePledgeBar();updateResult();track();
+  };pg.appendChild(el);
+});
+function updatePledgeBar(){
+  const n=donePledges.size;
+  document.getElementById('pledgeBar').style.width=(n/4*100)+'%';
+  document.getElementById('pledgeCount').textContent=n+' of 4 pledges made';
+  document.getElementById('sumPledges').textContent=n+' / 4';
+  const impacts=['Make pledges to see impact','Saving water & reducing waste 🌊','Supporting local farmers + saving water 🚜','You\'re a sustainability champion! 🏆','Maximum impact! Net-zero lifestyle hero 🌍'];
+  document.getElementById('sumImpact').textContent=impacts[n];
+}
+
+function buildGrid(id,arr,onSel,ai=0){const g=document.getElementById(id);arr.forEach((x,i)=>{const b=document.createElement('div');b.className='opt-btn'+(i===ai?' active':'');b.innerHTML=`<span class="opt-ico">${x.ico}</span>${x.l}`;b.onclick=()=>{document.querySelectorAll('#'+id+' .opt-btn').forEach(e=>e.classList.remove('active'));b.classList.add('active');onSel(x);updateResult();track();};g.appendChild(b);});}
+buildGrid('prodGrid',PRODS,x=>selProd=x);
+buildGrid('lifestyleGrid',LIFESTYLES,x=>selLife=x);
+
+const rr=document.getElementById('regionRow');
+REGIONS.forEach((r,i)=>{const b=document.createElement('div');b.className='region-btn'+(i===0?' active':'');b.textContent=r;b.onclick=()=>{document.querySelectorAll('.region-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');selRegion=r;updateResult();track();};rr.appendChild(b);});
+
+function updateResult(){
+  const p=selProd;
+  document.getElementById('farmStage').style.background=p.bg;
+  document.getElementById('farmEmoji').textContent=p.emoji;
+  document.getElementById('farmName').textContent=p.name;
+  document.getElementById('farmSub').textContent=p.sub;
+  document.getElementById('resultTitle').textContent=p.name;
+  document.getElementById('resultDesc').textContent=p.desc;
+  document.getElementById('tagRow').innerHTML=p.tags.map(t=>`<div class="tag">${t}</div>`).join('')+'<div class="tag light">Environment Day Special</div>';
+  document.getElementById('sumProd').textContent=selProd.l;
+  document.getElementById('sumLife').textContent=selLife.l;
+  document.getElementById('sumRegion').textContent=selRegion;
+}
+function track(){interacted++;if(interacted>=3&&!couponShown){couponShown=true;document.getElementById('couponCard').classList.add('show');}}
+function copyCode(el,code){navigator.clipboard.writeText(code).catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+function shopFarm(){alert(`🛒 Opening Adani Farm Fresh store!\n\nYour pick: ${selProd.name}\n🌱 ${selProd.impact}\n\n🏷️ Apply EARTHDAY25 for 25% off!\n\nHappy World Environment Day! 🌍`);}
+function learnMore(){alert(`🌿 Adani Farm's Sustainability Story\n\n${selProd.desc}\n\n🌍 ${selProd.impact}\n\nVisiting Adani Farm sustainability page...`);}
+updateResult();
+</script>
+</body>
+</html>

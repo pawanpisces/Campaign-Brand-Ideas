@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Her Story, Her Future — Girl Effect</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fdf6f0;
+    --rose: #d4415a;
+    --blush: #f9c5d0;
+    --peach: #f7a07a;
+    --deep: #1a0a0f;
+    --text: #2a1420;
+    --muted: #9a7a82;
+    --card: #ffffff;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:'DM Sans',sans-serif; min-height:100vh; }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--deep);
+    padding: 16px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo { font-family:'Playfair Display'; font-size:20px; font-weight:800; color:#fff; }
+  .logo span { color: var(--peach); }
+  .iwd-pill {
+    background: linear-gradient(135deg, var(--rose), var(--peach));
+    color:#fff; font-size:12px; font-weight:600;
+    padding:6px 18px; border-radius:999px; letter-spacing:0.5px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, var(--deep) 0%, #3d0a1f 55%, #1a0a0f 100%);
+    padding: 70px 48px 60px; text-align:center; position:relative; overflow:hidden;
+  }
+  .hero-bg-text {
+    position:absolute; font-family:'Playfair Display'; font-size:220px; font-weight:800;
+    color:rgba(212,65,90,0.06); top:50%; left:50%; transform:translate(-50%,-50%);
+    white-space:nowrap; pointer-events:none; letter-spacing:-10px;
+  }
+  .hero-date { color:var(--peach); font-size:12px; font-weight:600; letter-spacing:3px;
+    text-transform:uppercase; margin-bottom:18px; }
+  .hero h1 { font-family:'Playfair Display'; font-size:clamp(36px,5vw,66px);
+    color:#fff; line-height:1.1; margin-bottom:16px; }
+  .hero h1 em { color:var(--peach); font-style:italic; }
+  .hero p { color:rgba(255,255,255,0.6); font-size:16px; max-width:500px; margin:0 auto; line-height:1.7; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-section {
+    max-width:680px; margin:0 auto; padding:36px 24px 28px;
+  }
+  .prog-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  .prog-header span { font-size:14px; color:var(--muted); }
+  .prog-header strong { color:var(--rose); }
+  .prog-outer { height:8px; background:#f0dde3; border-radius:99px; overflow:hidden; }
+  .prog-inner { height:100%; width:0%; background:linear-gradient(90deg,var(--rose),var(--peach));
+    border-radius:99px; transition:width 0.6s ease; }
+  .prog-msg { font-size:13px; color:var(--muted); margin-top:8px; font-style:italic; }
+
+  /* ── STORY GRID ── */
+  .stories-section { max-width:1060px; margin:0 auto; padding:0 24px 80px; }
+  .section-title { font-family:'Playfair Display'; font-size:26px; text-align:center;
+    margin-bottom:30px; color:var(--text); }
+
+  .stories-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:22px; }
+
+  /* ── STORY CARD ── */
+  .scard {
+    background:var(--card); border-radius:18px; overflow:hidden; cursor:pointer;
+    border:2px solid transparent; box-shadow:0 4px 18px rgba(0,0,0,0.07);
+    transition:transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+  }
+  .scard:hover { transform:translateY(-5px); border-color:var(--rose); box-shadow:0 14px 40px rgba(212,65,90,0.15); }
+  .scard.read { border-color:var(--rose); }
+
+  .card-visual { height:190px; position:relative; overflow:hidden; }
+  .card-photo {
+    width:100%; height:100%; object-fit:cover; object-position:top center;
+    display:block; transition:transform 0.4s;
+  }
+  .scard:hover .card-photo { transform:scale(1.05); }
+  .card-photo-fallback {
+    width:100%; height:100%; display:flex; align-items:center; justify-content:center;
+    font-size:64px;
+  }
+  /* Dark gradient overlay at bottom of photo */
+  .card-visual::after {
+    content:''; position:absolute; bottom:0; left:0; right:0; height:55px;
+    background:linear-gradient(transparent, rgba(0,0,0,0.5));
+    pointer-events:none;
+  }
+  .card-badge {
+    position:absolute; top:10px; right:10px; z-index:2;
+    background:var(--rose); color:#fff; font-size:11px; font-weight:700;
+    padding:3px 10px; border-radius:99px;
+    opacity:0; transform:scale(0.6); transition:opacity 0.3s,transform 0.3s;
+  }
+  .scard.read .card-badge { opacity:1; transform:scale(1); }
+
+  .card-body { padding:18px 20px 20px; }
+  .card-cat { font-size:10px; font-weight:700; letter-spacing:2px;
+    text-transform:uppercase; color:var(--rose); margin-bottom:6px; }
+  .card-name { font-family:'Playfair Display'; font-size:19px; color:var(--text); margin-bottom:5px; }
+  .card-tagline { font-size:13px; color:var(--muted); line-height:1.5; }
+  .card-action { margin-top:12px; font-size:13px; font-weight:600; color:var(--rose);
+    display:flex; align-items:center; gap:5px; }
+  .scard.read .card-action { color:#c0a8ae; }
+
+  /* ── MODAL ── */
+  .overlay {
+    position:fixed; inset:0; background:rgba(10,0,5,0.7);
+    backdrop-filter:blur(8px); z-index:999;
+    display:none; align-items:center; justify-content:center; padding:20px;
+  }
+  .overlay.open { display:flex; animation:fadeIn 0.3s; }
+  @keyframes fadeIn { from{opacity:0}to{opacity:1} }
+
+  .modal {
+    background:#fff; border-radius:22px; max-width:540px; width:100%;
+    max-height:88vh; overflow-y:auto; position:relative;
+    animation:slideUp 0.35s ease;
+  }
+  @keyframes slideUp { from{transform:translateY(36px);opacity:0}to{transform:translateY(0);opacity:1} }
+
+  .modal-vis { height:240px; position:relative; overflow:hidden; border-radius:22px 22px 0 0; }
+  .modal-close {
+    position:absolute; top:14px; right:14px;
+    background:rgba(0,0,0,0.25); color:#fff; border:none;
+    width:34px; height:34px; border-radius:50%; font-size:16px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .modal-body { padding:26px 32px 34px; }
+  .modal-cat { font-size:10px; text-transform:uppercase; letter-spacing:2px; color:var(--rose); font-weight:700; margin-bottom:8px; }
+  .modal-name { font-family:'Playfair Display'; font-size:30px; margin-bottom:4px; }
+  .modal-role { font-size:13px; color:var(--muted); margin-bottom:18px; }
+  .modal-story { font-size:15px; color:#444; line-height:1.75; margin-bottom:16px; }
+  .modal-quote {
+    border-left:4px solid var(--rose); padding:13px 18px;
+    background:#fff7f8; border-radius:0 10px 10px 0;
+    font-family:'Playfair Display'; font-style:italic; font-size:16px;
+    color:var(--text); margin-bottom:20px;
+  }
+  .modal-pledge {
+    background:linear-gradient(135deg,#1a0a0f,#3d0a1f);
+    border-radius:12px; padding:16px 20px; margin-bottom:18px;
+    color:#fff; font-size:14px; line-height:1.6;
+  }
+  .modal-pledge strong { color:var(--peach); }
+  .mark-btn {
+    width:100%; padding:14px; border:none; border-radius:12px; cursor:pointer;
+    background:linear-gradient(135deg,var(--rose),var(--peach));
+    color:#fff; font-family:'DM Sans'; font-size:16px; font-weight:700;
+    transition:opacity 0.2s;
+  }
+  .mark-btn:hover { opacity:0.88; }
+
+  /* ── REWARD ── */
+  .reward-section { max-width:560px; margin:0 auto; padding:0 24px 70px; display:none; }
+  .reward-section.show { display:block; animation:fadeIn 0.6s; }
+  .reward-card {
+    background:linear-gradient(145deg,#1a0a0f,#3d0a1f);
+    border:1px solid rgba(212,65,90,0.5); border-radius:24px; padding:38px 36px;
+    text-align:center; box-shadow:0 0 70px rgba(212,65,90,0.2);
+  }
+  .reward-emoji { font-size:52px; margin-bottom:12px; }
+  .reward-title { font-family:'Playfair Display'; font-size:28px; color:#fff; margin-bottom:8px; }
+  .reward-sub { color:rgba(255,255,255,0.55); font-size:14px; line-height:1.65; margin-bottom:24px; }
+
+  /* Coupon */
+  .coupon-box {
+    background:rgba(255,255,255,0.07); border:1.5px dashed var(--peach);
+    border-radius:12px; padding:13px 24px; font-size:24px;
+    letter-spacing:6px; color:var(--peach); font-weight:800;
+    font-family:monospace; cursor:pointer; user-select:all;
+    margin-bottom:6px; transition:background 0.2s;
+  }
+  .coupon-box:hover { background:rgba(255,255,255,0.12); }
+  .coupon-note { font-size:12px; color:rgba(255,255,255,0.3); margin-bottom:28px; }
+
+  /* Share section */
+  .share-divider {
+    border:none; border-top:1px solid rgba(255,255,255,0.1); margin-bottom:20px;
+  }
+  .share-heading {
+    font-size:11px; text-transform:uppercase; letter-spacing:2.5px;
+    color:rgba(255,255,255,0.35); font-weight:700; margin-bottom:14px;
+  }
+
+  /* Grid of share buttons */
+  .share-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;
+  }
+  .share-btn {
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    padding:12px 10px; border-radius:12px; border:none; cursor:pointer;
+    font-family:'DM Sans'; font-size:13px; font-weight:700; color:#fff;
+    transition:opacity 0.18s, transform 0.1s; text-align:center; line-height:1.2;
+  }
+  .share-btn:hover  { opacity:0.88; }
+  .share-btn:active { transform:scale(0.97); }
+  .share-btn svg    { flex-shrink:0; }
+
+  .btn-whatsapp-msg   { background:#25D366; }
+  .btn-instagram      { background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045); }
+  .btn-facebook-post  { background:#1877F2; }
+  .btn-x              { background:#000; }
+  .btn-snapchat       { background:#FFFC00; color:#000 !important; }
+  .btn-linkedin       { background:#0A66C2; }
+
+  /* Copy button — full width below grid */
+  .btn-copy {
+    width:100%; background:rgba(255,255,255,0.1);
+    border:1px solid rgba(255,255,255,0.2);
+  }
+  .btn-copy.copied { background:rgba(255,255,255,0.2); }
+
+  @media (max-width:600px) {
+    header { padding:14px 20px; }
+    .hero  { padding:50px 20px 40px; }
+    .share-grid { grid-template-columns:1fr; }
+    .reward-card { padding:28px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Girl <span>Effect</span></div>
+  <div class="iwd-pill">🌸 International Women's Day</div>
+</header>
+
+<div class="hero">
+  <div class="hero-bg-text">HER</div>
+  <div class="hero-date">8 March 2025 · International Women's Day</div>
+  <h1>Her Story.<br><em>Her Future.</em></h1>
+  <p>Read the stories of 6 girls and women who changed the world with their courage. Complete all 6 — and make a pledge that matters.</p>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-section">
+  <div class="prog-header">
+    <span>Stories read: <strong id="readCnt">0</strong> of 6</span>
+    <span id="progMsg">Begin reading to unlock your pledge</span>
+  </div>
+  <div class="prog-outer"><div class="prog-inner" id="progBar"></div></div>
+  <div class="prog-msg" id="progLabel">Click any story card below to start</div>
+</div>
+
+<!-- STORY GRID -->
+<div class="stories-section">
+  <div class="section-title">Six Girls. Six Journeys. One Movement.</div>
+  <div class="stories-grid" id="storiesGrid"></div>
+</div>
+
+<!-- REWARD -->
+<div class="reward-section" id="rewardSection">
+  <div class="reward-card">
+    <div class="reward-emoji">🌺</div>
+    <div class="reward-title">You Made the Pledge!</div>
+    <div class="reward-sub">
+      Thank you for standing with girls everywhere. Share your pledge code — and for every share, Girl Effect plants a story in a new community.
+    </div>
+
+    <div class="coupon-box" onclick="copyCode()">HERSTORY</div>
+    <div class="coupon-note">Tap code to copy · Share with #HerStoryHerFuture</div>
+
+    <hr class="share-divider">
+    <div class="share-heading">Share directly on</div>
+
+    <div class="share-grid">
+
+      <!-- WhatsApp -->
+      <button class="share-btn btn-whatsapp-msg" onclick="shareWhatsApp()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.526 5.845L.057 23.571l5.888-1.543A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.372l-.36-.214-3.713.974.99-3.62-.234-.373A9.818 9.818 0 1112 21.818z"/></svg>
+        WhatsApp
+      </button>
+
+      <!-- Instagram -->
+      <button class="share-btn btn-instagram" onclick="shareInstagram()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        Instagram
+      </button>
+
+      <!-- Facebook -->
+      <button class="share-btn btn-facebook-post" onclick="shareFacebook()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        Facebook
+      </button>
+
+      <!-- X (Twitter) -->
+      <button class="share-btn btn-x" onclick="shareX()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        X (Twitter)
+      </button>
+
+      <!-- Snapchat -->
+      <button class="share-btn btn-snapchat" onclick="shareSnapchat()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.166.012c.881 0 3.866.252 5.27 3.54.418.97.317 2.637.237 3.973l-.017.298c-.006.084.05.16.13.18.241.053.602-.02 1.086-.222.19-.08.382-.12.562-.12.396 0 .74.176.93.48.281.455.147.975-.392 1.514-.066.066-.154.14-.258.213-.469.342-1.156.842-1.04 1.348.41 1.795 2.603 4.857 5.3 5.441.159.034.264.183.24.342-.026.172-.108.39-.29.592-.647.729-1.95 1.057-3.97 1.002-.047-.002-.09.02-.116.058-.27.388-.52.808-.562.872-.375.6-.805.904-1.32.904-.19 0-.388-.04-.605-.12-.538-.202-1.066-.305-1.57-.305-.227 0-.462.02-.698.063-.498.09-.942.378-1.312.62-.564.365-1.147.743-1.96.743-.06 0-.12-.003-.18-.008-.827-.073-1.4-.455-1.957-.822-.37-.24-.814-.53-1.31-.618a5.296 5.296 0 00-.706-.064c-.502 0-1.03.103-1.57.305-.215.08-.413.12-.602.12-.516 0-.945-.305-1.321-.905-.042-.063-.29-.48-.56-.867a.148.148 0 00-.116-.058c-2.02.055-3.324-.273-3.97-1.002-.183-.202-.265-.42-.292-.592a.293.293 0 01.24-.342c2.698-.584 4.89-3.646 5.3-5.441.117-.506-.57-1.006-1.04-1.348-.104-.073-.192-.147-.258-.213-.54-.54-.673-1.059-.392-1.514.19-.304.534-.48.93-.48.18 0 .373.04.562.12.485.202.845.275 1.086.222a.175.175 0 00.13-.18l-.016-.297c-.08-1.337-.182-3.004.236-3.974C8.3.264 11.285.012 12.166.012z"/></svg>
+        Snapchat
+      </button>
+
+      <!-- LinkedIn -->
+      <button class="share-btn btn-linkedin" onclick="shareLinkedIn()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </button>
+
+    </div>
+
+    <button class="share-btn btn-copy" id="copyBtn" onclick="copyCode()" style="width:100%;margin-top:10px;padding:13px;">
+      📋 Copy Pledge Code — HERSTORY
+    </button>
+
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="closeOnBg(event)">
+  <div class="modal" id="modal">
+    <div class="modal-vis" id="mVis"></div>
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-body">
+      <div class="modal-cat" id="mCat"></div>
+      <div class="modal-name" id="mName"></div>
+      <div class="modal-role" id="mRole"></div>
+      <div class="modal-story" id="mStory"></div>
+      <div class="modal-quote" id="mQuote"></div>
+      <div class="modal-pledge" id="mPledge"></div>
+      <button class="mark-btn" onclick="markRead()">✓ I've read her story — add to my journey</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PORTRAITS = {
+  'Malala Yousafzai': `<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+    <defs><linearGradient id="bg0" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#7a1535"/><stop offset="100%" style="stop-color:#3d0a1f"/></linearGradient></defs>
+    <rect width="200" height="240" fill="url(#bg0)"/>
+    <!-- hijab -->
+    <ellipse cx="100" cy="80" rx="58" ry="62" fill="#1a0a10"/>
+    <ellipse cx="100" cy="72" rx="44" ry="48" fill="#c97a3a"/>
+    <!-- face -->
+    <ellipse cx="100" cy="100" rx="32" ry="36" fill="#c8956a"/>
+    <!-- eyes -->
+    <ellipse cx="88" cy="94" rx="5" ry="6" fill="#2a1408"/><ellipse cx="112" cy="94" rx="5" ry="6" fill="#2a1408"/>
+    <ellipse cx="89" cy="93" rx="2" ry="2" fill="#fff" opacity=".5"/>
+    <!-- eyebrows -->
+    <path d="M82 87 Q88 84 94 87" stroke="#2a1408" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M106 87 Q112 84 118 87" stroke="#2a1408" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- nose -->
+    <path d="M100 98 Q97 104 100 106 Q103 104 100 98" fill="#b07a50"/>
+    <!-- smile -->
+    <path d="M90 112 Q100 119 110 112" stroke="#8a5030" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- hijab wrap -->
+    <path d="M56 85 Q44 110 50 150 Q75 170 100 168 Q125 170 150 150 Q156 110 144 85" fill="#1a0a10"/>
+    <!-- shoulders / body -->
+    <ellipse cx="100" cy="210" rx="70" ry="45" fill="#2a0f1e"/>
+    <!-- collar -->
+    <path d="M80 162 Q100 175 120 162" stroke="#8a5030" stroke-width="3" fill="none"/>
+    <!-- name initial badge -->
+    <circle cx="160" cy="30" r="18" fill="rgba(212,65,90,0.85)"/>
+    <text x="160" y="36" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold" font-family="serif">M</text>
+  </svg>`,
+
+  'Vandana Shiva': `<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+    <defs><linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#1a6b35"/><stop offset="100%" style="stop-color:#0a3d1f"/></linearGradient></defs>
+    <rect width="200" height="240" fill="url(#bg1)"/>
+    <!-- hair bun -->
+    <ellipse cx="100" cy="52" rx="42" ry="38" fill="#1a0a00"/>
+    <ellipse cx="100" cy="34" rx="16" ry="14" fill="#2a1408"/>
+    <!-- face -->
+    <ellipse cx="100" cy="98" rx="33" ry="37" fill="#b87848"/>
+    <!-- bindi -->
+    <circle cx="100" cy="82" r="4" fill="#cc0000"/>
+    <!-- eyes -->
+    <ellipse cx="87" cy="93" rx="6" ry="5.5" fill="#1a0800"/>
+    <ellipse cx="113" cy="93" rx="6" ry="5.5" fill="#1a0800"/>
+    <ellipse cx="88.5" cy="92" rx="2" ry="1.5" fill="#fff" opacity=".5"/>
+    <!-- eyebrows thick -->
+    <path d="M80 85 Q87 82 95 85" stroke="#1a0800" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M105 85 Q113 82 120 85" stroke="#1a0800" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- nose -->
+    <path d="M99 99 Q96 106 99 108 Q102 106 99 99" fill="#9a6030"/>
+    <!-- nose ring -->
+    <circle cx="107" cy="107" r="3" fill="none" stroke="#d4a017" stroke-width="1.5"/>
+    <!-- smile -->
+    <path d="M89 115 Q100 122 111 115" stroke="#8a5030" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- saree -->
+    <path d="M30 165 Q60 155 100 160 Q140 155 170 165 L180 240 L20 240Z" fill="#cc6600"/>
+    <path d="M30 165 Q60 152 100 157 Q140 152 170 165" fill="none" stroke="#f5c518" stroke-width="2"/>
+    <!-- blouse -->
+    <path d="M65 155 Q100 148 135 155 L135 175 Q100 168 65 175Z" fill="#993300"/>
+    <!-- name initial badge -->
+    <circle cx="160" cy="30" r="18" fill="rgba(212,65,90,0.85)"/>
+    <text x="160" y="36" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold" font-family="serif">V</text>
+  </svg>`,
+
+  'Kalpana Chawla': `<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+    <defs><linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#1a3a7a"/><stop offset="100%" style="stop-color:#0a1a3d"/></linearGradient></defs>
+    <rect width="200" height="240" fill="url(#bg2)"/>
+    <!-- NASA space suit helmet -->
+    <rect x="38" y="120" width="124" height="120" rx="8" fill="#e8e8e0"/>
+    <rect x="42" y="124" width="116" height="112" rx="6" fill="#d0d0c8"/>
+    <!-- suit details -->
+    <rect x="55" y="152" width="90" height="4" rx="2" fill="#aaa"/>
+    <rect x="55" y="162" width="60" height="4" rx="2" fill="#aaa"/>
+    <rect x="70" y="172" width="60" height="20" rx="4" fill="#003399" opacity=".6"/>
+    <text x="100" y="186" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold" font-family="sans-serif">NASA</text>
+    <!-- neck -->
+    <rect x="82" y="138" width="36" height="22" rx="4" fill="#b87848"/>
+    <!-- head -->
+    <ellipse cx="100" cy="100" rx="40" ry="44" fill="#f0e8d8"/>
+    <!-- hair — ponytail style -->
+    <path d="M60 85 Q58 55 100 52 Q142 55 140 85 Q138 60 100 58 Q62 60 60 85" fill="#1a0a00"/>
+    <ellipse cx="100" cy="56" rx="38" ry="20" fill="#1a0a00"/>
+    <!-- face -->
+    <ellipse cx="100" cy="100" rx="33" ry="36" fill="#c89060"/>
+    <!-- eyes -->
+    <ellipse cx="87" cy="94" rx="5.5" ry="5" fill="#1a0800"/>
+    <ellipse cx="113" cy="94" rx="5.5" ry="5" fill="#1a0800"/>
+    <ellipse cx="88.5" cy="93" rx="2" ry="1.5" fill="#fff" opacity=".5"/>
+    <!-- eyebrows -->
+    <path d="M81 87 Q87 84 94 87" stroke="#1a0800" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M106 87 Q113 84 119 87" stroke="#1a0800" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <!-- nose -->
+    <path d="M100 98 Q97 105 100 107 Q103 105 100 98" fill="#a07040"/>
+    <!-- smile confident -->
+    <path d="M88 113 Q100 121 112 113" stroke="#804020" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <!-- name initial badge -->
+    <circle cx="160" cy="30" r="18" fill="rgba(212,65,90,0.85)"/>
+    <text x="160" y="36" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold" font-family="serif">K</text>
+  </svg>`,
+
+  'Flavia Agnes': `<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+    <defs><linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#7a4400"/><stop offset="100%" style="stop-color:#3d2000"/></linearGradient></defs>
+    <rect width="200" height="240" fill="url(#bg3)"/>
+    <!-- short wavy hair -->
+    <ellipse cx="100" cy="75" rx="48" ry="44" fill="#2a1800"/>
+    <ellipse cx="100" cy="78" rx="36" ry="38" fill="#3d2200"/>
+    <!-- face -->
+    <ellipse cx="100" cy="100" rx="32" ry="35" fill="#d4a070"/>
+    <!-- glasses -->
+    <rect x="80" y="88" width="18" height="13" rx="6" fill="none" stroke="#4a3000" stroke-width="2.5"/>
+    <rect x="102" y="88" width="18" height="13" rx="6" fill="none" stroke="#4a3000" stroke-width="2.5"/>
+    <line x1="98" y1="94" x2="102" y2="94" stroke="#4a3000" stroke-width="2"/>
+    <line x1="62" y1="94" x2="80" y2="94" stroke="#4a3000" stroke-width="1.5"/>
+    <line x1="120" y1="94" x2="138" y2="94" stroke="#4a3000" stroke-width="1.5"/>
+    <!-- eyes behind glasses -->
+    <ellipse cx="89" cy="94" rx="4" ry="4" fill="#1a0800"/>
+    <ellipse cx="111" cy="94" rx="4" ry="4" fill="#1a0800"/>
+    <!-- eyebrows -->
+    <path d="M82 86 Q89 83 96 86" stroke="#1a0800" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M104 86 Q111 83 118 86" stroke="#1a0800" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- nose -->
+    <path d="M100 99 Q97 106 100 108 Q103 106 100 99" fill="#b08050"/>
+    <!-- slight smile — determined look -->
+    <path d="M90 114 Q100 119 110 114" stroke="#805030" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- blazer / suit jacket -->
+    <path d="M35 165 L65 148 L85 160 L100 152 L115 160 L135 148 L165 165 L165 240 L35 240Z" fill="#2a1800"/>
+    <path d="M85 160 L100 180 L115 160" fill="#3d2800"/>
+    <!-- shirt collar -->
+    <path d="M85 158 Q100 165 115 158" fill="none" stroke="#c8a060" stroke-width="2"/>
+    <!-- name initial badge -->
+    <circle cx="160" cy="30" r="18" fill="rgba(212,65,90,0.85)"/>
+    <text x="160" y="36" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold" font-family="serif">F</text>
+  </svg>`,
+
+  'M.S. Subbulakshmi': `<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+    <defs><linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#5a0a7a"/><stop offset="100%" style="stop-color:#2d003d"/></linearGradient></defs>
+    <rect width="200" height="240" fill="url(#bg4)"/>
+    <!-- traditional silk saree body -->
+    <path d="M25 165 Q60 153 100 158 Q140 153 175 165 L180 240 L20 240Z" fill="#cc3300"/>
+    <path d="M25 165 Q60 150 100 155 Q140 150 175 165" fill="none" stroke="#f5c518" stroke-width="2.5"/>
+    <!-- gold border pattern -->
+    <path d="M25 170 Q60 158 100 163 Q140 158 175 170" fill="none" stroke="#f5c518" stroke-width="1" stroke-dasharray="4,3"/>
+    <!-- blouse -->
+    <path d="M62 150 Q100 143 138 150 L138 168 Q100 161 62 168Z" fill="#990000"/>
+    <!-- neck -->
+    <rect x="84" y="133" width="32" height="20" rx="5" fill="#c09060"/>
+    <!-- gold necklace -->
+    <path d="M72 148 Q100 158 128 148" fill="none" stroke="#f5c518" stroke-width="2"/>
+    <circle cx="100" cy="156" r="4" fill="#f5c518"/>
+    <!-- head -->
+    <ellipse cx="100" cy="90" rx="34" ry="37" fill="#c09060"/>
+    <!-- hair — parted in middle, oiled back -->
+    <ellipse cx="100" cy="58" rx="38" ry="22" fill="#0a0500"/>
+    <path d="M62 75 Q62 50 100 48 Q138 50 138 75 Q130 55 100 54 Q70 55 62 75" fill="#0a0500"/>
+    <!-- bindi -->
+    <circle cx="100" cy="76" r="5" fill="#cc0000"/>
+    <!-- jasmine flowers in hair -->
+    <circle cx="72" cy="68" r="5" fill="#fff" opacity=".9"/>
+    <circle cx="82" cy="62" r="4" fill="#fff" opacity=".8"/>
+    <circle cx="118" cy="62" r="4" fill="#fff" opacity=".8"/>
+    <circle cx="128" cy="68" r="5" fill="#fff" opacity=".9"/>
+    <!-- eyes — expressive -->
+    <ellipse cx="87" cy="90" rx="6.5" ry="6" fill="#0a0500"/>
+    <ellipse cx="113" cy="90" rx="6.5" ry="6" fill="#0a0500"/>
+    <ellipse cx="88.5" cy="88.5" rx="2.5" ry="2" fill="#fff" opacity=".6"/>
+    <!-- kajal / eyeliner -->
+    <path d="M79 90 Q87 87 95 90" stroke="#0a0500" stroke-width="1.5" fill="none"/>
+    <path d="M105 90 Q113 87 121 90" stroke="#0a0500" stroke-width="1.5" fill="none"/>
+    <!-- eyebrows -->
+    <path d="M80 83 Q87 79 95 82" stroke="#0a0500" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M105 82 Q113 79 120 83" stroke="#0a0500" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <!-- nose -->
+    <path d="M100 95 Q97 102 100 104 Q103 102 100 95" fill="#a07040"/>
+    <!-- nose ring -->
+    <circle cx="108" cy="103" r="3.5" fill="none" stroke="#f5c518" stroke-width="1.5"/>
+    <!-- serene smile -->
+    <path d="M88 111 Q100 119 112 111" stroke="#804020" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- name initial badge -->
+    <circle cx="160" cy="30" r="18" fill="rgba(212,65,90,0.85)"/>
+    <text x="160" y="36" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold" font-family="serif">MS</text>
+  </svg>`,
+
+  'Anandibai Joshi': `<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+    <defs><linearGradient id="bg5" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#0a6b50"/><stop offset="100%" style="stop-color:#003d2d"/></linearGradient></defs>
+    <rect width="200" height="240" fill="url(#bg5)"/>
+    <!-- Victorian-era dress body -->
+    <path d="M30 158 Q65 144 100 150 Q135 144 170 158 L175 240 L25 240Z" fill="#2a1848"/>
+    <!-- dress collar / yoke -->
+    <path d="M65 148 Q100 140 135 148 L135 164 Q100 156 65 164Z" fill="#fff" opacity=".9"/>
+    <!-- high collar -->
+    <rect x="88" y="132" width="24" height="18" rx="3" fill="#fff" opacity=".9"/>
+    <!-- neck -->
+    <rect x="86" y="125" width="28" height="15" rx="4" fill="#c8a878"/>
+    <!-- head -->
+    <ellipse cx="100" cy="95" rx="33" ry="36" fill="#c8a878"/>
+    <!-- hair — centre parted, pulled back (1880s style) -->
+    <path d="M67 80 Q67 52 100 50 Q133 52 133 80 Q128 55 100 53 Q72 55 67 80" fill="#0a0500"/>
+    <ellipse cx="100" cy="54" rx="35" ry="18" fill="#0a0500"/>
+    <!-- centre parting -->
+    <line x1="100" y1="52" x2="100" y2="68" stroke="#1a0800" stroke-width="2"/>
+    <!-- bun sides -->
+    <ellipse cx="67" cy="88" rx="10" ry="14" fill="#0a0500"/>
+    <ellipse cx="133" cy="88" rx="10" ry="14" fill="#0a0500"/>
+    <!-- bindi -->
+    <circle cx="100" cy="78" r="4" fill="#cc0000"/>
+    <!-- eyes — young, determined -->
+    <ellipse cx="87" cy="91" rx="5.5" ry="5.5" fill="#0a0500"/>
+    <ellipse cx="113" cy="91" rx="5.5" ry="5.5" fill="#0a0500"/>
+    <ellipse cx="88.5" cy="90" rx="2" ry="1.8" fill="#fff" opacity=".5"/>
+    <!-- eyebrows -->
+    <path d="M81 84 Q87 81 94 84" stroke="#0a0500" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M106 84 Q113 81 119 84" stroke="#0a0500" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- nose -->
+    <path d="M100 96 Q97 103 100 105 Q103 103 100 96" fill="#a08050"/>
+    <!-- gentle smile -->
+    <path d="M89 111 Q100 118 111 111" stroke="#805030" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- stethoscope hint -->
+    <path d="M78 162 Q78 175 88 182 Q100 185 112 182 Q122 175 122 162" fill="none" stroke="#aaa" stroke-width="2"/>
+    <circle cx="100" cy="184" r="5" fill="none" stroke="#aaa" stroke-width="2"/>
+    <!-- name initial badge -->
+    <circle cx="160" cy="30" r="18" fill="rgba(212,65,90,0.85)"/>
+    <text x="160" y="36" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold" font-family="serif">A</text>
+  </svg>`
+};
+
+const STORIES = [
+  {
+    emoji:'👩‍🎓', bg:'linear-gradient(160deg,#3d0a1f,#7a1535)',
+    photo:'https://wsrv.nl/?url=upload.wikimedia.org/wikipedia/commons/1/1e/Malala_Yousafzai_at_Girl_Summit_2014.jpg&w=600&h=400&fit=cover&a=top',
+    cat:'Education Pioneer',
+    name:'Malala Yousafzai',
+    tagline:'Who refused to stop learning — even when threatened',
+    role:'Nobel Peace Prize Laureate · Youth Education Advocate',
+    story:'At 15, Malala was shot by those who feared what an educated girl could become. She survived. She returned — louder, stronger, more determined. Her Malala Fund has since helped over 300,000 girls access education across the world\'s most challenging regions.',
+    quote:'"One child, one teacher, one book, one pen can change the world."',
+    pledge:'Girl Effect Pledge: Every girl deserves to learn. This Women\'s Day, we commit to funding one more school resource in an underserved community for every pledge made.'
+  },
+  {
+    emoji:'🌾', bg:'linear-gradient(160deg,#0a3d1f,#1a6b35)',
+    photo:'https://wsrv.nl/?url=upload.wikimedia.org/wikipedia/commons/9/9d/Vandana_Shiva_at_PMA.jpg&w=600&h=400&fit=cover&a=top',
+    cat:'Agricultural Leader',
+    name:'Vandana Shiva',
+    tagline:'Who protected seeds, soil — and millions of women farmers',
+    role:'Environmental Activist · Founder, Navdanya',
+    story:'Vandana Shiva understood that when you control seeds, you control food — and when you control food, you control women. Her Navdanya movement trained over 500,000 farmers, preserved 5,000+ seed varieties, and placed women at the center of India\'s food sovereignty movement.',
+    quote:'"The earth is our mother. Sustainability is not a policy — it\'s a way of life."',
+    pledge:'Girl Effect Pledge: We support girls in agricultural communities with mentorship and resources to own their economic futures.'
+  },
+  {
+    emoji:'🚀', bg:'linear-gradient(160deg,#0a1a3d,#1a3a7a)',
+    photo:'https://wsrv.nl/?url=upload.wikimedia.org/wikipedia/commons/b/b4/Kalpana_Chawla%2C_Mission_Specialist_on_STS-87.jpg&w=600&h=400&fit=cover&a=top',
+    cat:'STEM Trailblazer',
+    name:'Kalpana Chawla',
+    tagline:'Who looked at the stars and refused to be told she couldn\'t reach them',
+    role:'NASA Astronaut · Engineer · First Indian-born woman in space',
+    story:'From a small town in Haryana to the International Space Station — Kalpana\'s journey broke every ceiling. She became the first woman of Indian origin in space, inspiring millions of girls to pursue science and engineering at a time when that was nearly unthinkable.',
+    quote:'"The path from dreams to success does exist. May you have the vision to find it."',
+    pledge:'Girl Effect Pledge: We fund STEM education for girls in rural areas — because every girl who codes, builds, or launches is a future leader.'
+  },
+  {
+    emoji:'⚖️', bg:'linear-gradient(160deg,#3d2000,#7a4400)',
+    photo:'https://wsrv.nl/?url=upload.wikimedia.org/wikipedia/commons/7/7e/Flavia_Agnes.jpg&w=600&h=400&fit=cover&a=top',
+    cat:'Justice Advocate',
+    name:'Flavia Agnes',
+    tagline:'Who rewrote India\'s laws to protect women from violence',
+    role:'Feminist Lawyer · Founder, Majlis',
+    story:'Flavia Agnes survived domestic violence, went to law school, and spent the next 40 years rewriting the rules of justice for women in India. Her organisation Majlis has represented thousands of women in courts across Mumbai, making the legal system accessible to those it was designed to exclude.',
+    quote:'"Laws don\'t protect women. People who enforce them, and people who fight for them, do."',
+    pledge:'Girl Effect Pledge: Legal literacy for girls. We equip adolescent girls with knowledge of their rights so they can protect themselves and each other.'
+  },
+  {
+    emoji:'🎵', bg:'linear-gradient(160deg,#2d003d,#5a0a7a)',
+    photo:'https://wsrv.nl/?url=upload.wikimedia.org/wikipedia/commons/f/f0/MS_Subbulakshmi.jpg&w=600&h=400&fit=cover&a=top',
+    cat:'Cultural Voice',
+    name:'M.S. Subbulakshmi',
+    tagline:'Who made classical music the language of a nation\'s soul',
+    role:'Carnatic vocalist · First musician to receive the Bharat Ratna',
+    story:'MS Subbulakshmi was born to a devadasi mother in a society that looked down on both. She became the first musician — and first woman — to address the United Nations General Assembly with her voice. Her music was not just art; it was a declaration that women\'s voices belong everywhere.',
+    quote:'"Music is the shorthand of emotion. And no one can silence it."',
+    pledge:'Girl Effect Pledge: We support girls\' creative expression as a pathway to confidence, community, and change.'
+  },
+  {
+    emoji:'🏥', bg:'linear-gradient(160deg,#003d2d,#0a6b50)',
+    photo:'https://wsrv.nl/?url=upload.wikimedia.org/wikipedia/commons/5/5b/Anandibai_Joshi.jpg&w=600&h=400&fit=cover&a=top',
+    cat:'Health Hero',
+    name:'Anandibai Joshi',
+    tagline:'Who became India\'s first female doctor — in 1886',
+    role:'Physician · Pioneer · First Indian woman to earn a western medical degree',
+    story:'At 18, Anandibai Joshi left India to study medicine in the United States — a time when women couldn\'t vote, couldn\'t own property, and certainly weren\'t supposed to be doctors. She earned her degree from the Women\'s Medical College of Pennsylvania in 1886, becoming India\'s first female physician. She died at 21 — but opened a door no one could ever close again.',
+    quote:'"Whatever you aim at, aim at it with your whole heart — for you are a woman, and the world is watching."',
+    pledge:'Girl Effect Pledge: Every girl deserves healthcare and the right to a healthy future. We fund community health programs for adolescent girls in underserved regions.'
+  }
+];
+
+let readSet = new Set();
+let openIdx = null;
+
+function build(){
+  const grid = document.getElementById('storiesGrid');
+  STORIES.forEach((s,i) => {
+    const card = document.createElement('div');
+    card.className = 'scard'; card.id='card-'+i;
+    card.innerHTML=`
+      <div class="card-visual" style="background:${s.bg}; padding:0; overflow:hidden; display:flex; align-items:center; justify-content:center;">
+        <div style="width:140px;height:168px;flex-shrink:0;">${PORTRAITS[s.name]}</div>
+        <div class="card-badge">✓ Read</div>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">${s.cat}</div>
+        <div class="card-name">${s.name}</div>
+        <div class="card-tagline">${s.tagline}</div>
+        <div class="card-action" id="cta-${i}">Read her story →</div>
+      </div>`;
+    card.onclick=()=>openModal(i);
+    grid.appendChild(card);
+  });
+}
+
+function openModal(i){
+  openIdx=i; const s=STORIES[i];
+  const mVis = document.getElementById('mVis');
+  mVis.style.background = s.bg;
+  mVis.style.position = 'relative';
+  mVis.style.padding = '0';
+  mVis.style.overflow = 'hidden';
+  mVis.style.display = 'flex';
+  mVis.style.alignItems = 'flex-end';
+  mVis.style.justifyContent = 'center';
+  mVis.innerHTML = `
+    <div style="width:220px;height:264px;flex-shrink:0;margin-bottom:-10px;">${PORTRAITS[s.name]}</div>
+    <div style="position:absolute;bottom:0;left:0;right:0;height:70px;
+      background:linear-gradient(transparent,rgba(0,0,0,0.55));pointer-events:none;"></div>
+    <div style="position:absolute;bottom:12px;left:18px;color:#fff;
+      font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;
+      background:rgba(212,65,90,0.9);padding:4px 12px;border-radius:6px;">${s.cat}</div>`;
+  document.getElementById('mCat').style.display = 'none';
+  document.getElementById('mName').textContent=s.name;
+  document.getElementById('mRole').textContent=s.role;
+  document.getElementById('mStory').textContent=s.story;
+  document.getElementById('mQuote').textContent=s.quote;
+  document.getElementById('mPledge').innerHTML=`<strong>🌸 Pledge:</strong> ${s.pledge}`;
+  document.getElementById('overlay').classList.add('open');
+}
+
+function closeModal(){ document.getElementById('overlay').classList.remove('open'); }
+function closeOnBg(e){ if(e.target===document.getElementById('overlay')) closeModal(); }
+
+const SHARE_TEXT = 'I just read the stories of 6 incredible women on Girl Effect 🌸\nMy pledge code is HERSTORY — join the movement!\n#HerStoryHerFuture #WomensDay\nhttps://www.girleffect.org';
+const SHARE_URL  = 'https://www.girleffect.org';
+
+function copyCode(){
+  navigator.clipboard.writeText('HERSTORY').catch(()=>{});
+  const btn = document.getElementById('copyBtn');
+  if(btn){
+    btn.textContent = '✓ Copied! Now paste it anywhere you share';
+    btn.classList.add('copied');
+    setTimeout(()=>{ btn.textContent='📋 Copy Pledge Code — HERSTORY'; btn.classList.remove('copied'); }, 2500);
+  }
+}
+
+function shareWhatsApp(){
+  window.open('https://wa.me/?text=' + encodeURIComponent(SHARE_TEXT), '_blank');
+}
+
+function shareInstagram(){
+  navigator.clipboard.writeText(SHARE_TEXT).catch(()=>{});
+  alert('Text copied! ✅\n\nOpening Instagram — share as a Post, Story, or Reel caption.');
+  window.open('https://www.instagram.com', '_blank');
+}
+
+function shareFacebook(){
+  const url = encodeURIComponent(SHARE_URL);
+  const quote = encodeURIComponent('I made the pledge with Girl Effect! Use code HERSTORY and stand with girls everywhere. #HerStoryHerFuture #WomensDay');
+  window.open('https://www.facebook.com/sharer/sharer.php?u=' + url + '&quote=' + quote, '_blank');
+}
+
+function shareX(){
+  const text = encodeURIComponent('I just made the pledge with @GirlEffect 🌺\nUse code HERSTORY and stand with girls everywhere.\n#HerStoryHerFuture #WomensDay\n' + SHARE_URL);
+  window.open('https://twitter.com/intent/tweet?text=' + text, '_blank');
+}
+
+function shareSnapchat(){
+  navigator.clipboard.writeText(SHARE_TEXT).catch(()=>{});
+  alert('Text copied! ✅\n\nOpening Snapchat — share as a Snap or Story.');
+  window.open('https://www.snapchat.com', '_blank');
+}
+
+function shareLinkedIn(){
+  const url = encodeURIComponent(SHARE_URL);
+  const title = encodeURIComponent('Her Story, Her Future — Girl Effect');
+  const summary = encodeURIComponent('I just read the stories of 6 incredible women who changed the world. Use pledge code HERSTORY and join the movement. #HerStoryHerFuture #WomensDay #GirlEffect');
+  window.open('https://www.linkedin.com/shareArticle?mini=true&url=' + url + '&title=' + title + '&summary=' + summary, '_blank');
+}
+
+function markRead(){
+  if(openIdx===null) return;
+  readSet.add(openIdx);
+  const card=document.getElementById('card-'+openIdx);
+  card.classList.add('read');
+  document.getElementById('cta-'+openIdx).textContent='✓ Story read';
+  closeModal();
+  updateProg();
+}
+
+const MSGS = ['Start reading to unlock your pledge!','Keep going!','Halfway there!','Almost done!','One more!','🌺 Pledge unlocked!'];
+function updateProg(){
+  const n=readSet.size;
+  document.getElementById('progBar').style.width=(n/6*100)+'%';
+  document.getElementById('readCnt').textContent=n;
+  document.getElementById('progLabel').textContent=MSGS[n];
+  if(n===6){
+    document.getElementById('rewardSection').classList.add('show');
+    setTimeout(()=>document.getElementById('rewardSection').scrollIntoView({behavior:'smooth'}),400);
+  }
+}
+
+build();
+</script>
+</body>
+</html>

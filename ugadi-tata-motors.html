@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ugadi New Year — Tata Motors Dream Car</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tata-blue:#003399; --tata-sky:#0066cc;
+    --saffron:#ff8c00; --gold:#e8a000; --turmeric:#f5c518;
+    --bg:#f2f4f8; --white:#ffffff; --text:#0a1628; --muted:#7a8598;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);font-family:'Mulish',sans-serif;color:var(--text);min-height:100vh;}
+
+  header{background:var(--tata-blue);padding:0 48px;height:62px;display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:'Syne';font-size:22px;font-weight:800;color:#fff;}
+  .ugadi-pill{background:linear-gradient(135deg,var(--saffron),var(--gold));color:#fff;font-size:13px;font-weight:700;padding:7px 20px;border-radius:999px;}
+
+  .hero{background:linear-gradient(130deg,var(--tata-blue) 0%,#001a55 60%,#002280 100%);padding:48px 48px 40px;text-align:center;position:relative;overflow:hidden;}
+  .ring{position:absolute;border-radius:50%;border-style:solid;border-color:rgba(255,140,0,0.12);}
+  .r1{width:500px;height:500px;top:-150px;right:-150px;border-width:1px;}
+  .r2{width:360px;height:360px;top:-80px;right:-80px;border-width:1px;border-color:rgba(245,197,24,0.1);}
+  .r3{width:600px;height:600px;bottom:-250px;left:-200px;border-width:1px;}
+  .hero-tag{color:var(--saffron);font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;}
+  .hero h1{font-family:'Syne';font-size:clamp(30px,5vw,52px);font-weight:800;color:#fff;line-height:1.1;margin-bottom:12px;}
+  .hero h1 .acc{color:var(--turmeric);}
+  .hero-sub{color:rgba(255,255,255,0.6);font-size:15px;max-width:460px;margin:0 auto 26px;line-height:1.65;}
+  .steps-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .step-chip{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:999px;padding:6px 16px;color:rgba(255,255,255,0.85);font-size:13px;display:flex;align-items:center;gap:8px;}
+  .chip-n{background:var(--saffron);color:#fff;width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+  .config-wrap{max-width:1100px;margin:0 auto;padding:32px 24px 60px;display:grid;grid-template-columns:1fr 320px;gap:24px;}
+
+  /* CAR CARD */
+  .car-card{background:var(--white);border-radius:22px;overflow:hidden;box-shadow:0 6px 30px rgba(0,0,0,0.09);display:flex;flex-direction:column;}
+
+  .car-stage{height:300px;position:relative;overflow:hidden;background:linear-gradient(160deg,#e8edf8,#dfe5f2);display:flex;align-items:center;justify-content:center;}
+  .car-stage::after{content:'';position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:78%;height:16px;background:radial-gradient(ellipse,rgba(0,0,0,0.15) 0%,transparent 70%);border-radius:50%;z-index:1;}
+  #carSVG{width:90%;max-width:480px;z-index:2;position:relative;filter:drop-shadow(0 8px 24px rgba(0,51,153,0.2));transition:filter 0.4s;}
+
+  /* Feature overlay badges */
+  .feat-badges{position:absolute;top:12px;left:14px;display:flex;flex-direction:column;gap:6px;z-index:5;pointer-events:none;}
+  .feat-badge{display:none;align-items:center;gap:5px;background:rgba(0,0,0,0.72);backdrop-filter:blur(6px);border-radius:999px;padding:4px 11px;font-size:11px;font-weight:700;color:#fff;animation:badgePop 0.3s ease;}
+  .feat-badge.show{display:flex;}
+  @keyframes badgePop{from{transform:scale(0.7);opacity:0}to{transform:scale(1);opacity:1}}
+
+  .car-meta{padding:16px 24px 12px;border-top:1px solid #eef0f8;}
+  .car-name{font-family:'Syne';font-size:20px;font-weight:700;color:var(--tata-blue);}
+  .car-price-row{display:flex;align-items:center;gap:12px;margin-top:4px;flex-wrap:wrap;}
+  .car-price{font-size:13px;color:var(--muted);}
+  .car-price b{color:var(--saffron);font-size:17px;}
+  .offer-chip{background:#fff8f0;border:1px solid #ffd5a0;color:var(--saffron);font-size:11px;font-weight:700;padding:3px 10px;border-radius:6px;}
+
+  /* Config summary tags */
+  .config-summary{margin:10px 24px 14px;padding:12px 16px;background:#f5f8ff;border-radius:12px;display:flex;flex-wrap:wrap;gap:7px;min-height:42px;}
+  .cfg-tag{display:inline-flex;align-items:center;gap:5px;background:#eef2ff;border:1px solid #c5d0f0;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;color:var(--tata-blue);}
+
+  /* CTA at bottom */
+  .cta-row{display:flex;gap:12px;padding:0 24px 24px;margin-top:auto;}
+  .cta-btn{flex:1;padding:14px;border-radius:12px;border:none;cursor:pointer;font-family:'Mulish';font-size:15px;font-weight:800;transition:all 0.18s;display:flex;align-items:center;justify-content:center;gap:8px;}
+  .cta-primary{background:var(--tata-blue);color:#fff;}
+  .cta-primary:hover{background:#001f6b;transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,51,153,0.3);}
+  .cta-secondary{background:linear-gradient(135deg,var(--saffron),var(--gold));color:#fff;}
+  .cta-secondary:hover{opacity:0.9;transform:translateY(-1px);box-shadow:0 6px 20px rgba(255,140,0,0.35);}
+
+  /* PANEL */
+  .panel{display:flex;flex-direction:column;gap:16px;}
+  .pcard{background:var(--white);border-radius:18px;padding:18px 20px;box-shadow:0 4px 18px rgba(0,0,0,0.06);}
+  .pcard-label{font-family:'Syne';font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.8px;color:var(--tata-blue);margin-bottom:13px;}
+
+  .model-list{display:flex;flex-direction:column;gap:7px;}
+  .mod-btn{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:10px;cursor:pointer;border:1.5px solid #e5e9f0;transition:all 0.18s;background:transparent;width:100%;}
+  .mod-btn:hover{border-color:var(--tata-blue);background:#f5f8ff;}
+  .mod-btn.active{border-color:var(--tata-blue);background:#eef2ff;}
+  .mod-icon{font-size:20px;}
+  .mod-info{flex:1;text-align:left;}
+  .mod-name{font-weight:700;font-size:13px;color:var(--text);}
+  .mod-sub{font-size:11px;color:var(--muted);}
+  .mod-check{color:var(--tata-blue);font-size:15px;opacity:0;transition:opacity 0.2s;}
+  .mod-btn.active .mod-check{opacity:1;}
+
+  .color-row{display:flex;gap:8px;flex-wrap:wrap;}
+  .cswatch{width:32px;height:32px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:transform 0.18s,border-color 0.18s,box-shadow 0.18s;}
+  .cswatch:hover{transform:scale(1.15);}
+  .cswatch.active{border-color:var(--tata-blue);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--tata-blue);}
+  .color-name{font-size:11px;color:var(--muted);margin-top:8px;}
+
+  .feat-list{display:flex;flex-direction:column;}
+  .feat-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f0f2f8;cursor:pointer;}
+  .feat-row:last-child{border:none;}
+  .feat-row .fl{font-size:13px;color:var(--text);font-weight:600;}
+  .feat-row .fs{font-size:10px;color:var(--muted);margin-top:2px;}
+  .toggle{width:40px;height:22px;background:#e0e4ee;border-radius:99px;position:relative;transition:background 0.3s;flex-shrink:0;}
+  .toggle::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;background:#fff;border-radius:50%;transition:left 0.3s;box-shadow:0 1px 4px rgba(0,0,0,0.2);}
+  .feat-row.on .toggle{background:var(--tata-blue);}
+  .feat-row.on .toggle::after{left:21px;}
+
+  .confetti-bit{position:fixed;pointer-events:none;z-index:9999;animation:cfall linear forwards;}
+  @keyframes cfall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+  @media(max-width:820px){.config-wrap{grid-template-columns:1fr;}header{padding:0 20px;}.hero{padding:36px 20px 32px;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">TATA Motors</div>
+  <div class="ugadi-pill">🪷 Ugadi New Year Offer</div>
+</header>
+
+<div class="hero">
+  <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+  <div class="hero-tag">Ugadi & Gudi Padwa · 19 March 2025</div>
+  <h1>Build Your <span class="acc">New Year</span><br>Dream Car</h1>
+  <p class="hero-sub">Pick your model, choose a color, add features — and see your dream Tata come to life on screen.</p>
+  <div class="steps-row">
+    <div class="step-chip"><div class="chip-n">1</div>Pick model</div>
+    <div class="step-chip"><div class="chip-n">2</div>Choose color</div>
+    <div class="step-chip"><div class="chip-n">3</div>Add features</div>
+    <div class="step-chip"><div class="chip-n">4</div>Book test drive</div>
+  </div>
+</div>
+
+<div class="config-wrap">
+
+  <!-- CAR CARD -->
+  <div class="car-card">
+    <div class="car-stage">
+      <!-- Feature badges overlay -->
+      <div class="feat-badges">
+        <div class="feat-badge" id="badge-sunroof">☀️ Panoramic Sunroof ON</div>
+        <div class="feat-badge" id="badge-rims">⚙️ Sport Alloy Rims ON</div>
+        <div class="feat-badge" id="badge-ambient">💡 Ambient Lighting ON</div>
+        <div class="feat-badge" id="badge-sound">🔊 JBL Sound System ON</div>
+      </div>
+
+      <svg id="carSVG" viewBox="0 0 500 230" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="250" cy="216" rx="175" ry="11" fill="rgba(0,0,0,0.11)"/>
+        <!-- Body lower -->
+        <rect x="55" y="150" width="390" height="50" rx="5" fill="#ccc" id="bodyLow"/>
+        <!-- Main cabin body -->
+        <path d="M108 150 Q128 98 168 86 L238 78 Q290 76 330 82 L382 98 Q415 118 422 150 Z" fill="#003399" id="bodyMain"/>
+        <!-- Windshields -->
+        <path d="M328 88 L376 116 L382 150 L328 150 Z" fill="rgba(140,210,255,0.55)" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+        <path d="M168 88 L116 118 L110 150 L174 150 Z" fill="rgba(140,210,255,0.55)" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+        <!-- Side window -->
+        <path d="M184 90 Q230 82 305 84 L322 90 L318 148 L184 148 Z" fill="rgba(140,210,255,0.48)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+        <line x1="253" y1="84" x2="253" y2="148" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+
+        <!-- PANORAMIC SUNROOF — invisible by default -->
+        <rect x="186" y="63" width="132" height="20" rx="5" fill="rgba(100,200,255,0)" stroke="rgba(255,255,255,0)" stroke-width="2" id="sunroofRect"/>
+        <rect x="188" y="65" width="128" height="8" rx="3" fill="rgba(255,255,255,0)" id="sunroofShine"/>
+        <line x1="252" y1="63" x2="252" y2="83" stroke="rgba(255,255,255,0)" stroke-width="1.5" id="sunroofDivider"/>
+
+        <!-- Hood -->
+        <path d="M322 114 Q385 117 432 138 L440 150 L322 150 Z" fill="#001f6b" id="hood" opacity="0.85"/>
+        <!-- Door lines -->
+        <rect x="182" y="102" width="70" height="46" rx="3" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+        <rect x="255" y="102" width="64" height="46" rx="3" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+        <!-- Door handles -->
+        <rect x="218" y="128" width="16" height="5" rx="2.5" fill="rgba(255,255,255,0.45)"/>
+        <rect x="289" y="128" width="14" height="5" rx="2.5" fill="rgba(255,255,255,0.45)"/>
+
+        <!-- AMBIENT LIGHTING strip — invisible by default -->
+        <rect x="112" y="196" width="275" height="5" rx="2.5" fill="rgba(0,0,0,0)" id="ambientStrip"/>
+
+        <!-- Grille -->
+        <rect x="418" y="162" width="27" height="14" rx="4" fill="#111"/>
+        <rect x="422" y="165" width="19" height="7" rx="2" fill="#1a1a1a"/>
+        <!-- Headlight -->
+        <path d="M416 144 Q440 138 448 152 L430 156 Z" fill="#f5c518" opacity="0.88"/>
+        <!-- Taillight -->
+        <path d="M62 142 Q50 147 48 158 L68 160 Z" fill="#cc0000" opacity="0.88"/>
+
+        <!-- JBL icon — invisible by default -->
+        <g id="jblIcon" opacity="0">
+          <rect x="217" y="103" width="68" height="24" rx="5" fill="rgba(0,0,0,0.75)"/>
+          <text x="251" y="119" text-anchor="middle" fill="#ff8c00" font-size="11" font-weight="bold" font-family="Arial,sans-serif">JBL</text>
+        </g>
+
+        <!-- Side skirt -->
+        <rect x="90" y="192" width="320" height="7" rx="3.5" fill="#0a0a1a" id="skirt"/>
+        <rect x="430" y="175" width="18" height="10" rx="3" fill="#222"/>
+
+        <!-- REAR WHEEL -->
+        <circle cx="133" cy="198" r="36" fill="#111"/>
+        <circle cx="133" cy="198" r="30" fill="#1e2035" id="rimRear"/>
+        <circle cx="133" cy="198" r="22" fill="#111"/>
+        <g id="spokesRearStd">
+          <line x1="133" y1="176" x2="133" y2="220" stroke="#3a3d5a" stroke-width="2.5"/>
+          <line x1="111" y1="198" x2="155" y2="198" stroke="#3a3d5a" stroke-width="2.5"/>
+          <line x1="117" y1="182" x2="149" y2="214" stroke="#3a3d5a" stroke-width="2"/>
+          <line x1="149" y1="182" x2="117" y2="214" stroke="#3a3d5a" stroke-width="2"/>
+        </g>
+        <g id="spokesRearSport" display="none">
+          <line x1="133" y1="176" x2="133" y2="220" stroke="#c8a84b" stroke-width="3"/>
+          <line x1="111" y1="198" x2="155" y2="198" stroke="#c8a84b" stroke-width="3"/>
+          <line x1="117" y1="182" x2="149" y2="214" stroke="#c8a84b" stroke-width="2.5"/>
+          <line x1="149" y1="182" x2="117" y2="214" stroke="#c8a84b" stroke-width="2.5"/>
+          <line x1="133" y1="176" x2="149" y2="214" stroke="#c8a84b" stroke-width="2"/>
+          <line x1="133" y1="176" x2="117" y2="214" stroke="#c8a84b" stroke-width="2"/>
+          <line x1="155" y1="198" x2="117" y2="182" stroke="#c8a84b" stroke-width="2"/>
+          <line x1="111" y1="198" x2="149" y2="182" stroke="#c8a84b" stroke-width="2"/>
+          <circle cx="133" cy="198" r="7" fill="#c8a84b"/>
+        </g>
+        <circle cx="133" cy="198" r="5" fill="#2a2d45" id="hubRear"/>
+        <circle cx="133" cy="198" r="2.5" fill="#888"/>
+
+        <!-- FRONT WHEEL -->
+        <circle cx="368" cy="198" r="36" fill="#111"/>
+        <circle cx="368" cy="198" r="30" fill="#1e2035" id="rimFront"/>
+        <circle cx="368" cy="198" r="22" fill="#111"/>
+        <g id="spokesFrontStd">
+          <line x1="368" y1="176" x2="368" y2="220" stroke="#3a3d5a" stroke-width="2.5"/>
+          <line x1="346" y1="198" x2="390" y2="198" stroke="#3a3d5a" stroke-width="2.5"/>
+          <line x1="352" y1="182" x2="384" y2="214" stroke="#3a3d5a" stroke-width="2"/>
+          <line x1="384" y1="182" x2="352" y2="214" stroke="#3a3d5a" stroke-width="2"/>
+        </g>
+        <g id="spokesFrontSport" display="none">
+          <line x1="368" y1="176" x2="368" y2="220" stroke="#c8a84b" stroke-width="3"/>
+          <line x1="346" y1="198" x2="390" y2="198" stroke="#c8a84b" stroke-width="3"/>
+          <line x1="352" y1="182" x2="384" y2="214" stroke="#c8a84b" stroke-width="2.5"/>
+          <line x1="384" y1="182" x2="352" y2="214" stroke="#c8a84b" stroke-width="2.5"/>
+          <line x1="368" y1="176" x2="384" y2="214" stroke="#c8a84b" stroke-width="2"/>
+          <line x1="368" y1="176" x2="352" y2="214" stroke="#c8a84b" stroke-width="2"/>
+          <line x1="390" y1="198" x2="352" y2="182" stroke="#c8a84b" stroke-width="2"/>
+          <line x1="346" y1="198" x2="384" y2="182" stroke="#c8a84b" stroke-width="2"/>
+          <circle cx="368" cy="198" r="7" fill="#c8a84b"/>
+        </g>
+        <circle cx="368" cy="198" r="5" fill="#2a2d45" id="hubFront"/>
+        <circle cx="368" cy="198" r="2.5" fill="#888"/>
+      </svg>
+    </div>
+
+    <!-- Car meta info -->
+    <div class="car-meta">
+      <div class="car-name" id="carName">Tata Nexon</div>
+      <div class="car-price-row">
+        <div class="car-price">Starting from <b id="carPrice">₹8.1L</b></div>
+        <div class="offer-chip">🪷 0% Finance + Free Accessories</div>
+      </div>
+    </div>
+
+    <!-- Live config summary tags -->
+    <div class="config-summary" id="configSummary">
+      <span class="cfg-tag" id="tagModel">🚗 Nexon</span>
+      <span class="cfg-tag" id="tagColor">🎨 Neon Blue</span>
+    </div>
+
+    <!-- CTA buttons at the very bottom -->
+    <div class="cta-row">
+      <button class="cta-btn cta-primary" onclick="shareConfig()">🎉 Share My Dream Car</button>
+      <button class="cta-btn cta-secondary" onclick="bookTD()">📅 Book Test Drive</button>
+    </div>
+  </div>
+
+  <!-- PANEL -->
+  <div class="panel">
+    <div class="pcard">
+      <div class="pcard-label">Choose Model</div>
+      <div class="model-list" id="modelList"></div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-label">Exterior Color</div>
+      <div class="color-row" id="colorRow"></div>
+      <div class="color-name" id="colorName">Neon Blue</div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-label">Add Features</div>
+      <div class="feat-list" id="featList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const MODELS = [
+  { name:'Nexon',    icon:'🚗', price:'₹8.1L',  url:'https://www.tatamotors.com/cars/nexon/' },
+  { name:'Harrier',  icon:'🚙', price:'₹15.5L', url:'https://www.tatamotors.com/cars/harrier/' },
+  { name:'Punch',    icon:'🚘', price:'₹6.1L',  url:'https://www.tatamotors.com/cars/punch/' },
+  { name:'Curvv EV', icon:'⚡', price:'₹17.5L', url:'https://www.tatamotors.com/cars/tata-curvv-ev/' },
+];
+const COLORS = [
+  { name:'Neon Blue',     hex:'#003399' },
+  { name:'Pure White',    hex:'#eeeeee' },
+  { name:'Meteor Grey',   hex:'#4a5568' },
+  { name:'Fiery Red',     hex:'#c0392b' },
+  { name:'Glacier White', hex:'#dce8ff' },
+  { name:'Seaweed Green', hex:'#1a6b3a' },
+  { name:'Daytona Grey',  hex:'#666b7a' },
+  { name:'Saffron Gold',  hex:'#e8a000' },
+];
+const FEATS = [
+  { id:'sunroof', label:'Panoramic Sunroof', sub:'Tilt & slide panoramic glass',  icon:'☀️' },
+  { id:'rims',    label:'Sport Alloy Rims',  sub:'17" diamond cut gold alloys',   icon:'⚙️' },
+  { id:'ambient', label:'Ambient Lighting',  sub:'64-color interior ambience',    icon:'💡' },
+  { id:'sound',   label:'JBL Sound System',  sub:'Premium 8-speaker audio',       icon:'🔊' },
+];
+
+let selModel = MODELS[0];
+let selColor = COLORS[0];
+let activeFeat = new Set();
+
+// Build models
+const ml = document.getElementById('modelList');
+MODELS.forEach((m,i) => {
+  const b = document.createElement('button');
+  b.className = 'mod-btn' + (i===0?' active':'');
+  b.id = 'mod-'+i;
+  b.innerHTML = `<span class="mod-icon">${m.icon}</span>
+    <div class="mod-info"><div class="mod-name">Tata ${m.name}</div><div class="mod-sub">From ${m.price}</div></div>
+    <span class="mod-check">✓</span>`;
+  b.onclick = () => selectModel(i);
+  ml.appendChild(b);
+});
+
+function selectModel(i){
+  selModel = MODELS[i];
+  document.querySelectorAll('.mod-btn').forEach((b,j) => b.classList.toggle('active', j===i));
+  document.getElementById('carName').textContent = 'Tata ' + selModel.name;
+  document.getElementById('carPrice').textContent = selModel.price;
+  document.getElementById('tagModel').textContent = selModel.icon + ' ' + selModel.name;
+}
+
+// Build colors
+const cr = document.getElementById('colorRow');
+COLORS.forEach((c,i) => {
+  const s = document.createElement('div');
+  s.className = 'cswatch' + (i===0?' active':'');
+  s.style.background = c.hex;
+  s.title = c.name;
+  s.onclick = () => {
+    document.querySelectorAll('.cswatch').forEach(x => x.classList.remove('active'));
+    s.classList.add('active');
+    selColor = c;
+    document.getElementById('colorName').textContent = c.name;
+    document.getElementById('tagColor').textContent = '🎨 ' + c.name;
+    applyColor(c.hex);
+  };
+  cr.appendChild(s);
+});
+
+function applyColor(hex){
+  const isLight = parseInt(hex.replace('#',''),16) > 0xaaaaaa;
+  document.getElementById('bodyMain').setAttribute('fill', hex);
+  document.getElementById('bodyLow').setAttribute('fill', shade(hex,-20));
+  document.getElementById('hood').setAttribute('fill', shade(hex,-35));
+  document.getElementById('skirt').setAttribute('fill', shade(hex,-55));
+}
+
+function shade(color, pct){
+  let h = color.replace('#','');
+  if(h.length===3) h = h.split('').map(c=>c+c).join('');
+  const n = parseInt(h,16);
+  const r = Math.min(255,Math.max(0,(n>>16)+pct));
+  const g = Math.min(255,Math.max(0,((n>>8)&0xff)+pct));
+  const b = Math.min(255,Math.max(0,(n&0xff)+pct));
+  return '#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1);
+}
+
+// Build features
+const fl = document.getElementById('featList');
+FEATS.forEach(f => {
+  const row = document.createElement('div');
+  row.className = 'feat-row';
+  row.id = 'feat-'+f.id;
+  row.innerHTML = `<div><div class="fl">${f.icon} ${f.label}</div><div class="fs">${f.sub}</div></div>
+    <div class="toggle"></div>`;
+  row.onclick = () => toggleFeat(f, row);
+  fl.appendChild(row);
+});
+
+function toggleFeat(f, row){
+  const on = row.classList.toggle('on');
+  if(on) activeFeat.add(f.id); else activeFeat.delete(f.id);
+
+  // SUNROOF — show translucent glass panel on roof
+  if(f.id==='sunroof'){
+    const a = on ? '0.6' : '0';
+    const stroke = on ? 'rgba(255,255,255,0.5)' : 'rgba(255,255,255,0)';
+    document.getElementById('sunroofRect').setAttribute('fill', `rgba(120,210,255,${a})`);
+    document.getElementById('sunroofRect').setAttribute('stroke', stroke);
+    document.getElementById('sunroofShine').setAttribute('fill', on ? 'rgba(255,255,255,0.35)' : 'rgba(255,255,255,0)');
+    document.getElementById('sunroofDivider').setAttribute('stroke', stroke);
+  }
+
+  // RIMS — swap to gold sport alloy spokes
+  if(f.id==='rims'){
+    document.getElementById('rimRear').setAttribute('fill',  on ? '#c8a84b' : '#1e2035');
+    document.getElementById('rimFront').setAttribute('fill', on ? '#c8a84b' : '#1e2035');
+    document.getElementById('hubRear').setAttribute('fill',  on ? '#c8a84b' : '#2a2d45');
+    document.getElementById('hubFront').setAttribute('fill', on ? '#c8a84b' : '#2a2d45');
+    document.getElementById('spokesRearStd').style.display   = on ? 'none' : '';
+    document.getElementById('spokesFrontStd').style.display  = on ? 'none' : '';
+    document.getElementById('spokesRearSport').setAttribute('display',  on ? '' : 'none');
+    document.getElementById('spokesFrontSport').setAttribute('display', on ? '' : 'none');
+  }
+
+  // AMBIENT — blue glow strip along bottom door sill
+  if(f.id==='ambient'){
+    document.getElementById('ambientStrip').setAttribute('fill',
+      on ? 'rgba(60,160,255,0.9)' : 'rgba(0,0,0,0)');
+  }
+
+  // JBL — branded label appears on window
+  if(f.id==='sound'){
+    document.getElementById('jblIcon').setAttribute('opacity', on ? '1' : '0');
+  }
+
+  // Toggle badge on car
+  document.getElementById('badge-'+f.id).classList.toggle('show', on);
+
+  // Update summary tags
+  updateTags();
+}
+
+function updateTags(){
+  const summary = document.getElementById('configSummary');
+  const all = summary.querySelectorAll('.cfg-tag');
+  all.forEach((t,i) => { if(i>=2) t.remove(); });
+  FEATS.forEach(f => {
+    if(activeFeat.has(f.id)){
+      const t = document.createElement('span');
+      t.className='cfg-tag';
+      t.textContent = f.icon+' '+f.label;
+      summary.appendChild(t);
+    }
+  });
+}
+
+function shareConfig(){
+  confetti();
+  const feats = FEATS.filter(f=>activeFeat.has(f.id)).map(f=>f.label).join(', ') || 'Base trim';
+  setTimeout(()=>alert(
+    `🌸 Your Dream Car is ready to share!\n\nModel: Tata ${selModel.name}\nColor: ${selColor.name}\nFeatures: ${feats}\n\n(In production: generates a beautiful shareable image card)`
+  ),600);
+}
+
+function bookTD(){
+  window.open(selModel.url, '_blank');
+}
+
+function confetti(){
+  const cols=['#ff8c00','#f5c518','#003399','#c0392b','#27ae60','#e91e8c'];
+  for(let i=0;i<55;i++){
+    const el=document.createElement('div');
+    el.className='confetti-bit';
+    el.style.cssText=`left:${Math.random()*100}vw;top:-12px;background:${cols[Math.floor(Math.random()*cols.length)]};width:${7+Math.random()*8}px;height:${7+Math.random()*8}px;border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${1.6+Math.random()*2}s;animation-delay:${Math.random()*0.5}s;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),3600);
+  }
+}
+
+applyColor(COLORS[0].hex);
+</script>
+</body>
+</html>

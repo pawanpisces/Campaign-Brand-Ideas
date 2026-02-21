@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Music Day — Spotify</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a0a0a;--spotify:#1db954;--dark:#121212;--card:#181818;--border:#2a2a2a;--text:#fff;--muted:#a0a0a0;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);font-family:'Inter',sans-serif;color:var(--text);}
+  header{background:#0a0a0a;border-bottom:1px solid var(--border);padding:14px 40px;display:flex;align-items:center;justify-content:space-between;}
+  .logo{display:flex;align-items:center;gap:8px;}
+  .logo-ico{font-size:26px;}
+  .logo-txt{font-size:20px;font-weight:800;color:#fff;letter-spacing:-0.5px;}
+  .hpill{background:rgba(29,185,84,0.15);border:1px solid rgba(29,185,84,0.4);color:var(--spotify);font-size:12px;font-weight:700;padding:6px 16px;border-radius:999px;}
+  .hero{background:linear-gradient(160deg,#050505,#0a180a,#050505);padding:48px 24px 40px;text-align:center;position:relative;overflow:hidden;}
+  .hero-glow{position:absolute;width:500px;height:300px;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(29,185,84,0.15),transparent 70%);}
+  .hero-tag{color:var(--spotify);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;}
+  .hero h1{font-size:clamp(42px,8vw,86px);font-weight:900;color:#fff;line-height:0.92;letter-spacing:-2px;margin-bottom:12px;}
+  .hero h1 span{color:var(--spotify);}
+  .hero p{color:rgba(255,255,255,0.45);font-size:15px;max-width:440px;margin:0 auto;line-height:1.65;}
+  .flow{max-width:620px;margin:0 auto;padding:28px 20px 80px;display:flex;flex-direction:column;gap:14px;}
+  .ocard{background:var(--card);border-radius:16px;padding:20px 22px;border:1px solid var(--border);}
+  .ocard-title{font-size:15px;font-weight:700;margin-bottom:14px;color:var(--spotify);}
+
+  /* Genre multi-select */
+  .genre-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+  .genre-chip{padding:10px 6px;border-radius:10px;border:1.5px solid var(--border);background:rgba(255,255,255,0.04);cursor:pointer;text-align:center;font-family:'Inter';font-size:11px;font-weight:700;color:rgba(255,255,255,0.65);transition:all 0.18s;}
+  .genre-chip:hover{border-color:var(--spotify);}
+  .genre-chip.active{background:rgba(29,185,84,0.2);border-color:var(--spotify);color:#fff;}
+  .genre-ico{font-size:22px;display:block;margin-bottom:3px;}
+  .genre-note{font-size:11px;color:var(--muted);margin-top:8px;}
+
+  /* Mood & vibe */
+  .opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .opt-btn{padding:13px 10px;border-radius:11px;border:1.5px solid var(--border);background:rgba(255,255,255,0.03);cursor:pointer;text-align:center;font-family:'Inter';font-size:12px;font-weight:600;color:rgba(255,255,255,0.7);transition:all 0.18s;}
+  .opt-btn:hover{border-color:var(--spotify);color:#fff;}
+  .opt-btn.active{background:rgba(29,185,84,0.18);border-color:var(--spotify);color:#fff;}
+  .opt-ico{font-size:24px;display:block;margin-bottom:4px;}
+
+  /* Duration */
+  .dur-row{display:flex;gap:8px;flex-wrap:wrap;}
+  .dur-btn{padding:10px 16px;border-radius:10px;border:1.5px solid var(--border);background:rgba(255,255,255,0.03);cursor:pointer;font-size:13px;font-weight:700;color:rgba(255,255,255,0.6);font-family:'Inter';transition:all 0.18s;}
+  .dur-btn:hover{border-color:var(--spotify);}
+  .dur-btn.active{background:rgba(29,185,84,0.18);border-color:var(--spotify);color:#fff;}
+
+  /* RESULT — Playlist Card */
+  .result-card{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--border);}
+  .playlist-stage{padding:28px 24px;position:relative;overflow:hidden;}
+  .ps-bg{position:absolute;inset:0;opacity:0.08;display:flex;align-items:center;justify-content:center;font-size:150px;}
+  .playlist-cover{width:120px;height:120px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:52px;margin:0 auto 14px;position:relative;z-index:2;box-shadow:0 8px 32px rgba(0,0,0,0.5);}
+  .playlist-name{font-size:20px;font-weight:900;text-align:center;position:relative;z-index:2;letter-spacing:-0.5px;}
+  .playlist-meta{font-size:13px;color:var(--muted);text-align:center;margin-top:4px;position:relative;z-index:2;}
+
+  /* Track list */
+  .track-list{padding:0 20px;margin-bottom:14px;}
+  .track-list-title{font-size:11px;font-weight:700;color:var(--spotify);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
+  .track{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+  .track-num{font-size:12px;color:var(--muted);width:16px;text-align:right;flex-shrink:0;}
+  .track-ico{font-size:20px;flex-shrink:0;}
+  .track-info{flex:1;min-width:0;}
+  .track-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .track-artist{font-size:11px;color:var(--muted);}
+  .track-dur{font-size:11px;color:var(--muted);flex-shrink:0;}
+
+  .summary-box{padding:14px 20px;border-top:1px solid var(--border);}
+  .sum-hd{font-size:11px;font-weight:700;color:var(--spotify);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
+  .sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .si{background:rgba(255,255,255,0.04);border-radius:8px;padding:9px 12px;border:1px solid var(--border);}
+  .si-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;font-weight:600;}
+  .si-val{font-size:14px;font-weight:700;}
+  .si-genres{grid-column:1/-1;background:rgba(29,185,84,0.12);border:1px solid rgba(29,185,84,0.3);border-radius:8px;padding:10px 14px;}
+  .si-genres .si-lbl{color:rgba(255,255,255,0.5);}
+  .genres-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
+  .gc{background:rgba(29,185,84,0.2);border:1px solid rgba(29,185,84,0.4);border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;color:var(--spotify);}
+
+  .action-row{display:flex;gap:10px;padding:0 20px 20px;}
+  .act-btn{flex:1;padding:14px;border-radius:11px;border:none;cursor:pointer;font-family:'Inter';font-size:14px;font-weight:800;transition:all 0.18s;}
+  .act-p{background:var(--spotify);color:#000;}
+  .act-p:hover{background:#17a347;}
+  .act-s{background:rgba(255,255,255,0.06);color:#fff;border:1px solid var(--border);}
+
+  .coupon-card{background:linear-gradient(135deg,#050505,#0a180a);border:1px solid var(--spotify);border-radius:16px;padding:26px;text-align:center;display:none;}
+  .coupon-card.show{display:block;animation:popUp 0.45s cubic-bezier(0.34,1.56,0.64,1);}
+  @keyframes popUp{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
+  .c-ico{font-size:38px;margin-bottom:10px;}
+  .c-title{font-size:22px;font-weight:900;color:#fff;margin-bottom:6px;letter-spacing:-0.5px;}
+  .c-sub{font-size:13px;color:rgba(255,255,255,0.45);margin-bottom:16px;line-height:1.5;}
+  .c-code{background:rgba(255,255,255,0.06);border:1.5px dashed var(--spotify);border-radius:10px;padding:12px;font-family:monospace;font-size:22px;color:var(--spotify);letter-spacing:5px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px;}
+  .c-note{font-size:11px;color:rgba(255,255,255,0.25);}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><div class="logo-ico">🎵</div><div class="logo-txt">Spotify</div></div>
+  <div class="hpill">🎶 World Music Day · 21 Jun</div>
+</header>
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-tag">World Music Day · 21 June 2025</div>
+  <h1>MUSIC<br><span>FOR EVERY</span><br>SOUL</h1>
+  <p>Today the whole world plays. Build your World Music Day playlist — pick your genres, mood, and vibe, and we'll create your perfect soundtrack.</p>
+</div>
+<div class="flow">
+  <!-- Genre multi-select -->
+  <div class="ocard">
+    <div class="ocard-title">Pick your genres (choose multiple!)</div>
+    <div class="genre-grid" id="genreGrid"></div>
+    <div class="genre-note" id="genreNote">0 genres selected</div>
+  </div>
+
+  <!-- Mood -->
+  <div class="ocard">
+    <div class="ocard-title">What's your mood today?</div>
+    <div class="opt-grid" id="moodGrid"></div>
+  </div>
+
+  <!-- Time of day -->
+  <div class="ocard">
+    <div class="ocard-title">When are you listening?</div>
+    <div class="opt-grid" id="timeGrid"></div>
+  </div>
+
+  <!-- Duration -->
+  <div class="ocard">
+    <div class="ocard-title">Playlist length</div>
+    <div class="dur-row" id="durRow"></div>
+  </div>
+
+  <!-- RESULT — Playlist card -->
+  <div class="result-card">
+    <div class="playlist-stage" id="playlistStage">
+      <div class="ps-bg" id="psBg">🎵</div>
+      <div class="playlist-cover" id="playlistCover" style="background:linear-gradient(135deg,#1db954,#0a6a2a);">🎶</div>
+      <div class="playlist-name" id="playlistName">World Music Day Mix</div>
+      <div class="playlist-meta" id="playlistMeta">10 songs · 38 min · Made for you</div>
+    </div>
+    <div class="track-list">
+      <div class="track-list-title">Your Tracklist</div>
+      <div id="trackList"></div>
+    </div>
+    <div class="summary-box">
+      <div class="sum-hd">🎵 Your Playlist Summary</div>
+      <div class="sum-grid">
+        <div class="si"><div class="si-lbl">Mood</div><div class="si-val" id="sumMood">—</div></div>
+        <div class="si"><div class="si-lbl">Listening Time</div><div class="si-val" id="sumTime">—</div></div>
+        <div class="si"><div class="si-lbl">Duration</div><div class="si-val" id="sumDur">—</div></div>
+        <div class="si"><div class="si-lbl">Total Tracks</div><div class="si-val" id="sumTracks">—</div></div>
+        <div class="si-genres">
+          <div class="si-lbl">Your Genres</div>
+          <div class="genres-chips" id="sumGenres"></div>
+        </div>
+      </div>
+    </div>
+    <div class="action-row">
+      <button class="act-btn act-p" onclick="openSpotify()">▶ Play on Spotify</button>
+      <button class="act-btn act-s" onclick="sharePlaylist()">📤 Share Playlist</button>
+    </div>
+  </div>
+
+  <div class="coupon-card" id="couponCard">
+    <div class="c-ico">🎵</div>
+    <div class="c-title">3 Months Free!</div>
+    <div class="c-sub">Get Spotify Premium free for 3 months<br>this World Music Day — unlimited music, zero ads</div>
+    <div class="c-code" onclick="copyCode(this,'MUSICDAY3M')">MUSICDAY3M</div>
+    <div class="c-note">Valid 21 Jun 2025 · New users only · Tap to copy</div>
+  </div>
+</div>
+<script>
+const GENRES=[
+  {id:'bollywood',ico:'🎬',l:'Bollywood'},{id:'hiphop',ico:'🎤',l:'Hip Hop'},
+  {id:'indie',ico:'🎸',l:'Indie'},{id:'classical',ico:'🎻',l:'Classical'},
+  {id:'electronic',ico:'🎛️',l:'Electronic'},{id:'jazz',ico:'🎷',l:'Jazz'},
+  {id:'pop',ico:'⭐',l:'Pop'},{id:'folk',ico:'🪕',l:'Folk & World'},
+];
+const MOODS=[
+  {id:'energise',ico:'⚡',l:'Energised & Pumped'},{id:'chill',ico:'😌',l:'Chill & Relaxed'},
+  {id:'focus',ico:'🎯',l:'Deep Focus'},{id:'feel',ico:'💫',l:'Emotional & Nostalgic'},
+];
+const TIMES=[
+  {id:'morning',ico:'🌅',l:'Morning Kickstart'},{id:'afternoon',ico:'☀️',l:'Afternoon Vibes'},
+  {id:'evening',ico:'🌆',l:'Evening Unwind'},{id:'night',ico:'🌙',l:'Late Night Session'},
+];
+const DURATIONS=['30 min','1 hour','2 hours','All Day Mix'];
+
+const PLAYLISTS={
+  energise:{name:'Power Up World Mix',cover:'🔥',bg:'linear-gradient(135deg,#d0001c,#800010)',tracks:[
+    {ico:'🎬',name:'Dil Dhadakne Do',artist:'Shankar-Ehsaan-Loy',dur:'4:12'},
+    {ico:'🎤',name:'Blinding Lights',artist:'The Weeknd',dur:'3:22'},
+    {ico:'⭐',name:'Levitating',artist:'Dua Lipa',dur:'3:23'},
+    {ico:'🎛️',name:'Animals',artist:'Martin Garrix',dur:'3:53'},
+    {ico:'🎸',name:'Thunder',artist:'Imagine Dragons',dur:'3:07'},
+  ]},
+  chill:{name:'Sunday Morning World',cover:'☁️',bg:'linear-gradient(135deg,#1565c0,#0a3060)',tracks:[
+    {ico:'🎷',name:'Fly Me to the Moon',artist:'Frank Sinatra',dur:'2:28'},
+    {ico:'🎸',name:'Vienna',artist:'Billy Joel',dur:'3:35'},
+    {ico:'🪕',name:'Iktara',artist:'Amitabh Bhattacharya',dur:'4:13'},
+    {ico:'🎻',name:'Clair de Lune',artist:'Debussy',dur:'5:12'},
+    {ico:'😌',name:'Tum Hi Ho',artist:'Arijit Singh',dur:'4:22'},
+  ]},
+  focus:{name:'Deep Work Frequency',cover:'🎯',bg:'linear-gradient(135deg,#4a1a8a,#1a0a3a)',tracks:[
+    {ico:'🎛️',name:'Weightless',artist:'Marconi Union',dur:'8:10'},
+    {ico:'🎻',name:'Gymnopédie No.1',artist:'Erik Satie',dur:'3:00'},
+    {ico:'🎷',name:'Take Five',artist:'Dave Brubeck',dur:'5:24'},
+    {ico:'🎛️',name:'Strobe',artist:'deadmau5',dur:'10:33'},
+    {ico:'🎸',name:'Time',artist:'Hans Zimmer',dur:'4:35'},
+  ]},
+  feel:{name:'Heartstrings World Tour',cover:'💫',bg:'linear-gradient(135deg,#8b1a4a,#3a0a1a)',tracks:[
+    {ico:'🎬',name:'Kal Ho Na Ho',artist:'Sonu Nigam',dur:'5:58'},
+    {ico:'⭐',name:'Someone Like You',artist:'Adele',dur:'4:45'},
+    {ico:'🪕',name:'Kabira',artist:'Rekha Bhardwaj',dur:'3:40'},
+    {ico:'🎸',name:'The Night We Met',artist:'Lord Huron',dur:'3:28'},
+    {ico:'🎬',name:'Tere Bina',artist:'A.R. Rahman',dur:'5:02'},
+  ]},
+};
+let selectedGenres=new Set(),selMood=MOODS[0],selTime=TIMES[0],selDur=DURATIONS[1],interacted=0,couponShown=false;
+
+const gg=document.getElementById('genreGrid');
+GENRES.forEach(g=>{
+  const b=document.createElement('div');b.className='genre-chip';
+  b.innerHTML=`<span class="genre-ico">${g.ico}</span>${g.l}`;
+  b.onclick=()=>{
+    if(selectedGenres.has(g.id)){selectedGenres.delete(g.id);b.classList.remove('active');}
+    else{selectedGenres.add(g.id);b.classList.add('active');}
+    document.getElementById('genreNote').textContent=selectedGenres.size+' genre'+(selectedGenres.size!==1?'s':'')+' selected';
+    updateResult();track();
+  };gg.appendChild(b);
+});
+function buildGrid(id,arr,onSel,ai=0){const g=document.getElementById(id);arr.forEach((x,i)=>{const b=document.createElement('div');b.className='opt-btn'+(i===ai?' active':'');b.innerHTML=`<span class="opt-ico">${x.ico}</span>${x.l}`;b.onclick=()=>{document.querySelectorAll('#'+id+' .opt-btn').forEach(e=>e.classList.remove('active'));b.classList.add('active');onSel(x);updateResult();track();};g.appendChild(b);});}
+buildGrid('moodGrid',MOODS,x=>selMood=x);
+buildGrid('timeGrid',TIMES,x=>selTime=x);
+const dr=document.getElementById('durRow');
+DURATIONS.forEach((d,i)=>{const b=document.createElement('div');b.className='dur-btn'+(i===1?' active':'');b.textContent=d;b.onclick=()=>{document.querySelectorAll('.dur-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');selDur=d;updateResult();track();};dr.appendChild(b);});
+
+function updateResult(){
+  const pl=PLAYLISTS[selMood.id];
+  document.getElementById('playlistStage').style.background=pl.bg+', #121212';
+  document.getElementById('psBg').textContent=pl.cover;
+  document.getElementById('playlistCover').style.background=pl.bg;
+  document.getElementById('playlistCover').textContent=pl.cover;
+  document.getElementById('playlistName').textContent=pl.name;
+  const cnt=selDur==='30 min'?5:selDur==='1 hour'?10:selDur==='2 hours'?20:40;
+  document.getElementById('playlistMeta').textContent=`${Math.min(cnt,pl.tracks.length*2)} songs · ${selDur} · ${selTime.l}`;
+  document.getElementById('trackList').innerHTML=pl.tracks.map((t,i)=>`<div class="track"><div class="track-num">${i+1}</div><div class="track-ico">${t.ico}</div><div class="track-info"><div class="track-name">${t.name}</div><div class="track-artist">${t.artist}</div></div><div class="track-dur">${t.dur}</div></div>`).join('');
+  document.getElementById('sumMood').textContent=selMood.l;
+  document.getElementById('sumTime').textContent=selTime.l;
+  document.getElementById('sumDur').textContent=selDur;
+  document.getElementById('sumTracks').textContent=Math.min(cnt,pl.tracks.length*2)+' songs';
+  const genreArr=Array.from(selectedGenres);
+  document.getElementById('sumGenres').innerHTML=genreArr.length?genreArr.map(id=>{const g=GENRES.find(x=>x.id===id);return`<div class="gc">${g.ico} ${g.l}</div>`;}).join(''):'<div class="gc" style="opacity:0.5">Select genres above</div>';
+}
+function track(){interacted++;if(interacted>=3&&!couponShown){couponShown=true;document.getElementById('couponCard').classList.add('show');}}
+function copyCode(el,code){navigator.clipboard.writeText(code).catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+function openSpotify(){alert(`▶ Opening Spotify!\n\nPlaylist: ${PLAYLISTS[selMood.id].name}\nMood: ${selMood.l} · ${selTime.l}\n\n🏷️ Apply MUSICDAY3M for 3 months free Premium!\n\nHappy World Music Day! 🎵`);}
+function sharePlaylist(){alert(`📤 Sharing "${PLAYLISTS[selMood.id].name}"\n\nLink copied! Share your World Music Day playlist with everyone 🎶`);}
+updateResult();
+</script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Health Day — Apollo Hospitals</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f6ff;
+    --apollo: #003087;
+    --blue2: #0055cc;
+    --teal: #00a896;
+    --red: #e63946;
+    --white: #ffffff;
+    --text: #0a1628;
+    --muted: #6a7d9a;
+    --card: #ffffff;
+    --sand: #e8f0ff;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); font-family:'Plus Jakarta Sans',sans-serif; color:var(--text); min-height:100vh; }
+
+  header {
+    background:var(--apollo); padding:16px 48px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo { font-size:20px; font-weight:800; color:#fff; letter-spacing:-0.5px; }
+  .logo span { color:#5bc0f8; }
+  .whd-pill { background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.25);
+    color:#fff; font-size:12px; font-weight:700; padding:6px 18px; border-radius:999px; }
+
+  /* HERO */
+  .hero {
+    background:linear-gradient(130deg,var(--apollo) 0%,#001a55 60%,#003087 100%);
+    padding:56px 48px 48px; text-align:center; position:relative; overflow:hidden;
+  }
+  .pulse-ring { position:absolute; border-radius:50%; border:1px solid rgba(255,255,255,0.06); }
+  .pr1 { width:400px;height:400px;top:50%;left:50%;transform:translate(-50%,-50%); }
+  .pr2 { width:600px;height:600px;top:50%;left:50%;transform:translate(-50%,-50%); }
+  .pr3 { width:800px;height:800px;top:50%;left:50%;transform:translate(-50%,-50%); }
+
+  /* ECG line */
+  .ecg-wrap { position:absolute; bottom:0; left:0; right:0; height:50px; overflow:hidden; opacity:0.15; }
+  .ecg-line { stroke:#fff; stroke-width:2; fill:none; animation:ecgMove 3s linear infinite; }
+  @keyframes ecgMove { from{transform:translateX(0)}to{transform:translateX(-50%)} }
+
+  .hero-tag { color:#5bc0f8; font-size:11px; font-weight:700; letter-spacing:3px;
+    text-transform:uppercase; margin-bottom:14px; position:relative; z-index:1; }
+  .hero h1 { font-size:clamp(32px,4.5vw,56px); font-weight:800; color:#fff;
+    line-height:1.1; margin-bottom:12px; position:relative; z-index:1; }
+  .hero h1 .hl { color:#5bc0f8; }
+  .hero p { color:rgba(255,255,255,0.6); font-size:15px; max-width:500px;
+    margin:0 auto 28px; line-height:1.68; position:relative; z-index:1; }
+
+  /* PROGRESS BAR */
+  .prog-section { max-width:700px; margin:0 auto; padding:32px 24px 20px; }
+  .prog-head { display:flex; justify-content:space-between; margin-bottom:8px; }
+  .prog-head span { font-size:14px; color:var(--muted); }
+  .prog-head strong { color:var(--apollo); font-size:16px; }
+  .prog-outer { height:10px; background:#dde7f5; border-radius:99px; overflow:hidden; }
+  .prog-inner { height:100%; width:0%; background:linear-gradient(90deg,var(--teal),var(--blue2));
+    border-radius:99px; transition:width 0.6s ease; }
+  .prog-msg { font-size:13px; color:var(--muted); margin-top:8px; font-style:italic; }
+
+  /* PLEDGE GRID */
+  .pledges-section { max-width:900px; margin:0 auto; padding:0 24px 80px; }
+  .section-title { font-size:22px; font-weight:800; text-align:center; margin-bottom:24px; }
+
+  .pledge-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+
+  .pledge-card { background:var(--card); border-radius:18px; padding:22px;
+    border:2px solid transparent; box-shadow:0 4px 16px rgba(0,0,0,0.07);
+    cursor:pointer; transition:all 0.22s; }
+  .pledge-card:hover { transform:translateY(-4px); border-color:var(--teal); }
+  .pledge-card.pledged { border-color:var(--teal); background:linear-gradient(160deg,#f0fff8,#fff); }
+
+  .pledge-icon { font-size:38px; margin-bottom:12px; display:block; }
+  .pledge-cat { font-size:10px; text-transform:uppercase; letter-spacing:2px;
+    color:var(--teal); font-weight:800; margin-bottom:5px; }
+  .pledge-title { font-size:16px; font-weight:800; color:var(--text); margin-bottom:6px; }
+  .pledge-desc { font-size:13px; color:var(--muted); line-height:1.55; margin-bottom:14px; }
+
+  .pledge-btn {
+    width:100%; padding:10px; border-radius:9px; border:none; cursor:pointer;
+    font-family:'Plus Jakarta Sans'; font-size:13px; font-weight:700; transition:all 0.18s;
+    background:var(--sand); color:var(--apollo);
+  }
+  .pledge-btn:hover { background:var(--apollo); color:#fff; }
+  .pledge-card.pledged .pledge-btn { background:var(--teal); color:#fff; cursor:default; }
+
+  /* CHECKUP BOOKING */
+  .booking-section { max-width:700px; margin:0 auto; padding:0 24px 40px; }
+  .booking-card { background:var(--card); border-radius:20px; padding:32px;
+    box-shadow:0 6px 28px rgba(0,0,0,0.09); }
+  .booking-title { font-size:20px; font-weight:800; margin-bottom:6px; }
+  .booking-sub { font-size:14px; color:var(--muted); margin-bottom:22px; line-height:1.5; }
+
+  .checkup-opts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:18px; }
+  .checkup-btn {
+    padding:13px 10px; border-radius:11px; border:1.5px solid #dde7f5;
+    background:var(--bg); cursor:pointer; text-align:center; transition:all 0.18s;
+    font-family:'Plus Jakarta Sans'; font-size:13px; font-weight:700; color:var(--text);
+  }
+  .checkup-btn:hover { border-color:var(--apollo); }
+  .checkup-btn.active { border-color:var(--apollo); background:#eef3ff; }
+  .checkup-ico { font-size:24px; display:block; margin-bottom:5px; }
+
+  .book-btn { width:100%; padding:15px; border-radius:12px; border:none; cursor:pointer;
+    background:var(--apollo); color:#fff; font-family:'Plus Jakarta Sans';
+    font-size:16px; font-weight:800; transition:opacity 0.2s; }
+  .book-btn:hover { opacity:0.88; }
+  .offer-note { font-size:12px; color:var(--muted); text-align:center; margin-top:10px; }
+
+  /* REWARD */
+  .reward-section { max-width:600px; margin:0 auto; padding:0 24px 70px; display:none; }
+  .reward-section.show { display:block; animation:fadeIn 0.5s; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none} }
+  .reward-card {
+    background:linear-gradient(140deg,var(--apollo),#001a55);
+    border:1px solid var(--teal); border-radius:22px; padding:36px; text-align:center;
+    box-shadow:0 0 60px rgba(0,168,150,0.2);
+  }
+  .reward-emoji { font-size:50px; margin-bottom:12px; }
+  .reward-title { font-size:24px; font-weight:800; color:#fff; margin-bottom:8px; }
+  .reward-sub { color:rgba(255,255,255,0.6); font-size:14px; line-height:1.65; margin-bottom:22px; }
+  .coupon-box { background:rgba(255,255,255,0.08); border:1.5px dashed var(--teal);
+    border-radius:10px; padding:13px; font-family:monospace; font-size:22px;
+    color:var(--teal); letter-spacing:5px; font-weight:800;
+    cursor:pointer; user-select:all; margin-bottom:8px; }
+  .coupon-note { font-size:12px; color:rgba(255,255,255,0.3); }
+
+  @media (max-width:600px) {
+    header{padding:14px 20px;} .hero{padding:44px 20px 40px;}
+    .checkup-opts{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Apollo <span>Hospitals</span></div>
+  <div class="whd-pill">❤️ World Health Day · 7 April</div>
+</header>
+
+<div class="hero">
+  <div class="pulse-ring pr1"></div><div class="pulse-ring pr2"></div><div class="pulse-ring pr3"></div>
+  <svg class="ecg-wrap" viewBox="0 0 1200 50" preserveAspectRatio="none">
+    <polyline class="ecg-line" points="0,25 100,25 130,25 140,5 150,45 160,25 190,25 290,25 320,25 330,5 340,45 350,25 390,25 490,25 520,25 530,5 540,45 550,25 590,25 690,25 720,25 730,5 740,45 750,25 790,25 890,25 920,25 930,5 940,45 950,25 990,25 1090,25 1120,25 1130,5 1140,45 1150,25 1190,25"/>
+    <polyline class="ecg-line" style="transform:translateX(50%)" points="0,25 100,25 130,25 140,5 150,45 160,25 190,25 290,25 320,25 330,5 340,45 350,25 390,25 490,25 520,25 530,5 540,45 550,25 590,25 690,25 720,25 730,5 740,45 750,25 790,25 890,25 920,25 930,5 940,45 950,25 990,25 1090,25 1120,25 1130,5 1140,45 1150,25 1190,25"/>
+  </svg>
+  <div class="hero-tag">World Health Day · 7 April 2025</div>
+  <h1>This Year,<br>Pledge for <span class="hl">Better Health</span></h1>
+  <p>Small daily habits change lives. Pick the health pledges that matter most to you — and book a free Apollo health check-up to start your journey.</p>
+</div>
+
+<!-- PROGRESS -->
+<div class="prog-section">
+  <div class="prog-head">
+    <span>Pledges made: <strong id="pledgeCnt">0</strong> of 6</span>
+    <span id="progRight">Make your first pledge →</span>
+  </div>
+  <div class="prog-outer"><div class="prog-inner" id="progBar"></div></div>
+  <div class="prog-msg" id="progMsg">Click any pledge card to commit to better health</div>
+</div>
+
+<!-- PLEDGES -->
+<div class="pledges-section">
+  <div class="section-title">Choose Your Health Pledges</div>
+  <div class="pledge-grid" id="pledgeGrid"></div>
+</div>
+
+<!-- CHECKUP BOOKING -->
+<div class="booking-section">
+  <div class="booking-card">
+    <div class="booking-title">📋 Book Your Free Health Check-up</div>
+    <div class="booking-sub">Apollo is offering a complimentary basic health screening this World Health Day. Pick a check-up and book your slot.</div>
+    <div class="checkup-opts" id="checkupOpts"></div>
+    <button class="book-btn" onclick="bookCheckup()">📅 Book Free Check-up — World Health Day Offer</button>
+    <div class="offer-note">Free for first 500 bookings · Valid 7 April 2025 · Select your nearest Apollo centre</div>
+  </div>
+</div>
+
+<!-- REWARD -->
+<div class="reward-section" id="rewardSection">
+  <div class="reward-card">
+    <div class="reward-emoji">❤️</div>
+    <div class="reward-title">Health Champion!</div>
+    <div class="reward-sub">You've made all 6 health pledges. Apollo is proud of you. Use this code for 30% off on any Apollo health package.</div>
+    <div class="coupon-box" onclick="navigator.clipboard.writeText('HEALTH30')">HEALTH30</div>
+    <div class="coupon-note">Valid till 30 April · Tap to copy</div>
+  </div>
+</div>
+
+<script>
+const PLEDGES = [
+  { id:'walk',    icon:'🚶', cat:'Movement',   title:'Walk 30 Minutes Daily',       desc:'A 30-minute walk every day reduces risk of heart disease by 35%. Start tomorrow morning.' },
+  { id:'water',   icon:'💧', cat:'Hydration',  title:'Drink 8 Glasses of Water',    desc:'Staying hydrated improves brain function, energy levels, and kidney health every single day.' },
+  { id:'sleep',   icon:'😴', cat:'Rest',       title:'Sleep 7–8 Hours Every Night', desc:'Quality sleep is when your body heals. Poor sleep raises risk of diabetes and heart disease.' },
+  { id:'screen',  icon:'📵', cat:'Digital',    title:'No Screens After 10 PM',      desc:'Blue light from screens reduces melatonin by 50%. A screen-free hour before bed changes everything.' },
+  { id:'veg',     icon:'🥗', cat:'Nutrition',  title:'Eat One Salad Every Day',     desc:'Adding one vegetable-rich meal daily cuts cancer risk, improves digestion, and boosts immunity.' },
+  { id:'checkup', icon:'🩺', cat:'Prevention', title:'Get an Annual Health Check-up',desc:'80% of chronic diseases are preventable when caught early. One check-up a year can save your life.' },
+];
+
+const CHECKUPS = [
+  { id:'basic',    icon:'🩺', label:'Basic Screening',    sub:'BP, Sugar, BMI, ECG' },
+  { id:'cardiac',  icon:'❤️', label:'Cardiac Check',      sub:'Heart health panel' },
+  { id:'diabetes', icon:'🩸', label:'Diabetes Screen',    sub:'HbA1c, fasting glucose' },
+  { id:'full',     icon:'🔬', label:'Full Body Check-up', sub:'Comprehensive 45-test panel' },
+];
+
+let pledged = new Set();
+let selCheckup = CHECKUPS[0];
+let rewardShown = false;
+
+// Build pledges
+const pg = document.getElementById('pledgeGrid');
+PLEDGES.forEach(p => {
+  const card = document.createElement('div');
+  card.className = 'pledge-card'; card.id = 'pc-'+p.id;
+  card.innerHTML = `
+    <span class="pledge-icon">${p.icon}</span>
+    <div class="pledge-cat">${p.cat}</div>
+    <div class="pledge-title">${p.title}</div>
+    <div class="pledge-desc">${p.desc}</div>
+    <button class="pledge-btn" id="pb-${p.id}">+ Make This Pledge</button>`;
+  card.onclick = () => makePledge(p);
+  pg.appendChild(card);
+});
+
+function makePledge(p){
+  if(pledged.has(p.id)) return;
+  pledged.add(p.id);
+  const card = document.getElementById('pc-'+p.id);
+  const btn  = document.getElementById('pb-'+p.id);
+  card.classList.add('pledged');
+  btn.textContent = '✓ Pledged!';
+  updateProg();
+}
+
+const PROG_MSGS = ['Click any pledge card to commit to better health','Great start! Keep going.','You\'re halfway there!','Almost a Health Champion!','One more pledge!','🎉 You\'re a Health Champion!'];
+function updateProg(){
+  const n = pledged.size;
+  document.getElementById('progBar').style.width = (n/6*100)+'%';
+  document.getElementById('pledgeCnt').textContent = n;
+  document.getElementById('progMsg').textContent = PROG_MSGS[n];
+  document.getElementById('progRight').textContent = n===6 ? '✅ All pledges made!' : `${6-n} more to go`;
+  if(n===6 && !rewardShown){
+    rewardShown = true;
+    setTimeout(()=>{
+      document.getElementById('rewardSection').classList.add('show');
+      document.getElementById('rewardSection').scrollIntoView({behavior:'smooth'});
+    }, 400);
+  }
+}
+
+// Build checkups
+const co = document.getElementById('checkupOpts');
+CHECKUPS.forEach((c,i) => {
+  const b = document.createElement('div');
+  b.className = 'checkup-btn' + (i===0?' active':'');
+  b.id = 'cu-'+c.id;
+  b.innerHTML = `<span class="checkup-ico">${c.icon}</span>${c.label}<br><small style="color:#999;font-weight:500">${c.sub}</small>`;
+  b.onclick = () => {
+    document.querySelectorAll('.checkup-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); selCheckup = c;
+  };
+  co.appendChild(b);
+});
+
+function bookCheckup(){
+  alert(`📅 Booking your free ${selCheckup.label} at Apollo Hospitals!\n\n✅ World Health Day Offer: FREE on 7 April\n\nYou will receive a confirmation SMS shortly.\n\nStay healthy! ❤️`);
+}
+</script>
+</body>
+</html>

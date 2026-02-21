@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ram Navami Fasting Box — Parle</title>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #e87400;
+    --gold: #d4a017;
+    --deep: #1a0800;
+    --maroon: #8b1a00;
+    --cream: #fdf7ee;
+    --white: #ffffff;
+    --text: #1a0808;
+    --muted: #8a7060;
+    --card: #fff;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--cream); font-family:'Nunito',sans-serif; color:var(--text); min-height:100vh; }
+
+  /* decorative top stripe */
+  .stripe { height:6px; background:repeating-linear-gradient(90deg,
+    var(--saffron) 0,var(--saffron) 16px,var(--gold) 16px,var(--gold) 32px,
+    #c9184a 32px,#c9184a 48px,var(--gold) 48px,var(--gold) 64px); }
+
+  /* ── HEADER ── */
+  header { background:var(--deep); padding:14px 48px;
+    display:flex; align-items:center; justify-content:space-between; }
+  .logo { font-family:'Yeseva One'; font-size:24px; color:#fff; letter-spacing:1px; }
+  .logo span { color:var(--saffron); }
+  .festival-tag {
+    background:linear-gradient(135deg,var(--saffron),var(--gold));
+    color:#fff; font-size:13px; font-weight:800;
+    padding:6px 18px; border-radius:999px; letter-spacing:0.5px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background:linear-gradient(145deg,var(--deep) 0%,#3d1000 55%,#1a0800 100%);
+    padding:60px 48px 52px; text-align:center; position:relative; overflow:hidden;
+  }
+  .om-bg { position:absolute; font-size:280px; top:50%; left:50%;
+    transform:translate(-50%,-54%); color:rgba(232,116,0,0.05); pointer-events:none;
+    font-family:'Yeseva One'; line-height:1; }
+  .diya-deco { position:absolute; font-size:120px; opacity:0.06;
+    top:-10px; right:40px; animation:sway 4s ease-in-out infinite; }
+  @keyframes sway { 0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)} }
+
+  .hero-eyebrow { color:var(--gold); font-size:12px; font-weight:700;
+    letter-spacing:3px; text-transform:uppercase; margin-bottom:14px; position:relative;z-index:1; }
+  .hero h1 { font-family:'Yeseva One'; font-size:clamp(36px,5vw,60px);
+    color:#fff; line-height:1.1; margin-bottom:14px; position:relative;z-index:1; }
+  .hero h1 .glow { color:var(--gold); text-shadow:0 0 40px rgba(212,160,23,0.5); }
+  .hero-sub { color:rgba(255,255,255,0.58); font-size:16px; max-width:480px;
+    margin:0 auto; line-height:1.68; position:relative;z-index:1; }
+
+  /* ── MAIN LAYOUT ── */
+  .main { max-width:1060px; margin:0 auto; padding:40px 24px 80px;
+    display:grid; grid-template-columns:1fr 340px; gap:28px; }
+
+  /* ── BOX PREVIEW CARD ── */
+  .box-card { background:var(--card); border-radius:22px;
+    overflow:hidden; box-shadow:0 6px 30px rgba(0,0,0,0.1); }
+
+  .box-visual {
+    min-height:290px; background:linear-gradient(145deg,#fff8f0,#fff3e0);
+    padding:28px; position:relative;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  /* Decorative border */
+  .box-visual::before {
+    content:''; position:absolute; inset:10px; border:2px dashed rgba(212,160,23,0.25);
+    border-radius:14px; pointer-events:none;
+  }
+
+  .box-title-line { font-family:'Yeseva One'; font-size:15px; color:var(--maroon);
+    letter-spacing:1px; margin-bottom:20px; text-align:center; }
+
+  .box-items-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; width:100%; }
+  .box-slot {
+    aspect-ratio:1; background:#fff; border-radius:14px;
+    border:2px dashed #e8d5c0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    font-size:36px; transition:all 0.3s; position:relative;
+  }
+  .box-slot.filled { border-color:var(--saffron); background:#fff8f0; }
+  .box-slot.filled::after {
+    content:attr(data-name); position:absolute; bottom:6px;
+    font-size:9px; font-weight:700; color:var(--saffron);
+    text-transform:uppercase; letter-spacing:0.5px; text-align:center; padding:0 4px;
+    font-family:'Nunito';
+  }
+  .box-slot.empty-slot { border-style:dashed; font-size:26px; }
+  .empty-icon { font-size:24px; opacity:0.25; }
+
+  .box-summary { padding:18px 24px; border-top:1px solid #f5ece0; }
+  .summary-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+  .summary-left .sl { font-size:16px; font-weight:800; color:var(--text); }
+  .summary-left .ss { font-size:13px; color:var(--muted); margin-top:2px; }
+  .summary-right .price { font-family:'Yeseva One'; font-size:24px; color:var(--maroon); }
+  .summary-right .price-sub { font-size:11px; color:var(--muted); }
+
+  .offer-row { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+  .offer-chip {
+    background:#fff8f0; border:1px solid #ffd5a0; border-radius:999px;
+    padding:4px 12px; font-size:12px; font-weight:700; color:var(--saffron);
+    display:flex; align-items:center; gap:5px;
+  }
+
+  .cta-row { padding:0 24px 22px; display:flex; gap:10px; margin-top:2px; }
+  .cta-btn { flex:1; padding:13px; border:none; border-radius:11px; cursor:pointer;
+    font-family:'Nunito'; font-size:15px; font-weight:800; transition:all 0.18s; }
+  .cta-primary { background:var(--maroon); color:#fff; }
+  .cta-primary:hover { background:#6e1400; }
+  .cta-secondary { background:#fff0e5; color:var(--maroon); }
+  .cta-secondary:hover { background:#ffe5cc; }
+
+  /* ── PANEL ── */
+  .panel { display:flex; flex-direction:column; gap:18px; }
+  .pcard { background:var(--card); border-radius:18px; padding:20px 22px;
+    box-shadow:0 4px 18px rgba(0,0,0,0.07); }
+  .pcard-title { font-family:'Yeseva One'; font-size:16px; color:var(--maroon); margin-bottom:4px; }
+  .pcard-sub { font-size:12px; color:var(--muted); margin-bottom:16px; }
+
+  /* Snack items */
+  .snack-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .snack-item {
+    padding:12px 10px; background:#fdf8f4; border:2px solid #f0e0d0;
+    border-radius:12px; cursor:pointer; transition:all 0.2s; text-align:center;
+    position:relative;
+  }
+  .snack-item:hover { border-color:var(--saffron); background:#fff8f0; }
+  .snack-item.selected { border-color:var(--saffron); background:#fff4e6; }
+  .snack-item.selected::before {
+    content:'✓'; position:absolute; top:5px; right:7px;
+    font-size:11px; color:var(--saffron); font-weight:900;
+  }
+  .snack-emoji { font-size:30px; margin-bottom:5px; }
+  .snack-name { font-size:12px; font-weight:700; color:var(--text); }
+  .snack-sub { font-size:10px; color:var(--muted); margin-top:1px; }
+  .snack-tag {
+    display:inline-block; background:#f0f9f0; color:#1a6b3a;
+    border:1px solid #c0e8c0; border-radius:999px;
+    font-size:9px; font-weight:700; padding:1px 6px; margin-top:4px;
+  }
+
+  /* Box size selector */
+  .size-opts { display:flex; gap:8px; }
+  .size-btn {
+    flex:1; padding:10px 6px; border-radius:10px; text-align:center; cursor:pointer;
+    border:1.5px solid #e8d5c0; background:#fff; transition:all 0.18s;
+  }
+  .size-btn:hover { border-color:var(--saffron); }
+  .size-btn.active { border-color:var(--saffron); background:#fff8f0; }
+  .size-label { font-size:13px; font-weight:800; color:var(--text); }
+  .size-items { font-size:10px; color:var(--muted); margin-top:2px; }
+  .size-price { font-size:12px; font-weight:700; color:var(--maroon); margin-top:3px; }
+
+  /* Reward section */
+  .reward-section { max-width:600px; margin:0 auto; padding:0 24px 60px; display:none; }
+  .reward-section.show { display:block; animation:fadeIn 0.5s; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none} }
+  .reward-card {
+    background:linear-gradient(140deg,var(--deep),#3d1000);
+    border:1px solid var(--gold); border-radius:22px; padding:38px; text-align:center;
+    box-shadow:0 0 60px rgba(212,160,23,0.25);
+  }
+  .reward-diya { font-size:52px; margin-bottom:14px; animation:sway 3s ease-in-out infinite; }
+  .reward-title { font-family:'Yeseva One'; font-size:26px; color:#fff; margin-bottom:10px; }
+  .reward-sub { color:rgba(255,255,255,0.6); font-size:14px; line-height:1.65; margin-bottom:24px; }
+  .coupon-strip {
+    background:rgba(255,255,255,0.08); border:1px dashed var(--gold);
+    border-radius:10px; padding:12px 24px; font-family:monospace; font-size:22px;
+    letter-spacing:4px; color:var(--gold); font-weight:800;
+    cursor:pointer; user-select:all; margin-bottom:8px;
+  }
+  .coupon-note { font-size:12px; color:rgba(255,255,255,0.3); }
+
+  @media (max-width:820px) {
+    .main { grid-template-columns:1fr; }
+    header { padding:14px 20px; }
+    .hero { padding:44px 20px 40px; }
+    .box-items-grid { grid-template-columns:repeat(3,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="stripe"></div>
+
+<header>
+  <div class="logo"><span>Parle</span></div>
+  <div class="festival-tag">🪔 Ram Navami Special</div>
+</header>
+
+<div class="hero">
+  <div class="om-bg">ॐ</div>
+  <div class="diya-deco">🪔</div>
+  <div class="hero-eyebrow">Ram Navami · 26 March 2025</div>
+  <h1>Build Your<br><span class="glow">Sacred Fasting Box</span></h1>
+  <p class="hero-sub">This Ram Navami, create your own Parle fasting gift box. Pick your favourite fasting-friendly snacks, choose the box size, and get it delivered to your doorstep.</p>
+</div>
+
+<div class="main">
+
+  <!-- BOX PREVIEW -->
+  <div>
+    <div class="box-card">
+      <div class="box-visual">
+        <div class="box-title-line">🪔 My Ram Navami Fasting Box</div>
+        <div class="box-items-grid" id="boxGrid"></div>
+      </div>
+
+      <div class="box-summary">
+        <div class="summary-row">
+          <div class="summary-left">
+            <div class="sl" id="summaryTitle">Select your snacks →</div>
+            <div class="ss" id="summaryDesc">Choose snacks from the right panel</div>
+          </div>
+          <div class="summary-right">
+            <div class="price" id="summaryPrice">₹0</div>
+            <div class="price-sub">Total</div>
+          </div>
+        </div>
+        <div class="offer-row">
+          <div class="offer-chip">🙏 100% Veg &amp; Fasting-Friendly</div>
+          <div class="offer-chip">🚚 Free Delivery above ₹299</div>
+          <div class="offer-chip">✨ Festive Packaging</div>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <button class="cta-btn cta-primary" onclick="orderBox()">🛒 Order My Box</button>
+        <button class="cta-btn cta-secondary" onclick="giftBox()">🎁 Gift This Box</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL -->
+  <div class="panel">
+
+    <!-- Box size -->
+    <div class="pcard">
+      <div class="pcard-title">Box Size</div>
+      <div class="pcard-sub">How many snacks do you want?</div>
+      <div class="size-opts" id="sizeOpts"></div>
+    </div>
+
+    <!-- Snack picker -->
+    <div class="pcard">
+      <div class="pcard-title">Pick Your Snacks</div>
+      <div class="pcard-sub" id="slotInfo">Select up to <strong>3 snacks</strong> for your box</div>
+      <div class="snack-grid" id="snackGrid"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- REWARD -->
+<div class="reward-section" id="rewardSection">
+  <div class="reward-card">
+    <div class="reward-diya">🪔</div>
+    <div class="reward-title">Jay Shri Ram! Box Ready!</div>
+    <div class="reward-sub">Your fasting box is prepared with Parle's blessings. Use this code for 15% off on your order.</div>
+    <div class="coupon-strip" onclick="navigator.clipboard.writeText('RAMNAVAMI15')">RAMNAVAMI15</div>
+    <div class="coupon-note">Tap to copy · Valid till 31 March 2025</div>
+  </div>
+</div>
+
+<script>
+const SIZES = [
+  { id:'s3', label:'Small',  items:3, price:'₹149' },
+  { id:'s6', label:'Medium', items:6, price:'₹249' },
+  { id:'s9', label:'Large',  items:9, price:'₹349' },
+];
+const SNACKS = [
+  { id:'sago',      emoji:'🫧', name:'Sabudana Vada Mix', sub:'Crispy fasting delight', price:49,  tag:'Fasting' },
+  { id:'singhara',  emoji:'🌰', name:'Singhara Khakra',   sub:'Water chestnut chips',   price:55,  tag:'Vrat OK' },
+  { id:'makhana',   emoji:'🟡', name:'Makhana Crisps',    sub:'Lotus seed puffs',       price:65,  tag:'Healthy' },
+  { id:'rajgira',   emoji:'🌾', name:'Rajgira Bars',      sub:'Amaranth energy bars',   price:45,  tag:'Fasting' },
+  { id:'coconut',   emoji:'🥥', name:'Coconut Cookies',   sub:'Pure coconut bliss',     price:40,  tag:'Veg' },
+  { id:'dryfruit',  emoji:'🍇', name:'Dry Fruit Chikki',  sub:'Festive nut brittle',    price:75,  tag:'Premium' },
+  { id:'potato',    emoji:'🥔', name:'Sendha Namak Chips',sub:'Rock salt potato chips', price:35,  tag:'Vrat OK' },
+  { id:'banana',    emoji:'🍌', name:'Banana Chips',      sub:'Kerala-style crispy',    price:38,  tag:'Fasting' },
+];
+
+let selSize = SIZES[0];
+let selSnacks = new Set();
+
+// Build sizes
+const sizeOpts = document.getElementById('sizeOpts');
+SIZES.forEach((s,i) => {
+  const btn = document.createElement('div');
+  btn.className = 'size-btn'+(i===0?' active':'');
+  btn.id='size-'+s.id;
+  btn.innerHTML=`<div class="size-label">${s.label}</div>
+    <div class="size-items">${s.items} snacks</div>
+    <div class="size-price">${s.price}</div>`;
+  btn.onclick=()=>selectSize(s,btn);
+  sizeOpts.appendChild(btn);
+});
+
+function selectSize(s,btn){
+  selSize=s; selSnacks.clear();
+  document.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('slotInfo').innerHTML=`Select up to <strong>${s.items} snacks</strong> for your box`;
+  document.querySelectorAll('.snack-item').forEach(si=>si.classList.remove('selected'));
+  rebuildBox();
+}
+
+// Build snacks
+const snackGrid = document.getElementById('snackGrid');
+SNACKS.forEach(sn => {
+  const d=document.createElement('div');
+  d.className='snack-item'; d.id='snack-'+sn.id;
+  d.innerHTML=`<div class="snack-emoji">${sn.emoji}</div>
+    <div class="snack-name">${sn.name}</div>
+    <div class="snack-sub">${sn.sub}</div>
+    <div class="snack-tag">${sn.tag}</div>`;
+  d.onclick=()=>toggleSnack(sn,d);
+  snackGrid.appendChild(d);
+});
+
+function toggleSnack(sn,el){
+  if(selSnacks.has(sn.id)){
+    selSnacks.delete(sn.id);
+    el.classList.remove('selected');
+  } else {
+    if(selSnacks.size >= selSize.items){ 
+      alert(`Your ${selSize.label} box holds ${selSize.items} snacks. Remove one to add another, or upgrade your box size.`);
+      return;
+    }
+    selSnacks.add(sn.id);
+    el.classList.add('selected');
+  }
+  rebuildBox();
+}
+
+// Box slot grid
+function rebuildBox(){
+  const grid = document.getElementById('boxGrid');
+  grid.innerHTML='';
+  const slots = selSize.items;
+  const snackArr = SNACKS.filter(s=>selSnacks.has(s.id));
+  const prices = { s3:149, s6:249, s9:349 };
+
+  // Filled slots
+  snackArr.forEach(sn=>{
+    const div=document.createElement('div');
+    div.className='box-slot filled';
+    div.setAttribute('data-name',sn.name.split(' ').slice(0,2).join(' '));
+    div.innerHTML=`<span style="font-size:30px">${sn.emoji}</span>`;
+    grid.appendChild(div);
+  });
+  // Empty slots
+  for(let i=snackArr.length;i<slots;i++){
+    const div=document.createElement('div');
+    div.className='box-slot empty-slot';
+    div.innerHTML=`<span class="empty-icon">+</span>`;
+    grid.appendChild(div);
+  }
+
+  // Summary
+  const filled = snackArr.length;
+  const total = prices[selSize.id];
+  document.getElementById('summaryTitle').textContent =
+    filled===0 ? 'Select your snacks →' :
+    filled===slots ? `🙏 ${selSize.label} Fasting Box Ready!` :
+    `${filled} of ${slots} snacks selected`;
+  document.getElementById('summaryDesc').textContent =
+    filled===0 ? 'Choose snacks from the right panel' :
+    filled===slots ? 'Your festive box is complete — order now!' :
+    `Add ${slots-filled} more to complete your ${selSize.label} box`;
+  document.getElementById('summaryPrice').textContent = filled>0 ? '₹'+total : '₹0';
+
+  // Show reward when box is full
+  if(filled===slots && slots>0){
+    setTimeout(()=>{
+      document.getElementById('rewardSection').classList.add('show');
+      document.getElementById('rewardSection').scrollIntoView({behavior:'smooth',block:'nearest'});
+    },500);
+  }
+}
+
+function orderBox(){
+  const n=selSnacks.size;
+  if(n<selSize.items){ alert(`Please select ${selSize.items} snacks to complete your box!`); return; }
+  alert(`🙏 Your Ram Navami fasting box is being prepared!\n\nUse coupon RAMNAVAMI15 for 15% off.\n\nJay Shri Ram! 🪔`);
+}
+function giftBox(){
+  const n=selSnacks.size;
+  if(n<selSize.items){ alert(`Please select ${selSize.items} snacks first!`); return; }
+  alert(`🎁 Gift this fasting box to a loved one!\n\nA personalised message card with Ram Navami blessings will be included.\n\nJay Shri Ram! 🪔`);
+}
+
+// Init box
+rebuildBox();
+</script>
+</body>
+</html>

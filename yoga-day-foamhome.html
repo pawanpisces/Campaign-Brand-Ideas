@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yoga Day — Foamhome India</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f5f0ff;--purple:#4a1a8a;--lavender:#8a4ae8;--warm:#f0e8ff;--text:#1a0a2a;--muted:#6a5a8a;--white:#fff;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);font-family:'Inter',sans-serif;color:var(--text);}
+  header{background:var(--purple);padding:14px 40px;display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-size:20px;font-weight:800;color:#fff;letter-spacing:-0.5px;}
+  .logo span{color:#d0b8ff;font-weight:400;}
+  .hpill{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;font-size:12px;font-weight:700;padding:6px 16px;border-radius:999px;}
+  .hero{background:linear-gradient(150deg,#0a0518,#1a0a3a,#0a0518);padding:52px 24px 44px;text-align:center;position:relative;overflow:hidden;}
+  .hero-glow{position:absolute;width:400px;height:300px;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(138,74,232,0.2),transparent 70%);}
+  .hero-tag{color:#d0b8ff;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;}
+  .hero h1{font-family:'Cormorant Garamond';font-size:clamp(36px,6vw,66px);color:#fff;line-height:1.1;margin-bottom:12px;font-weight:700;}
+  .hero h1 em{color:#d0b8ff;font-style:italic;}
+  .hero p{color:rgba(255,255,255,0.5);font-size:15px;max-width:440px;margin:0 auto;line-height:1.68;}
+  .flow{max-width:600px;margin:0 auto;padding:28px 20px 80px;display:flex;flex-direction:column;gap:16px;}
+  .ocard{background:var(--white);border-radius:18px;padding:22px 24px;box-shadow:0 4px 18px rgba(0,0,0,0.07);}
+  .ocard-title{font-size:16px;font-weight:700;margin-bottom:14px;}
+  .opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .opt-btn{padding:13px 10px;border-radius:12px;border:1.5px solid #e0d0f8;background:var(--bg);cursor:pointer;text-align:center;font-family:'Inter';font-size:12px;font-weight:600;color:var(--text);transition:all 0.18s;}
+  .opt-btn:hover{border-color:var(--purple);}
+  .opt-btn.active{background:var(--purple);border-color:var(--purple);color:#fff;}
+  .opt-ico{font-size:24px;display:block;margin-bottom:4px;}
+
+  /* Routine builder */
+  .time-row{display:flex;gap:8px;flex-wrap:wrap;}
+  .time-btn{padding:9px 16px;border-radius:10px;border:1.5px solid #e0d0f8;background:var(--bg);cursor:pointer;font-size:12px;font-weight:600;font-family:'Inter';transition:all 0.18s;}
+  .time-btn:hover{border-color:var(--purple);}
+  .time-btn.active{background:var(--purple);border-color:var(--purple);color:#fff;}
+
+  /* Routine visual */
+  .routine-display{background:linear-gradient(135deg,#1a0a3a,#2a1050);border-radius:14px;padding:20px;margin-bottom:8px;}
+  .rd-title{font-family:'Cormorant Garamond';font-size:18px;font-weight:700;color:#fff;margin-bottom:12px;text-align:center;}
+  .routine-steps{display:flex;flex-direction:column;gap:8px;}
+  .rs{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.07);border-radius:8px;padding:9px 12px;}
+  .rs-num{width:22px;height:22px;background:var(--lavender);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0;}
+  .rs-text{font-size:13px;color:rgba(255,255,255,0.85);}
+  .rs-time{font-size:11px;color:rgba(255,255,255,0.4);margin-left:auto;}
+
+  /* RESULT */
+  .result-card{background:var(--white);border-radius:18px;overflow:hidden;box-shadow:0 8px 36px rgba(0,0,0,0.1);}
+  .prod-stage{padding:28px 24px;text-align:center;position:relative;min-height:190px;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+  .prod-emoji{font-size:72px;margin-bottom:12px;filter:drop-shadow(0 6px 20px rgba(0,0,0,0.2));position:relative;z-index:2;}
+  .prod-name{font-family:'Cormorant Garamond';font-size:22px;font-weight:700;position:relative;z-index:2;}
+  .prod-sub{font-size:13px;color:rgba(255,255,255,0.5);margin-top:4px;position:relative;z-index:2;}
+  .result-body{padding:16px 24px 0;}
+  .result-title{font-size:17px;font-weight:800;}
+  .result-desc{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.6;}
+  .tag-row{display:flex;gap:8px;flex-wrap:wrap;padding:12px 24px;}
+  .tag{background:var(--purple);color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;}
+  .tag.light{background:var(--bg);color:var(--muted);border:1px solid #e0d0f8;}
+  .summary-box{margin:0 24px 14px;padding:16px 18px;background:linear-gradient(135deg,#f8f0ff,#f0e8ff);border:1px solid #d0b8ff;border-radius:14px;}
+  .sum-hd{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--purple);margin-bottom:10px;}
+  .sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .si{background:#fff;border-radius:8px;padding:9px 12px;}
+  .si-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;font-weight:600;}
+  .si-val{font-size:14px;font-weight:700;}
+  .si-price{grid-column:1/-1;background:var(--purple);border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;}
+  .si-price .si-lbl{color:rgba(255,255,255,0.6);}
+  .si-price .si-val{color:#fff;font-size:20px;font-weight:800;}
+  .action-row{display:flex;gap:10px;padding:0 24px 22px;}
+  .act-btn{flex:1;padding:14px;border-radius:12px;border:none;cursor:pointer;font-family:'Inter';font-size:14px;font-weight:700;transition:all 0.18s;}
+  .act-p{background:var(--purple);color:#fff;}
+  .act-p:hover{background:#2a0a5a;}
+  .act-s{background:var(--bg);color:var(--text);border:1.5px solid #e0d0f8;}
+  .coupon-card{background:linear-gradient(135deg,#0a0518,#1a0a3a);border:1px solid #d0b8ff;border-radius:18px;padding:26px;text-align:center;display:none;}
+  .coupon-card.show{display:block;animation:popUp 0.45s cubic-bezier(0.34,1.56,0.64,1);}
+  @keyframes popUp{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
+  .c-ico{font-size:38px;margin-bottom:10px;}
+  .c-title{font-family:'Cormorant Garamond';font-size:24px;color:#fff;margin-bottom:6px;font-weight:700;}
+  .c-sub{font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:16px;line-height:1.5;}
+  .c-code{background:rgba(255,255,255,0.08);border:1.5px dashed #d0b8ff;border-radius:10px;padding:12px;font-family:monospace;font-size:22px;color:#d0b8ff;letter-spacing:5px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px;}
+  .c-note{font-size:11px;color:rgba(255,255,255,0.3);}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Foamhome <span>India</span></div>
+  <div class="hpill">🧘 Yoga Day · 21 Jun</div>
+</header>
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-tag">International Yoga Day · 21 June 2025</div>
+  <h1>The Right Support<br>for Every <em>Pose</em></h1>
+  <p>Great yoga starts with the right foundation. Tell us your practice and Foamhome will match you with the perfect comfort product for your yoga journey.</p>
+</div>
+<div class="flow">
+  <div class="ocard">
+    <div class="ocard-title">What is your yoga level?</div>
+    <div class="opt-grid" id="levelGrid"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">What type of yoga do you practice?</div>
+    <div class="opt-grid" id="typeGrid"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">When do you practice?</div>
+    <div class="time-row" id="timeRow"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">Your yoga goal</div>
+    <div class="opt-grid" id="goalGrid"></div>
+  </div>
+
+  <!-- Daily routine preview -->
+  <div class="ocard">
+    <div class="ocard-title">🌅 Your personalised daily routine</div>
+    <div class="routine-display">
+      <div class="rd-title" id="routineTitle">Morning Flow Routine</div>
+      <div class="routine-steps" id="routineSteps"></div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="result-card">
+    <div class="prod-stage" id="prodStage">
+      <div class="prod-emoji" id="prodEmoji">🧘</div>
+      <div class="prod-name" id="prodName">Foamhome Yoga Mat Pro</div>
+      <div class="prod-sub" id="prodSub">Your Practice, Perfected</div>
+    </div>
+    <div class="result-body">
+      <div class="result-title" id="resultTitle">Your Yoga Comfort Match</div>
+      <div class="result-desc" id="resultDesc">The perfect support system for your yoga practice.</div>
+    </div>
+    <div class="tag-row" id="tagRow"></div>
+    <div class="summary-box">
+      <div class="sum-hd">🧘 Your Practice Summary</div>
+      <div class="sum-grid">
+        <div class="si"><div class="si-lbl">Level</div><div class="si-val" id="sumLevel">—</div></div>
+        <div class="si"><div class="si-lbl">Yoga Type</div><div class="si-val" id="sumType">—</div></div>
+        <div class="si"><div class="si-lbl">Practice Time</div><div class="si-val" id="sumTime">—</div></div>
+        <div class="si"><div class="si-lbl">Goal</div><div class="si-val" id="sumGoal">—</div></div>
+        <div class="si-price">
+          <div><div class="si-lbl">Product Price</div><div class="si-val" id="sumPrice">—</div></div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5)">Free delivery</div>
+        </div>
+      </div>
+    </div>
+    <div class="action-row">
+      <button class="act-btn act-p" onclick="shopNow()">🛒 Shop Foamhome</button>
+      <button class="act-btn act-s" onclick="saveRoutine()">📋 Save My Routine</button>
+    </div>
+  </div>
+
+  <div class="coupon-card" id="couponCard">
+    <div class="c-ico">🧘</div>
+    <div class="c-title">Yoga Day Offer!</div>
+    <div class="c-sub">20% off all Foamhome yoga &amp; comfort products<br>— for your International Yoga Day practice</div>
+    <div class="c-code" onclick="copyCode(this,'YOGA20')">YOGA20</div>
+    <div class="c-note">Valid 21–23 Jun 2025 · Tap to copy</div>
+  </div>
+</div>
+<script>
+const LEVELS=[{id:'begin',ico:'🌱',l:'Beginner'},{id:'inter',ico:'🌿',l:'Intermediate'},{id:'adv',ico:'🌳',l:'Advanced'},{id:'daily',ico:'⭐',l:'Daily Practitioner'}];
+const TYPES=[{id:'hatha',ico:'☀️',l:'Hatha'},{id:'vinyasa',ico:'🌊',l:'Vinyasa Flow'},{id:'restor',ico:'🛁',l:'Restorative'},{id:'power',ico:'💪',l:'Power Yoga'}];
+const TIMES=['Early Morning (5–7am)','Morning (7–9am)','Afternoon','Evening','Before Bed'];
+const GOALS=[{id:'flex',ico:'🤸',l:'Flexibility'},{id:'stress',ico:'🧘',l:'Stress Relief'},{id:'strength',ico:'💪',l:'Core Strength'},{id:'sleep',ico:'😴',l:'Better Sleep'}];
+const PRODUCTS={
+  'begin-flex':{name:'Foamhome Anti-Slip Yoga Mat',emoji:'🟣',sub:'Perfect for Starters',price:'₹1,299',desc:'6mm thick anti-slip mat with alignment lines. Extra grip means no slipping in beginner poses — build confidence from day one.',tags:['🛡️ Anti-slip','📏 Alignment Lines','6mm Thick'],bg:'linear-gradient(150deg,#1a0a3a,#2a1050)'},
+  'begin-stress':{name:'Foamhome Meditation Cushion',emoji:'🔵',sub:'Sit in Comfort',price:'₹899',desc:'Buckwheat-filled zafu cushion. Perfect height for seated meditation, reduces back strain, holds posture naturally.',tags:['🧘 Meditation','🌾 Buckwheat Fill','💆 Back Support'],bg:'linear-gradient(150deg,#0a1a3a,#102050)'},
+  'inter-flex':{name:'Foamhome Premium PU Mat',emoji:'🟤',sub:'Grip and Glide',price:'₹2,499',desc:'Natural rubber base + PU surface. Zero-slip grip, sweat-absorbent, perfect for deeper stretches and held poses.',tags:['🌿 Natural Rubber','💧 Sweat-proof','✨ Premium PU'],bg:'linear-gradient(150deg,#1a0a08,#3a1a10)'},
+  'adv-power':{name:'Foamhome Pro Performance Mat',emoji:'🔴',sub:'Built for Intensity',price:'₹3,499',desc:'Ultra-dense 8mm performance mat. Handles the most intense flows without bunching or slipping. Used by certified yoga teachers.',tags:['🔴 8mm Dense','💪 Certified Grade','🚫 No Slip Ever'],bg:'linear-gradient(150deg,#1a0808,#3a1010)'},
+  'daily-sleep':{name:'Foamhome Yoga Bolster Set',emoji:'🟡',sub:'Full Restoration Kit',price:'₹2,199',desc:'Cylindrical bolster + eye pillow + mat strap — the complete restorative yoga kit. Melt into every pose with full-body support.',tags:['😴 Restorative','🎁 Complete Kit','💛 Full Support'],bg:'linear-gradient(150deg,#1a1808,#3a3010)'},
+  'default':{name:'Foamhome Yoga Starter Kit',emoji:'🧘',sub:'Everything You Need',price:'₹1,899',desc:'Mat + block + strap — the essential trio for any yoga practice. Quality materials, lifetime warranty, made in India.',tags:['📦 Complete Kit','🇮🇳 Made in India','🔄 Lifetime Warranty'],bg:'linear-gradient(150deg,#1a0a3a,#2a1050)'},
+};
+const ROUTINES={
+  'begin':{title:'Gentle Morning Flow',steps:[{n:1,t:'Mountain Pose — 2 min',d:'5 min'},{n:2,t:'Sun Salutation A — 3 rounds',d:'8 min'},{n:3,t:'Child\'s Pose — Rest',d:'3 min'},{n:4,t:'Corpse Pose — Final relaxation',d:'5 min'}]},
+  'inter':{title:'Energising Vinyasa Flow',steps:[{n:1,t:'Pranayama breathing — 3 min',d:'5 min'},{n:2,t:'Sun Salutation B — 5 rounds',d:'12 min'},{n:3,t:'Warrior sequence',d:'10 min'},{n:4,t:'Seated forward folds',d:'8 min'}]},
+  'adv':{title:'Advanced Power Practice',steps:[{n:1,t:'Kapalabhati breathwork',d:'5 min'},{n:2,t:'Full primary series',d:'25 min'},{n:3,t:'Inversions — headstand/handstand',d:'10 min'},{n:4,t:'Deep restorative cooling',d:'10 min'}]},
+  'daily':{title:'Daily Mindful Practice',steps:[{n:1,t:'Meditation — breath awareness',d:'10 min'},{n:2,t:'Flowing asana — your choice',d:'20 min'},{n:3,t:'Pranayama — Nadi Shodhana',d:'5 min'},{n:4,t:'Yoga Nidra — full relaxation',d:'15 min'}]},
+};
+let selLevel=LEVELS[0],selType=TYPES[0],selTime='Morning (7–9am)',selGoal=GOALS[0],interacted=0,couponShown=false;
+function buildGrid(id,arr,onSel,ai=0){const g=document.getElementById(id);arr.forEach((x,i)=>{const b=document.createElement('div');b.className='opt-btn'+(i===ai?' active':'');b.innerHTML=`<span class="opt-ico">${x.ico}</span>${x.l}`;b.onclick=()=>{document.querySelectorAll('#'+id+' .opt-btn').forEach(e=>e.classList.remove('active'));b.classList.add('active');onSel(x);updateResult();track();};g.appendChild(b);});}
+buildGrid('levelGrid',LEVELS,x=>selLevel=x);
+buildGrid('typeGrid',TYPES,x=>selType=x);
+const tr=document.getElementById('timeRow');
+TIMES.forEach((t,i)=>{const b=document.createElement('div');b.className='time-btn'+(i===1?' active':'');b.textContent=t;b.onclick=()=>{document.querySelectorAll('.time-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');selTime=t;updateResult();track();};tr.appendChild(b);});
+buildGrid('goalGrid',GOALS,x=>selGoal=x);
+function updateRoutine(){
+  const r=ROUTINES[selLevel.id];
+  document.getElementById('routineTitle').textContent=r.title;
+  document.getElementById('routineSteps').innerHTML=r.steps.map(s=>`<div class="rs"><div class="rs-num">${s.n}</div><div class="rs-text">${s.t}</div><div class="rs-time">${s.d}</div></div>`).join('');
+}
+function updateResult(){
+  updateRoutine();
+  const key=selLevel.id+'-'+selGoal.id;
+  const p=PRODUCTS[key]||PRODUCTS['default'];
+  document.getElementById('prodStage').style.background=p.bg;
+  document.getElementById('prodEmoji').textContent=p.emoji;
+  document.getElementById('prodName').textContent=p.name;
+  document.getElementById('prodSub').textContent=p.sub;
+  document.getElementById('resultTitle').textContent=p.name;
+  document.getElementById('resultDesc').textContent=p.desc;
+  document.getElementById('tagRow').innerHTML=p.tags.map(t=>`<div class="tag">${t}</div>`).join('')+'<div class="tag light">Yoga Day Special</div>';
+  document.getElementById('sumLevel').textContent=selLevel.l;
+  document.getElementById('sumType').textContent=selType.l;
+  document.getElementById('sumTime').textContent=selTime;
+  document.getElementById('sumGoal').textContent=selGoal.l;
+  document.getElementById('sumPrice').textContent=p.price;
+}
+function track(){interacted++;if(interacted>=3&&!couponShown){couponShown=true;document.getElementById('couponCard').classList.add('show');}}
+function copyCode(el,code){navigator.clipboard.writeText(code).catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+function shopNow(){const key=selLevel.id+'-'+selGoal.id;const p=PRODUCTS[key]||PRODUCTS['default'];alert(`🛒 Adding ${p.name} to cart!\n💰 ${p.price}\n🏷️ Apply YOGA20 for 20% off!\n\n🧘 Happy International Yoga Day!`);}
+function saveRoutine(){const r=ROUTINES[selLevel.id];alert(`📋 Saved: ${r.title}\n\n${r.steps.map(s=>`${s.n}. ${s.t} (${s.d})`).join('\n')}\n\nYour routine is saved! See you on the mat 🧘`);}
+updateResult();
+</script>
+</body>
+</html>

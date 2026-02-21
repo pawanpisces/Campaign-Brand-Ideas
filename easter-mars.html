@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Easter Chocolate Box — Mars</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fff8f0;
+    --mars: #e8001d;
+    --gold: #d4a017;
+    --choco: #4a1c00;
+    --cream: #fdf5e8;
+    --spring: #5dba4f;
+    --sky: #87ceeb;
+    --text: #1a0800;
+    --muted: #8a6a50;
+    --white: #fff;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); font-family:'Nunito',sans-serif; color:var(--text); min-height:100vh; }
+
+  /* HEADER */
+  header {
+    background:linear-gradient(135deg,var(--choco),#2d1000);
+    padding:14px 48px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo { font-family:'Fraunces'; font-size:28px; font-weight:900; color:#fff; letter-spacing:-1px; }
+  .logo span { color:var(--mars); }
+  .easter-pill { background:linear-gradient(135deg,#f5c542,#e8a000);
+    color:#1a0800; font-size:13px; font-weight:800; padding:7px 20px; border-radius:999px; }
+
+  /* HERO */
+  .hero {
+    background:linear-gradient(180deg,#87ceeb 0%,#c8e8ff 40%,#d4edda 70%,var(--bg) 100%);
+    padding:52px 48px 40px; text-align:center; position:relative; overflow:hidden;
+  }
+  .cloud { position:absolute; background:#fff; border-radius:50px; opacity:0.7; }
+  .c1 { width:120px;height:40px; top:20px;left:8%; animation:drift 8s ease-in-out infinite; }
+  .c2 { width:80px;height:28px; top:40px;right:12%; animation:drift 11s ease-in-out infinite reverse; }
+  .c3 { width:60px;height:22px; top:60px;left:28%; animation:drift 9s ease-in-out infinite 2s; }
+  @keyframes drift { 0%,100%{transform:translateX(0)}50%{transform:translateX(12px)} }
+
+  .egg-deco { position:absolute; font-size:48px; opacity:0.4; }
+  .e1 { top:16px;left:4%; animation:bob 3s ease-in-out infinite; }
+  .e2 { top:24px;right:5%; animation:bob 4s ease-in-out infinite 1s; }
+  .e3 { bottom:20px;left:12%; animation:bob 3.5s ease-in-out infinite 0.5s; }
+  @keyframes bob { 0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)} }
+
+  .hero-eyebrow { color:var(--choco); font-size:12px; font-weight:800; letter-spacing:3px;
+    text-transform:uppercase; margin-bottom:12px; position:relative; z-index:1; }
+  .hero h1 { font-family:'Fraunces'; font-size:clamp(36px,5vw,62px); font-weight:900;
+    color:var(--choco); line-height:1.1; margin-bottom:12px; position:relative; z-index:1; }
+  .hero h1 .egg-txt { color:var(--mars); }
+  .hero p { color:#5a3a20; font-size:15px; max-width:460px; margin:0 auto 26px;
+    line-height:1.65; position:relative; z-index:1; }
+
+  /* MAIN */
+  .main { max-width:1060px; margin:0 auto; padding:32px 24px 80px;
+    display:grid; grid-template-columns:1fr 320px; gap:26px; }
+
+  /* BOX PREVIEW */
+  .box-wrap { background:var(--white); border-radius:22px; overflow:hidden;
+    box-shadow:0 6px 32px rgba(0,0,0,0.1); }
+
+  .box-lid {
+    background:linear-gradient(135deg,var(--choco),#2d1000);
+    padding:24px; text-align:center; position:relative;
+  }
+  .box-lid-title { font-family:'Fraunces'; font-size:14px; color:rgba(255,255,255,0.5);
+    letter-spacing:2px; text-transform:uppercase; margin-bottom:8px; }
+  .box-msg { font-family:'Fraunces'; font-style:italic; font-size:18px; color:var(--gold); min-height:28px; }
+
+  .box-grid-wrap { padding:24px; background:var(--cream); }
+  .box-grid { display:grid; gap:10px; }
+  .box-slot {
+    background:var(--white); border-radius:14px; aspect-ratio:1;
+    border:2px dashed #e8d5c0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; transition:all 0.3s;
+    position:relative; overflow:hidden;
+  }
+  .box-slot.filled { border-color:var(--gold); border-style:solid; }
+  .box-slot.filled::after {
+    content:attr(data-name); position:absolute; bottom:0; left:0; right:0;
+    background:rgba(74,28,0,0.75); color:#fff; font-size:9px; font-weight:800;
+    padding:4px; text-align:center; text-transform:uppercase; letter-spacing:0.5px;
+  }
+  .slot-choco { font-size:30px; }
+  .slot-empty { font-size:22px; opacity:0.2; }
+
+  .box-footer { padding:16px 24px; border-top:1px solid #f0e8d8;
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+  .box-price { font-family:'Fraunces'; font-size:22px; font-weight:700; color:var(--choco); }
+  .box-price-sub { font-size:11px; color:var(--muted); }
+  .free-chip { background:#f0fff4; border:1px solid #90ee90; color:#2d6a2d;
+    padding:5px 12px; border-radius:6px; font-size:12px; font-weight:800; }
+
+  .box-actions { display:flex; gap:10px; padding:0 24px 22px; }
+  .box-btn { flex:1; padding:13px; border-radius:11px; border:none; cursor:pointer;
+    font-family:'Nunito'; font-size:14px; font-weight:800; transition:all 0.18s; }
+  .box-primary { background:var(--mars); color:#fff; }
+  .box-primary:hover { background:#c0001a; }
+  .box-secondary { background:var(--cream); color:var(--choco); border:1.5px solid #e8d5c0; }
+
+  /* PANEL */
+  .panel { display:flex; flex-direction:column; gap:16px; }
+  .pcard { background:var(--white); border-radius:18px; padding:20px 22px;
+    box-shadow:0 4px 18px rgba(0,0,0,0.07); }
+  .pcard-title { font-family:'Fraunces'; font-size:16px; font-weight:700;
+    color:var(--choco); margin-bottom:4px; }
+  .pcard-sub { font-size:12px; color:var(--muted); margin-bottom:14px; }
+
+  /* Box size */
+  .size-row { display:flex; gap:8px; }
+  .size-btn { flex:1; padding:10px 6px; border-radius:10px; border:1.5px solid #e8d5c0;
+    background:var(--bg); text-align:center; cursor:pointer; transition:all 0.18s; }
+  .size-btn:hover { border-color:var(--mars); }
+  .size-btn.active { border-color:var(--mars); background:#fff5f5; }
+  .size-label { font-size:13px; font-weight:800; color:var(--text); }
+  .size-count { font-size:10px; color:var(--muted); margin-top:2px; }
+  .size-price { font-size:12px; font-weight:800; color:var(--mars); margin-top:3px; }
+
+  /* Chocolate items */
+  .choco-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .choco-item { padding:11px 10px; background:var(--bg); border:2px solid #e8d5c0;
+    border-radius:12px; cursor:pointer; text-align:center; transition:all 0.2s; position:relative; }
+  .choco-item:hover { border-color:var(--gold); }
+  .choco-item.sel { border-color:var(--gold); background:#fffbf0; }
+  .choco-item.sel::before {
+    content:'✓'; position:absolute; top:5px; right:7px;
+    font-size:11px; color:var(--gold); font-weight:900;
+  }
+  .ci-emoji { font-size:28px; margin-bottom:4px; }
+  .ci-name { font-size:12px; font-weight:800; color:var(--text); }
+  .ci-desc { font-size:10px; color:var(--muted); margin-top:1px; }
+
+  /* Message */
+  .msg-input {
+    width:100%; border:1.5px solid #e8d5c0; border-radius:10px;
+    padding:11px 14px; font-family:'Nunito'; font-size:14px; color:var(--text);
+    background:var(--bg); resize:none; outline:none; transition:border-color 0.2s;
+  }
+  .msg-input:focus { border-color:var(--gold); }
+
+  /* Reward */
+  .reward-card { background:linear-gradient(135deg,var(--choco),#2d1000);
+    border:1px solid var(--gold); border-radius:18px; padding:28px; text-align:center;
+    display:none; }
+  .reward-card.show { display:block; animation:popUp 0.45s cubic-bezier(0.34,1.56,0.64,1); }
+  @keyframes popUp { from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1} }
+  .reward-ico { font-size:40px; margin-bottom:10px; }
+  .reward-title { font-family:'Fraunces'; font-size:20px; color:#fff; margin-bottom:6px; }
+  .reward-sub { font-size:12px; color:rgba(255,255,255,0.5); margin-bottom:14px; line-height:1.5; }
+  .reward-code { background:rgba(255,255,255,0.08); border:1px dashed var(--gold);
+    border-radius:8px; padding:10px; font-family:monospace; font-size:18px;
+    color:var(--gold); letter-spacing:4px; font-weight:800; cursor:pointer; user-select:all; margin-bottom:6px; }
+  .reward-note { font-size:11px; color:rgba(255,255,255,0.3); }
+
+  /* Recipient */
+  .recipient-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .recip-btn { padding:11px 10px; border-radius:11px; border:1.5px solid #e8d5c0;
+    background:var(--bg); cursor:pointer; text-align:center; transition:all 0.2s;
+    font-family:'Nunito'; font-size:13px; font-weight:700; color:var(--text); }
+  .recip-btn:hover { border-color:var(--gold); }
+  .recip-btn.active { border-color:var(--gold); background:#fffbf0; }
+  .recip-btn.active::after { content:' ✓'; color:var(--gold); }
+  .recip-ico { font-size:24px; display:block; margin-bottom:4px; }
+
+  @media (max-width:780px) {
+    .main { grid-template-columns:1fr; }
+    header { padding:14px 20px; }
+    .hero { padding:44px 20px 36px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span>M</span>ARS</div>
+  <div class="easter-pill">🐣 Easter Chocolate Box Builder</div>
+</header>
+
+<div class="hero">
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <div class="egg-deco e1">🥚</div><div class="egg-deco e2">🐣</div><div class="egg-deco e3">🌷</div>
+  <div class="hero-eyebrow">Easter · 5 April 2025</div>
+  <h1>Build Your<br><span class="egg-txt">Easter</span> Chocolate Box</h1>
+  <p>Pick your favourite Mars chocolates, choose who it's for, and gift the most delicious Easter surprise — delivered fresh to your loved ones.</p>
+</div>
+
+<div class="main">
+
+  <!-- BOX PREVIEW -->
+  <div>
+    <div class="box-wrap">
+      <div class="box-lid">
+        <div class="box-lid-title">🎁 Your Easter Chocolate Box</div>
+        <div class="box-msg" id="boxMsg">🐣 Happy Easter!</div>
+      </div>
+
+      <div class="box-grid-wrap">
+        <div class="box-grid" id="boxGrid" style="grid-template-columns:repeat(3,1fr)"></div>
+      </div>
+
+      <div class="box-footer">
+        <div>
+          <div class="box-price" id="boxPrice">₹0</div>
+          <div class="box-price-sub">Free gift wrapping + ribbon included</div>
+        </div>
+        <div class="free-chip" id="freeChip">🐣 Select chocolates →</div>
+      </div>
+
+      <div class="box-actions">
+        <button class="box-btn box-primary" onclick="orderBox()">🎁 Order Box</button>
+        <button class="box-btn box-secondary" onclick="giftBox()">💝 Gift to Someone</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL -->
+  <div class="panel">
+
+    <!-- Size -->
+    <div class="pcard">
+      <div class="pcard-title">Box Size</div>
+      <div class="pcard-sub">How many chocolates in the box?</div>
+      <div class="size-row" id="sizeRow"></div>
+    </div>
+
+    <!-- Chocolates -->
+    <div class="pcard">
+      <div class="pcard-title">Pick Your Chocolates</div>
+      <div class="pcard-sub" id="chocoSub">Choose up to <strong>6 chocolates</strong></div>
+      <div class="choco-grid" id="chocoGrid"></div>
+    </div>
+
+    <!-- Gift Recipient -->
+    <div class="pcard">
+      <div class="pcard-title">🎁 Who is this box for?</div>
+      <div class="pcard-sub">We'll add a personalised Easter tag to the box</div>
+      <div class="recipient-grid" id="recipientGrid"></div>
+    </div>
+
+    <!-- Reward -->
+    <div class="reward-card" id="rewardCard">
+      <div class="reward-ico">🐣</div>
+      <div class="reward-title">Easter Offer Unlocked!</div>
+      <div class="reward-sub">Use this code for 20% off + free delivery on your Easter box</div>
+      <div class="reward-code" onclick="navigator.clipboard.writeText('EASTER20')">EASTER20</div>
+      <div class="reward-note">Valid till 7 April · Tap to copy</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const SIZES = [
+  { id:'s6',  label:'Small',  count:6,  price:349, cols:3 },
+  { id:'s9',  label:'Medium', count:9,  price:549, cols:3 },
+  { id:'s12', label:'Large',  count:12, price:749, cols:4 },
+];
+
+const CHOCOS = [
+  { id:'mars',       emoji:'🍫', name:'Mars Bar',      desc:'Nougat, caramel & chocolate' },
+  { id:'snickers',   emoji:'🥜', name:'Snickers',      desc:'Peanut butter & caramel' },
+  { id:'milkyway',   emoji:'🌌', name:'Milky Way',     desc:'Light nougat in milk choc' },
+  { id:'bounty',     emoji:'🥥', name:'Bounty',        desc:'Coconut in dark chocolate' },
+  { id:'twix',       emoji:'🍪', name:'Twix',          desc:'Biscuit, caramel & choc' },
+  { id:'maltesers',  emoji:'💫', name:'Maltesers',     desc:'Honeycomb in milk choc' },
+  { id:'mms',        emoji:'🔴', name:'M&Ms',          desc:'Colourful choc shells' },
+  { id:'celebrations',emoji:'🎉',name:'Celebrations', desc:'Mini assorted chocolates' },
+];
+
+let selSize = SIZES[0];
+let selChocos = new Set();
+let rewardShown = false;
+const RECIPIENTS = [
+  { id:'partner', ico:'💑', label:'Partner'    },
+  { id:'kids',    ico:'👧', label:'Kids'        },
+  { id:'parents', ico:'👨‍👩‍👦', label:'Parents'    },
+  { id:'friends', ico:'👫', label:'Friends'     },
+  { id:'sibling', ico:'🤝', label:'Sibling'     },
+  { id:'self',    ico:'🙋', label:'Treat Myself'},
+];
+
+let selRecipient = RECIPIENTS[0];
+
+const rg = document.getElementById('recipientGrid');
+RECIPIENTS.forEach((r,i) => {
+  const b = document.createElement('div');
+  b.className = 'recip-btn' + (i===0?' active':''); b.id = 'r-'+r.id;
+  b.innerHTML = `<span class="recip-ico">${r.ico}</span>${r.label}`;
+  b.onclick = () => {
+    document.querySelectorAll('.recip-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    selRecipient = r;
+    document.getElementById('boxMsg').textContent = `🐣 Happy Easter, ${r.label}!`;
+  };
+  rg.appendChild(b);
+});
+
+// Build sizes
+const sr = document.getElementById('sizeRow');
+SIZES.forEach((s,i) => {
+  const b = document.createElement('div');
+  b.className = 'size-btn' + (i===0?' active':'');
+  b.id = 'sz-'+s.id;
+  b.innerHTML = `<div class="size-label">${s.label}</div><div class="size-count">${s.count} chocs</div><div class="size-price">₹${s.price}</div>`;
+  b.onclick = () => {
+    document.querySelectorAll('.size-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    selSize = s; selChocos.clear();
+    document.querySelectorAll('.choco-item').forEach(x=>x.classList.remove('sel'));
+    document.getElementById('chocoSub').innerHTML = `Choose up to <strong>${s.count} chocolates</strong>`;
+    document.getElementById('boxGrid').style.gridTemplateColumns = `repeat(${s.cols},1fr)`;
+    rebuildBox();
+  };
+  sr.appendChild(b);
+});
+
+// Build chocolates
+const cg = document.getElementById('chocoGrid');
+CHOCOS.forEach(c => {
+  const el = document.createElement('div');
+  el.className = 'choco-item'; el.id = 'c-'+c.id;
+  el.innerHTML = `<div class="ci-emoji">${c.emoji}</div><div class="ci-name">${c.name}</div><div class="ci-desc">${c.desc}</div>`;
+  el.onclick = () => toggleChoco(c, el);
+  cg.appendChild(el);
+});
+
+function toggleChoco(c, el){
+  if(selChocos.has(c.id)){
+    selChocos.delete(c.id); el.classList.remove('sel');
+  } else {
+    if(selChocos.size >= selSize.count){ alert(`Your ${selSize.label} box holds ${selSize.count} chocolates! Remove one or upgrade size.`); return; }
+    selChocos.add(c.id); el.classList.add('sel');
+  }
+  rebuildBox();
+}
+
+function rebuildBox(){
+  const grid = document.getElementById('boxGrid');
+  grid.innerHTML = '';
+  const selected = CHOCOS.filter(c=>selChocos.has(c.id));
+  selected.forEach(c => {
+    const d = document.createElement('div');
+    d.className = 'box-slot filled'; d.setAttribute('data-name', c.name);
+    d.innerHTML = `<span class="slot-choco">${c.emoji}</span>`;
+    grid.appendChild(d);
+  });
+  for(let i=selected.length; i<selSize.count; i++){
+    const d = document.createElement('div');
+    d.className = 'box-slot';
+    d.innerHTML = `<span class="slot-empty">+</span>`;
+    grid.appendChild(d);
+  }
+  const n = selected.length;
+  document.getElementById('boxPrice').textContent = n>0 ? '₹'+selSize.price : '₹0';
+  document.getElementById('freeChip').textContent = n===selSize.count
+    ? '🎁 Box complete! Order now'
+    : `🐣 ${n}/${selSize.count} chocolates added`;
+
+  if(n === selSize.count && !rewardShown){
+    rewardShown = true;
+    setTimeout(()=>{
+      document.getElementById('rewardCard').classList.add('show');
+      document.getElementById('rewardCard').scrollIntoView({behavior:'smooth',block:'nearest'});
+    }, 400);
+  }
+}
+
+function orderBox(){
+  if(selChocos.size<selSize.count){ alert('Please fill all slots first!'); return; }
+  alert(`🍫 Your ${selSize.label} Easter Chocolate Box is being prepared!\n\nUse code EASTER20 for 20% off + free delivery.\n\nHappy Easter! 🐣`);
+}
+function giftBox(){
+  if(selChocos.size<selSize.count){ alert('Please fill all slots first!'); return; }
+  alert(`💝 Gift box ready for ${selRecipient.label}!\n\nA personalised Easter gift tag will be included.\n\nHappy Easter! 🌷`);
+}
+
+rebuildBox();
+</script>
+</body>
+</html>

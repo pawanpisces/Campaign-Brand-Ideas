@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPL Final — JIO Hotstar</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0a0514; --purple:#6200ea; --blue:#1565c0; --gold:#f5c542; --hotstar:#1565c0; --text:#fff; --muted:#8a7ab0; --card:#120a1e; --border:#1e1430; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); font-family:'Inter',sans-serif; color:var(--text); }
+  header { background:linear-gradient(135deg,#0a0514,#12082a); border-bottom:1px solid var(--border); padding:14px 40px; display:flex; align-items:center; justify-content:space-between; }
+  .logo { font-family:'Bebas Neue'; font-size:28px; letter-spacing:2px; }
+  .logo .jio { color:#fff; }
+  .logo .hot { color:var(--gold); }
+  .hpill { background:rgba(245,197,66,0.15); border:1px solid rgba(245,197,66,0.4); color:var(--gold); font-size:12px; font-weight:700; padding:6px 16px; border-radius:999px; }
+  .hero { background:linear-gradient(160deg,#060310,#0e0520,#0a0514); padding:48px 24px 40px; text-align:center; position:relative; overflow:hidden; }
+  .hero-glow { position:absolute; width:500px; height:300px; border-radius:50%; top:50%; left:50%; transform:translate(-50%,-50%); background:radial-gradient(ellipse,rgba(98,0,234,0.2),transparent 70%); }
+  .hero-tag { color:var(--gold); font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; margin-bottom:10px; }
+  .hero h1 { font-family:'Bebas Neue'; font-size:clamp(48px,9vw,96px); color:#fff; line-height:0.9; letter-spacing:2px; margin-bottom:12px; }
+  .hero h1 span { color:var(--gold); }
+  .hero p { color:rgba(255,255,255,0.45); font-size:15px; max-width:440px; margin:0 auto; line-height:1.65; }
+  .flow { max-width:620px; margin:0 auto; padding:28px 20px 80px; display:flex; flex-direction:column; gap:14px; }
+  .ocard { background:var(--card); border-radius:16px; padding:20px 22px; border:1px solid var(--border); }
+  .ocard-title { font-family:'Rajdhani'; font-size:18px; font-weight:700; margin-bottom:14px; letter-spacing:0.5px; color:var(--gold); }
+  .opt-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .opt-btn { padding:13px 10px; border-radius:11px; border:1.5px solid var(--border); background:rgba(255,255,255,0.03); cursor:pointer; text-align:center; font-family:'Inter'; font-size:12px; font-weight:600; color:rgba(255,255,255,0.7); transition:all 0.18s; }
+  .opt-btn:hover { border-color:var(--gold); color:#fff; }
+  .opt-btn.active { background:rgba(245,197,66,0.15); border-color:var(--gold); color:#fff; }
+  .opt-ico { font-size:24px; display:block; margin-bottom:4px; }
+  /* Watch mode selector */
+  .watch-row { display:flex; gap:8px; flex-wrap:wrap; }
+  .watch-btn { padding:10px 16px; border-radius:10px; border:1.5px solid var(--border); background:rgba(255,255,255,0.03); cursor:pointer; font-size:13px; font-weight:600; color:rgba(255,255,255,0.65); font-family:'Inter'; transition:all 0.18s; }
+  .watch-btn:hover { border-color:var(--gold); }
+  .watch-btn.active { background:rgba(245,197,66,0.15); border-color:var(--gold); color:#fff; }
+  /* Plan comparison */
+  .plan-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .plan-card { padding:14px 12px; border-radius:12px; border:1.5px solid var(--border); background:rgba(255,255,255,0.03); cursor:pointer; text-align:center; transition:all 0.18s; }
+  .plan-card:hover { border-color:var(--gold); }
+  .plan-card.active { border-color:var(--gold); background:rgba(245,197,66,0.1); }
+  .plan-name { font-size:14px; font-weight:700; color:#fff; margin-bottom:4px; }
+  .plan-price { font-family:'Bebas Neue'; font-size:22px; color:var(--gold); letter-spacing:1px; }
+  .plan-period { font-size:11px; color:var(--muted); margin-bottom:6px; }
+  .plan-feat { font-size:11px; color:rgba(255,255,255,0.5); line-height:1.5; }
+  /* RESULT */
+  .result-card { background:var(--card); border-radius:16px; overflow:hidden; border:1px solid var(--border); }
+  .match-stage { background:linear-gradient(160deg,#060310,#0e0520); padding:24px; text-align:center; position:relative; overflow:hidden; }
+  .stage-glow { position:absolute; width:300px; height:200px; border-radius:50%; top:50%; left:50%; transform:translate(-50%,-50%); background:radial-gradient(ellipse,rgba(245,197,66,0.1),transparent 70%); }
+  .match-title { font-family:'Bebas Neue'; font-size:32px; color:var(--gold); letter-spacing:2px; position:relative; z-index:2; margin-bottom:10px; }
+  .teams-row { display:flex; justify-content:center; align-items:center; gap:20px; position:relative; z-index:2; }
+  .team-block { text-align:center; }
+  .team-ico { font-size:40px; margin-bottom:4px; }
+  .team-code { font-family:'Bebas Neue'; font-size:18px; letter-spacing:1px; color:#fff; }
+  .vs-badge { font-family:'Bebas Neue'; font-size:24px; color:rgba(255,255,255,0.3); }
+  .summary-box { padding:16px 20px; border-top:1px solid var(--border); }
+  .sum-hd { font-family:'Rajdhani'; font-size:14px; font-weight:700; color:var(--gold); letter-spacing:1px; margin-bottom:10px; }
+  .sum-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .si { background:rgba(255,255,255,0.04); border-radius:8px; padding:9px 12px; border:1px solid var(--border); }
+  .si-lbl { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:2px; font-weight:600; }
+  .si-val { font-size:14px; font-weight:700; }
+  .si-plan { grid-column:1/-1; background:linear-gradient(135deg,rgba(98,0,234,0.3),rgba(21,101,192,0.3)); border:1px solid var(--purple); border-radius:8px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; }
+  .si-plan .si-lbl { color:rgba(255,255,255,0.5); }
+  .si-plan .si-val { font-family:'Bebas Neue'; font-size:24px; color:var(--gold); letter-spacing:1px; }
+  .action-row { display:flex; gap:10px; padding:0 20px 20px; }
+  .act-btn { flex:1; padding:14px; border-radius:11px; border:none; cursor:pointer; font-family:'Rajdhani'; font-size:16px; font-weight:700; letter-spacing:0.5px; transition:all 0.18s; }
+  .act-p { background:linear-gradient(135deg,var(--purple),var(--blue)); color:#fff; }
+  .act-p:hover { opacity:0.88; }
+  .act-s { background:rgba(255,255,255,0.06); color:#fff; border:1px solid var(--border); }
+  .coupon-card { background:linear-gradient(135deg,#060310,#0e0520); border:1px solid var(--gold); border-radius:16px; padding:26px; text-align:center; display:none; }
+  .coupon-card.show { display:block; animation:popUp 0.45s cubic-bezier(0.34,1.56,0.64,1); }
+  @keyframes popUp { from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1} }
+  .c-ico { font-size:38px; margin-bottom:10px; }
+  .c-title { font-family:'Bebas Neue'; font-size:28px; color:var(--gold); letter-spacing:2px; margin-bottom:8px; }
+  .c-sub { font-size:13px; color:rgba(255,255,255,0.45); margin-bottom:16px; line-height:1.5; }
+  .c-code { background:rgba(255,255,255,0.06); border:1.5px dashed var(--gold); border-radius:10px; padding:12px; font-family:monospace; font-size:22px; color:var(--gold); letter-spacing:5px; font-weight:800; cursor:pointer; user-select:all; margin-bottom:8px; }
+  .c-note { font-size:11px; color:rgba(255,255,255,0.25); }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span class="jio">JIO</span> <span class="hot">Hotstar</span></div>
+  <div class="hpill">🏏 IPL Final · Mid May</div>
+</header>
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-tag">IPL Final · Mid May 2025</div>
+  <h1>WATCH THE<br><span>FINAL LIVE</span></h1>
+  <p>The IPL Final is here. Pick your team, choose how you watch, and get the perfect JIO Hotstar plan — never miss a ball.</p>
+</div>
+<div class="flow">
+  <div class="ocard">
+    <div class="ocard-title">Pick your team for the Final</div>
+    <div class="opt-grid" id="teamGrid"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">How do you watch cricket?</div>
+    <div class="opt-grid" id="watchStyleGrid"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">Who are you watching with?</div>
+    <div class="watch-row" id="groupRow"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">Choose your JIO Hotstar plan</div>
+    <div class="plan-grid" id="planGrid"></div>
+  </div>
+  <!-- RESULT -->
+  <div class="result-card" id="resultCard">
+    <div class="match-stage">
+      <div class="stage-glow"></div>
+      <div class="match-title">IPL FINAL 2025</div>
+      <div class="teams-row">
+        <div class="team-block"><div class="team-ico" id="team1Ico">🏆</div><div class="team-code" id="team1Code">YOUR TEAM</div></div>
+        <div class="vs-badge">VS</div>
+        <div class="team-block"><div class="team-ico">🏟️</div><div class="team-code">OPPONENT</div></div>
+      </div>
+    </div>
+    <div class="summary-box">
+      <div class="sum-hd">🏏 YOUR MATCH SETUP</div>
+      <div class="sum-grid">
+        <div class="si"><div class="si-lbl">Your Team</div><div class="si-val" id="sumTeam">—</div></div>
+        <div class="si"><div class="si-lbl">Watch Style</div><div class="si-val" id="sumStyle">—</div></div>
+        <div class="si"><div class="si-lbl">Watching With</div><div class="si-val" id="sumGroup">—</div></div>
+        <div class="si"><div class="si-lbl">Plan Selected</div><div class="si-val" id="sumPlan">—</div></div>
+        <div class="si-plan">
+          <div><div class="si-lbl">Plan Price</div><div class="si-val" id="sumPrice">—</div></div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.4)">Ad-free · 4K</div>
+        </div>
+      </div>
+    </div>
+    <div class="action-row">
+      <button class="act-btn act-p" onclick="subscribe()">▶️ Subscribe & Watch</button>
+      <button class="act-btn act-s" onclick="setReminder()">🔔 Set Match Reminder</button>
+    </div>
+  </div>
+  <div class="coupon-card" id="couponCard">
+    <div class="c-ico">🏏</div>
+    <div class="c-title">IPL FINAL OFFER!</div>
+    <div class="c-sub">Get 3 months free on any JIO Hotstar annual plan<br>— stream the Final in 4K, ad-free</div>
+    <div class="c-code" onclick="copyCode(this,'IPLHOTSTAR')">IPLHOTSTAR</div>
+    <div class="c-note">Valid on IPL Final day · New subscriptions only · Tap to copy</div>
+  </div>
+</div>
+<script>
+const TEAMS=[{id:'csk',ico:'🦁',l:'CSK'},{id:'mi',ico:'🏙️',l:'MI'},{id:'rcb',ico:'🔴',l:'RCB'},{id:'kkr',ico:'💜',l:'KKR'},{id:'srh',ico:'🟠',l:'SRH'},{id:'dc',ico:'🔵',l:'DC'}];
+const STYLES=[{id:'live',ico:'📱',l:'Live on Mobile'},{id:'tv',ico:'📺',l:'Big Screen TV'},{id:'laptop',ico:'💻',l:'Laptop / PC'},{id:'party',ico:'🎉',l:'Watch Party'}];
+const GROUPS=['Just Me','With Partner','With Friends','Whole Family'];
+const PLANS=[
+  {id:'mobile',name:'Mobile',price:'₹299',period:'/month',feat:'HD · 1 screen · Mobile only'},
+  {id:'super',name:'Super',price:'₹499',period:'/month',feat:'Full HD · 2 screens · TV + Mobile'},
+  {id:'premium',name:'Premium',price:'₹899',period:'/month',feat:'4K · 4 screens · All devices'},
+  {id:'annual',name:'Annual',price:'₹1,499',period:'/year',feat:'4K · 6 screens · Best value'},
+];
+let selTeam=TEAMS[0],selStyle=STYLES[0],selGroup=GROUPS[0],selPlan=PLANS[1],interacted=0,couponShown=false;
+function buildGrid(id,arr,onSelect,ai=0){const g=document.getElementById(id);arr.forEach((x,i)=>{const b=document.createElement('div');b.className='opt-btn'+(i===ai?' active':'');b.innerHTML=`<span class="opt-ico">${x.ico}</span>${x.l}`;b.onclick=()=>{document.querySelectorAll('#'+id+' .opt-btn').forEach(e=>e.classList.remove('active'));b.classList.add('active');onSelect(x);updateResult();track();};g.appendChild(b);});}
+buildGrid('teamGrid',TEAMS,x=>selTeam=x);
+buildGrid('watchStyleGrid',STYLES,x=>selStyle=x);
+const gr=document.getElementById('groupRow');
+GROUPS.forEach((g,i)=>{const b=document.createElement('div');b.className='watch-btn'+(i===0?' active':'');b.textContent=g;b.onclick=()=>{document.querySelectorAll('.watch-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');selGroup=g;updateResult();track();};gr.appendChild(b);});
+const pg=document.getElementById('planGrid');
+PLANS.forEach((p,i)=>{const el=document.createElement('div');el.className='plan-card'+(i===1?' active':'');el.innerHTML=`<div class="plan-name">${p.name}</div><div class="plan-price">${p.price}</div><div class="plan-period">${p.period}</div><div class="plan-feat">${p.feat}</div>`;el.onclick=()=>{document.querySelectorAll('.plan-card').forEach(x=>x.classList.remove('active'));el.classList.add('active');selPlan=p;updateResult();track();};pg.appendChild(el);});
+function updateResult(){
+  document.getElementById('team1Ico').textContent=selTeam.ico;
+  document.getElementById('team1Code').textContent=selTeam.l;
+  document.getElementById('sumTeam').textContent=selTeam.l;
+  document.getElementById('sumStyle').textContent=selStyle.l;
+  document.getElementById('sumGroup').textContent=selGroup;
+  document.getElementById('sumPlan').textContent=selPlan.name+' Plan';
+  document.getElementById('sumPrice').textContent=selPlan.price+selPlan.period;
+}
+function track(){interacted++;if(interacted>=3&&!couponShown){couponShown=true;document.getElementById('couponCard').classList.add('show');}}
+function copyCode(el,code){navigator.clipboard.writeText(code).catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+function subscribe(){alert(`▶️ Subscribing to JIO Hotstar ${selPlan.name} Plan!\n\n💰 ${selPlan.price}${selPlan.period}\n🏏 Ready to watch ${selTeam.l} in the IPL Final!\n\n🏷️ Apply IPLHOTSTAR for 3 months free!\n\nLet's go ${selTeam.l}! 🏆`);}
+function setReminder(){alert(`🔔 Match reminder set!\n\n📅 IPL Final · Mid May 2025\n🏏 Cheering for ${selTeam.l}\n📺 Watching: ${selStyle.l} · ${selGroup}\n\nWe'll notify you 30 mins before the match starts!`);}
+updateResult();
+</script>
+</body>
+</html>

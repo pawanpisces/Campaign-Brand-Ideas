@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Labour Day — Raymond</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f5f2ee; --dark:#1a1208; --charcoal:#2d2820; --gold:#b8960c; --cream:#fdf8f0; --text:#1a1208; --muted:#7a6a5a; --white:#fff; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); font-family:'Jost',sans-serif; color:var(--text); }
+  header { background:var(--dark); padding:14px 40px; display:flex; align-items:center; justify-content:space-between; }
+  .logo { font-family:'Cormorant Garamond'; font-size:28px; font-weight:700; color:#fff; letter-spacing:3px; text-transform:uppercase; }
+  .hpill { background:rgba(184,150,12,0.2); border:1px solid rgba(184,150,12,0.5); color:#e8c84a; font-size:12px; font-weight:600; padding:6px 16px; border-radius:999px; }
+  .hero { background:linear-gradient(150deg,#1a1208,#2d2010,#1a1208); padding:56px 24px 48px; text-align:center; position:relative; overflow:hidden; }
+  .hero-needle { position:absolute; font-size:160px; opacity:0.04; top:50%; left:50%; transform:translate(-50%,-50%); }
+  .hero-tag { color:#e8c84a; font-size:11px; font-weight:600; letter-spacing:3px; text-transform:uppercase; margin-bottom:12px; }
+  .hero h1 { font-family:'Cormorant Garamond'; font-size:clamp(38px,6vw,72px); color:#fff; line-height:1.05; margin-bottom:14px; font-weight:700; }
+  .hero h1 em { color:#e8c84a; font-style:italic; }
+  .hero p { color:rgba(255,255,255,0.5); font-size:15px; max-width:440px; margin:0 auto; line-height:1.7; }
+  .flow { max-width:600px; margin:0 auto; padding:32px 20px 80px; display:flex; flex-direction:column; gap:16px; }
+  .ocard { background:var(--white); border-radius:16px; padding:22px 24px; box-shadow:0 4px 18px rgba(0,0,0,0.08); }
+  .ocard-title { font-family:'Cormorant Garamond'; font-size:19px; font-weight:700; margin-bottom:14px; }
+  .opt-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .opt-btn { padding:13px 10px; border-radius:11px; border:1.5px solid #e8e0d0; background:var(--bg); cursor:pointer; text-align:center; font-family:'Jost'; font-size:12px; font-weight:600; color:var(--text); transition:all 0.18s; }
+  .opt-btn:hover { border-color:var(--gold); }
+  .opt-btn.active { background:var(--dark); border-color:var(--dark); color:#fff; }
+  .opt-ico { font-size:24px; display:block; margin-bottom:4px; }
+  .size-row { display:flex; gap:8px; flex-wrap:wrap; }
+  .size-btn { padding:10px 18px; border-radius:10px; border:1.5px solid #e8e0d0; background:var(--bg); cursor:pointer; font-size:13px; font-weight:600; color:var(--text); font-family:'Jost'; transition:all 0.18s; }
+  .size-btn:hover { border-color:var(--gold); }
+  .size-btn.active { background:var(--dark); border-color:var(--dark); color:#fff; }
+  /* RESULT */
+  .result-card { background:var(--white); border-radius:18px; overflow:hidden; box-shadow:0 8px 36px rgba(0,0,0,0.12); }
+  .suit-stage { padding:36px 24px; text-align:center; position:relative; overflow:hidden; min-height:200px; display:flex; align-items:center; justify-content:center; flex-direction:column; }
+  .suit-bg-text { position:absolute; font-family:'Cormorant Garamond'; font-size:90px; font-weight:700; color:rgba(255,255,255,0.05); bottom:-10px; right:8px; font-style:italic; }
+  .suit-emoji { font-size:80px; margin-bottom:12px; filter:drop-shadow(0 6px 24px rgba(0,0,0,0.4)); position:relative; z-index:2; }
+  .suit-name { font-family:'Cormorant Garamond'; font-size:24px; font-weight:700; color:#fff; position:relative; z-index:2; }
+  .suit-sub { font-size:13px; color:rgba(255,255,255,0.5); margin-top:4px; position:relative; z-index:2; }
+  .result-body { padding:18px 24px 0; }
+  .result-title { font-family:'Cormorant Garamond'; font-size:20px; font-weight:700; }
+  .result-desc { font-size:13px; color:var(--muted); margin-top:6px; line-height:1.6; }
+  .tag-row { display:flex; gap:8px; flex-wrap:wrap; padding:12px 24px; }
+  .tag { background:var(--dark); color:#fff; border-radius:999px; padding:4px 12px; font-size:12px; font-weight:600; }
+  .tag.gold { background:var(--gold); color:#fff; }
+  .tag.light { background:var(--bg); color:var(--muted); border:1px solid #e8e0d0; }
+  .summary-box { margin:0 24px 14px; padding:16px 18px; background:linear-gradient(135deg,#fdf8f0,#f8f2e8); border:1px solid #e0c880; border-radius:14px; }
+  .sum-hd { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--gold); margin-bottom:10px; }
+  .sum-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .si { background:#fff; border-radius:8px; padding:9px 12px; }
+  .si-lbl { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:2px; font-weight:600; }
+  .si-val { font-size:14px; font-weight:700; }
+  .si-price { grid-column:1/-1; background:var(--dark); border-radius:8px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; }
+  .si-price .si-lbl { color:rgba(255,255,255,0.5); }
+  .si-price .si-val { color:#e8c84a; font-size:20px; font-family:'Cormorant Garamond'; font-weight:700; }
+  .action-row { display:flex; gap:10px; padding:0 24px 22px; }
+  .act-btn { flex:1; padding:14px; border-radius:11px; border:none; cursor:pointer; font-family:'Jost'; font-size:14px; font-weight:700; transition:all 0.18s; }
+  .act-p { background:var(--dark); color:#e8c84a; }
+  .act-p:hover { background:#3d3020; }
+  .act-s { background:var(--bg); color:var(--text); border:1.5px solid #e8e0d0; }
+  .coupon-card { background:linear-gradient(135deg,var(--dark),#2d2010); border:1px solid #e8c84a; border-radius:18px; padding:26px; text-align:center; display:none; }
+  .coupon-card.show { display:block; animation:popUp 0.45s cubic-bezier(0.34,1.56,0.64,1); }
+  @keyframes popUp { from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1} }
+  .c-ico { font-size:38px; margin-bottom:10px; }
+  .c-title { font-family:'Cormorant Garamond'; font-size:24px; color:#fff; margin-bottom:6px; font-weight:700; }
+  .c-sub { font-size:13px; color:rgba(255,255,255,0.5); margin-bottom:16px; line-height:1.5; }
+  .c-code { background:rgba(255,255,255,0.08); border:1.5px dashed #e8c84a; border-radius:10px; padding:12px; font-family:monospace; font-size:22px; color:#e8c84a; letter-spacing:5px; font-weight:800; cursor:pointer; user-select:all; margin-bottom:8px; }
+  .c-note { font-size:11px; color:rgba(255,255,255,0.3); }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Raymond</div>
+  <div class="hpill">👷 Labour Day · 1 May</div>
+</header>
+<div class="hero">
+  <div class="hero-needle">🧵</div>
+  <div class="hero-tag">Labour Day · 1 May 2025</div>
+  <h1>Dressed for the<br><em>Work You Do</em></h1>
+  <p>Every worker deserves to look their finest. Tell us your role and style — we'll find the perfect Raymond outfit crafted for you.</p>
+</div>
+<div class="flow">
+  <div class="ocard">
+    <div class="ocard-title">What is your work role?</div>
+    <div class="opt-grid" id="roleGrid"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">Your preferred style</div>
+    <div class="opt-grid" id="styleGrid"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">Occasion</div>
+    <div class="opt-grid" id="occasionGrid"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">Your budget</div>
+    <div class="size-row" id="budgetRow"></div>
+  </div>
+  <div class="result-card" id="resultCard">
+    <div class="suit-stage" id="suitStage">
+      <div class="suit-bg-text" id="suitBg">RAYMOND</div>
+      <div class="suit-emoji" id="suitEmoji">👔</div>
+      <div class="suit-name" id="suitName">Raymond Executive Suit</div>
+      <div class="suit-sub" id="suitSub">For the Modern Professional</div>
+    </div>
+    <div class="result-body">
+      <div class="result-title" id="resultTitle">Your Style Match</div>
+      <div class="result-desc" id="resultDesc">Tailored perfection for the workplace.</div>
+    </div>
+    <div class="tag-row" id="tagRow"></div>
+    <div class="summary-box">
+      <div class="sum-hd">👔 Your Style Summary</div>
+      <div class="sum-grid">
+        <div class="si"><div class="si-lbl">Work Role</div><div class="si-val" id="sumRole">—</div></div>
+        <div class="si"><div class="si-lbl">Style</div><div class="si-val" id="sumStyle">—</div></div>
+        <div class="si"><div class="si-lbl">Occasion</div><div class="si-val" id="sumOccasion">—</div></div>
+        <div class="si"><div class="si-lbl">Budget</div><div class="si-val" id="sumBudget">—</div></div>
+        <div class="si-price">
+          <div><div class="si-lbl">Starting Price</div><div class="si-val" id="sumPrice">—</div></div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.4)">Custom tailoring</div>
+        </div>
+      </div>
+    </div>
+    <div class="action-row">
+      <button class="act-btn act-p" onclick="shopNow()">🛍️ Shop Now</button>
+      <button class="act-btn act-s" onclick="bookTailor()">📏 Book Tailoring</button>
+    </div>
+  </div>
+  <div class="coupon-card" id="couponCard">
+    <div class="c-ico">🧵</div>
+    <div class="c-title">Labour Day Special!</div>
+    <div class="c-sub">Flat 20% off on all Raymond suits &amp; formals<br>this Labour Day weekend</div>
+    <div class="c-code" onclick="copyCode(this,'RAYMOND20')">RAYMOND20</div>
+    <div class="c-note">Valid 1–4 May 2025 · Tap to copy</div>
+  </div>
+</div>
+<script>
+const ROLES=[{id:'corporate',ico:'💼',l:'Corporate / Office'},{id:'govt',ico:'🏛️',l:'Government / PSU'},{id:'creative',ico:'🎨',l:'Creative / Startup'},{id:'field',ico:'🏗️',l:'Field / On-site'}];
+const STYLES=[{id:'formal',ico:'👔',l:'Full Formal'},{id:'semiformal',ico:'🧥',l:'Semi Formal'},{id:'casual',ico:'👕',l:'Smart Casual'},{id:'ethnic',ico:'🌺',l:'Ethnic / Festive'}];
+const OCCASIONS=[{id:'daily',ico:'📅',l:'Daily Office Wear'},{id:'meeting',ico:'🤝',l:'Client Meetings'},{id:'event',ico:'🎖️',l:'Awards / Events'},{id:'festival',ico:'🎉',l:'Office Festivals'}];
+const BUDGETS=['Under ₹3K','₹3K–8K','₹8K–15K','₹15K+'];
+const PRODUCTS={
+  'corporate-formal':{name:'Raymond Executive Suit',emoji:'🤵',sub:'Corporate Powerhouse',price:'₹8,999+',desc:'Slim-fit two-piece suit in pure wool fabric. Impeccably tailored for boardrooms and client meetings.',tags:['🤵 Slim Fit','🧶 Pure Wool','✂️ Custom Tailored'],bg:'linear-gradient(150deg,#1a1208,#3d2d10)'},
+  'corporate-semiformal':{name:'Raymond Linen Blazer',emoji:'🧥',sub:'Smart Professional',price:'₹4,999+',desc:'Breathable linen blazer over a crisp cotton shirt. Office-ready, all-day comfortable.',tags:['🌬️ Breathable Linen','👔 Smart Look','☀️ All Season'],bg:'linear-gradient(150deg,#0a1a2a,#1a2d40)'},
+  'govt-formal':{name:'Raymond Classic Suit',emoji:'🤵',sub:'Authority & Trust',price:'₹7,499+',desc:'Traditional cut suit in charcoal and navy. The choice of leaders — authoritative, clean, trusted.',tags:['🏛️ Classic Cut','🧶 Wool Blend','✨ Premium Finish'],bg:'linear-gradient(150deg,#1a1a2a,#2a2a40)'},
+  'creative-casual':{name:'Raymond Smart Casuals',emoji:'👕',sub:'Stylishly Different',price:'₹2,999+',desc:'Bold prints and relaxed fits. Raymond casuals let your personality do the work.',tags:['🎨 Bold Prints','😎 Relaxed Fit','🌈 Modern Colours'],bg:'linear-gradient(150deg,#2a0a1a,#401a2a)'},
+  'field-semiformal':{name:'Raymond Workwear Trouser',emoji:'👖',sub:'Durable & Sharp',price:'₹1,999+',desc:'Heavy-duty fabric, four-way stretch, and a sharp cut — for professionals who move all day.',tags:['💪 Durable','🔄 4-Way Stretch','✂️ Sharp Cut'],bg:'linear-gradient(150deg,#1a2a0a,#2a4010)'},
+  'default':{name:'Raymond Ready to Wear',emoji:'👔',sub:'Tailored for You',price:'₹3,499+',desc:'From fabric to finished outfit — Raymond crafts every piece to fit your life and your style.',tags:['✂️ Custom Fit','🧶 Premium Fabric','🌟 Raymond Quality'],bg:'linear-gradient(150deg,#1a1208,#2d2010)'},
+};
+let selRole=ROLES[0],selStyle=STYLES[0],selOccasion=OCCASIONS[0],selBudget=BUDGETS[1],interacted=0,couponShown=false;
+function buildGrid(id,arr,onSelect,ai=0){const g=document.getElementById(id);arr.forEach((x,i)=>{const b=document.createElement('div');b.className='opt-btn'+(i===ai?' active':'');b.innerHTML=`<span class="opt-ico">${x.ico}</span>${x.l}`;b.onclick=()=>{document.querySelectorAll('#'+id+' .opt-btn').forEach(e=>e.classList.remove('active'));b.classList.add('active');onSelect(x);updateResult();track();};g.appendChild(b);});}
+buildGrid('roleGrid',ROLES,x=>selRole=x);
+buildGrid('styleGrid',STYLES,x=>selStyle=x);
+buildGrid('occasionGrid',OCCASIONS,x=>selOccasion=x);
+const br=document.getElementById('budgetRow');
+BUDGETS.forEach((b,i)=>{const btn=document.createElement('div');btn.className='size-btn'+(i===1?' active':'');btn.textContent=b;btn.onclick=()=>{document.querySelectorAll('.size-btn').forEach(x=>x.classList.remove('active'));btn.classList.add('active');selBudget=b;updateResult();track();};br.appendChild(btn);});
+function updateResult(){
+  const key=selRole.id+'-'+selStyle.id;
+  const p=PRODUCTS[key]||PRODUCTS['default'];
+  document.getElementById('suitStage').style.background=p.bg;
+  document.getElementById('suitBg').textContent=p.name.split(' ').slice(-1)[0].toUpperCase();
+  document.getElementById('suitEmoji').textContent=p.emoji;
+  document.getElementById('suitName').textContent=p.name;
+  document.getElementById('suitSub').textContent=p.sub;
+  document.getElementById('resultTitle').textContent=p.name;
+  document.getElementById('resultDesc').textContent=p.desc;
+  document.getElementById('tagRow').innerHTML=p.tags.map(t=>`<div class="tag">${t}</div>`).join('')+'<div class="tag light">Labour Day Special</div>';
+  document.getElementById('sumRole').textContent=selRole.l;
+  document.getElementById('sumStyle').textContent=selStyle.l;
+  document.getElementById('sumOccasion').textContent=selOccasion.l;
+  document.getElementById('sumBudget').textContent=selBudget;
+  document.getElementById('sumPrice').textContent=p.price;
+}
+function track(){interacted++;if(interacted>=3&&!couponShown){couponShown=true;document.getElementById('couponCard').classList.add('show');}}
+function copyCode(el,code){navigator.clipboard.writeText(code).catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+function shopNow(){alert(`🛍️ Opening Raymond store for ${selRole.l}!\n\nYour match: ${(PRODUCTS[selRole.id+'-'+selStyle.id]||PRODUCTS['default']).name}\n🏷️ Apply RAYMOND20 for 20% off!\n\nHappy Labour Day! 🧵`);}
+function bookTailor(){alert(`📏 Booking your Raymond tailoring appointment!\n\nOur master tailors will craft your perfect fit.\n\nHappy Labour Day! 🧵`);}
+updateResult();
+</script>
+</body>
+</html>
