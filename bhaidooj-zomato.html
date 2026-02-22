@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhai Dooj — Zomato · What To Order Your Sibling</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#fff5f3;--surface:#fff;--border:#ffe0da;--red:#e23744;--orange:#f87c43;--text:#1a0505;--muted:#8a5050}
+body{background:var(--bg);font-family:'Nunito',sans-serif;color:var(--text);overflow-x:hidden}
+header{background:var(--red);padding:14px 36px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Unbounded';font-size:20px;font-weight:900;color:#fff;letter-spacing:-0.5px}
+.hbadge{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.35);color:#fff;font-size:11px;font-weight:700;padding:6px 14px;border-radius:999px}
+.hero{background:linear-gradient(135deg,#e23744,#b01828);padding:44px 24px 32px;text-align:center;position:relative;overflow:hidden}
+.hero-dots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,0.12) 2px,transparent 2px);background-size:22px 22px;animation:drift 18s linear infinite;opacity:0.4}
+@keyframes drift{0%{background-position:0 0}100%{background-position:22px 22px}}
+.hero-tag{position:relative;z-index:2;font-size:10px;font-weight:800;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,0.65);margin-bottom:14px}
+.hero h1{position:relative;z-index:2;font-family:'Unbounded';font-size:clamp(20px,4.5vw,40px);color:#fff;line-height:1.15;margin-bottom:12px;font-weight:900}
+.hero h1 em{display:block;color:#ffd080;font-style:normal}
+.hero-p{position:relative;z-index:2;font-size:13px;color:rgba(255,255,255,0.58);max-width:400px;margin:0 auto;line-height:1.78;font-weight:500}
+/* progress dots */
+.prog{display:flex;justify-content:center;align-items:center;gap:8px;padding:18px 20px 0}
+.pd{width:10px;height:10px;border-radius:50%;background:var(--border);transition:all 0.4s}
+.pd.done{background:var(--orange)}
+.pd.active{background:var(--red);transform:scale(1.25);box-shadow:0 0 0 3px rgba(226,55,68,0.2)}
+.flow{max-width:480px;margin:0 auto;padding:20px 20px 80px}
+.qc{background:var(--surface);border-radius:24px;border:1px solid var(--border);padding:26px 22px;margin-bottom:12px;display:none;box-shadow:0 4px 20px rgba(226,55,68,0.07)}
+.qc.active{display:block;animation:popUp 0.4s cubic-bezier(0.34,1.25,0.64,1)}
+@keyframes popUp{from{opacity:0;transform:translateY(14px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.qnum{font-size:9px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+.qico{font-size:44px;display:block;text-align:center;margin-bottom:12px}
+.qt{font-family:'Unbounded';font-size:16px;font-weight:800;color:var(--text);text-align:center;margin-bottom:6px;line-height:1.3}
+.qsub{font-size:12px;color:var(--muted);text-align:center;margin-bottom:20px;line-height:1.65;font-weight:600}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.opt{background:var(--bg);border:1.5px solid var(--border);border-radius:14px;padding:14px 12px;cursor:pointer;text-align:center;transition:all 0.2s;position:relative}
+.opt:hover{border-color:var(--orange);transform:translateY(-2px);box-shadow:0 6px 16px rgba(226,55,68,0.1)}
+.opt.sel{border-color:var(--red);background:rgba(226,55,68,0.07)}
+.opt.sel::after{content:'✓';position:absolute;top:7px;right:10px;font-size:12px;font-weight:900;color:var(--red)}
+.opt-ico{font-size:28px;display:block;margin-bottom:6px}
+.opt-lbl{font-size:12px;font-weight:800;color:var(--text)}
+.opt-sub{font-size:10px;color:var(--muted);margin-top:2px;line-height:1.35;font-weight:600}
+/* RESULT */
+.result{display:none}
+.result.show{display:block;animation:popUp 0.5s ease}
+.rc{background:var(--surface);border-radius:24px;overflow:hidden;margin-bottom:12px;box-shadow:0 8px 36px rgba(226,55,68,0.1)}
+.rc-banner{padding:26px 22px;text-align:center}
+.rc-sib-ico{font-size:52px;display:block;margin-bottom:8px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.rc-tag{font-size:9px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.58);margin-bottom:6px}
+.rc-type{font-family:'Unbounded';font-size:17px;font-weight:900;color:#fff;margin-bottom:7px;line-height:1.2}
+.rc-desc{font-size:12px;color:rgba(255,255,255,0.62);line-height:1.68;max-width:320px;margin:0 auto;font-weight:600}
+.rc-body{padding:18px 20px}
+.rc-meal-lbl{font-size:9px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.meal{background:var(--bg);border-radius:14px;border:1px solid var(--border);padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:13px}
+.m-ico{font-size:38px;flex-shrink:0}
+.m-name{font-family:'Unbounded';font-size:14px;font-weight:800;color:var(--text)}
+.m-cuis{font-size:10px;color:var(--red);font-weight:700;margin-top:2px}
+.m-why{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;font-weight:600}
+.m-price{font-size:13px;font-weight:800;color:var(--orange);margin-top:5px}
+.rc-note{font-size:12px;color:var(--muted);line-height:1.7;padding:14px 16px;background:rgba(226,55,68,0.05);border:1px solid var(--border);border-radius:12px;margin-bottom:14px;font-style:italic;font-weight:600}
+.act-row{display:flex;gap:10px;margin-bottom:12px}
+.act-btn{flex:1;padding:14px;border-radius:13px;border:none;cursor:pointer;font-family:'Nunito';font-size:13px;font-weight:800;transition:all 0.2s}
+.act-p{background:var(--red);color:#fff}
+.act-p:hover{background:#c01828}
+.act-s{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+.rebuild{width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'Nunito';font-size:13px;font-weight:700;cursor:pointer;margin-bottom:14px;display:none}
+.coup{display:none;margin-bottom:80px}
+.coup.show{display:block;animation:popUp 0.5s cubic-bezier(0.34,1.56,0.64,1)}
+.coup-inner{background:linear-gradient(135deg,#1a0505,#2a0a0a);border:1.5px solid var(--orange);border-radius:22px;padding:28px;text-align:center}
+.coup-ico{font-size:40px;margin-bottom:10px;display:block}
+.coup-title{font-family:'Unbounded';font-size:17px;color:var(--orange);margin-bottom:6px;font-weight:900}
+.coup-sub{font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:18px;line-height:1.65}
+.coup-code{background:rgba(248,124,67,0.1);border:1.5px dashed var(--orange);border-radius:12px;padding:14px;font-family:monospace;font-size:24px;color:var(--orange);letter-spacing:6px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px}
+.coup-note{font-size:11px;color:rgba(255,255,255,0.18)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">zomato</div>
+  <div class="hbadge">🤝 Bhai Dooj · 11 Nov</div>
+</header>
+<div class="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-tag">Bhai Dooj · 11 November 2025</div>
+  <h1>What Should You Order<br><em>Your Sibling Today? 🍱</em></h1>
+  <p class="hero-p">Bhai Dooj is the day siblings celebrate each other — and nothing says love like the perfect meal. Answer 3 questions and Zomato will find exactly what to order.</p>
+</div>
+<div class="prog" id="prog"><div class="pd active" id="pd0"></div><div class="pd" id="pd1"></div><div class="pd" id="pd2"></div></div>
+<div class="flow">
+  <div class="qc active" id="q0">
+    <div class="qnum">Question 1 of 3</div>
+    <span class="qico">🤔</span>
+    <div class="qt">What kind of sibling are they?</div>
+    <div class="qsub">Every sibling has a type. Pick theirs honestly.</div>
+    <div class="opts" id="o0"></div>
+  </div>
+  <div class="qc" id="q1">
+    <div class="qnum">Question 2 of 3</div>
+    <span class="qico">😋</span>
+    <div class="qt">What do they always say about food?</div>
+    <div class="qsub">Their food personality reveals everything.</div>
+    <div class="opts" id="o1"></div>
+  </div>
+  <div class="qc" id="q2">
+    <div class="qnum">Question 3 of 3</div>
+    <span class="qico">🌙</span>
+    <div class="qt">What's tonight's Bhai Dooj vibe?</div>
+    <div class="qsub">How are you celebrating this year?</div>
+    <div class="opts" id="o2"></div>
+  </div>
+  <div class="result" id="resultWrap">
+    <div class="rc">
+      <div class="rc-banner" id="rcBanner">
+        <span class="rc-sib-ico" id="rcIco">🤝</span>
+        <div class="rc-tag">Your Sibling's Food Personality</div>
+        <div class="rc-type" id="rcType">—</div>
+        <div class="rc-desc" id="rcDesc">—</div>
+      </div>
+      <div class="rc-body">
+        <div class="rc-meal-lbl">🍱 Order These For Them Tonight</div>
+        <div id="mealsList"></div>
+        <div class="rc-note" id="rcNote">—</div>
+      </div>
+    </div>
+    <div class="act-row">
+      <button class="act-btn act-p" onclick="orderNow()">🍕 Order on Zomato</button>
+      <button class="act-btn act-s" onclick="shareRes()">🤝 Share with Sibling</button>
+    </div>
+    <button class="rebuild" id="rebuildBtn" onclick="location.reload()">↩ Try for another sibling</button>
+    <div class="coup" id="coup">
+      <div class="coup-inner">
+        <span class="coup-ico">🤝</span>
+        <div class="coup-title">BHAI DOOJ FEAST</div>
+        <div class="coup-sub">₹150 off on orders above ₹499 on Zomato<br>— because siblings deserve the best meal tonight</div>
+        <div class="coup-code" onclick="cc(this,'BHAI150')">BHAI150</div>
+        <div class="coup-note">Valid 11–12 Nov 2025 · Min order ₹499 · Zomato app · Tap to copy</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const QS=[
+  {opts:[
+    {ico:'😈',lbl:'The Dramatic One',    sub:'Everything is always the end of the world',  tag:'dramatic'},
+    {ico:'🤓',lbl:'The Planner',         sub:'Has a spreadsheet for everything',            tag:'planner'},
+    {ico:'🦁',lbl:'The Rebel',           sub:'Does the opposite just to be contrary',       tag:'rebel'},
+    {ico:'🫂',lbl:'The Carer',           sub:'Texts to check if you ate',                   tag:'carer'},
+  ]},
+  {opts:[
+    {ico:'🌶️',lbl:'"Spicier the better"',   sub:'Extra chilli every single time',         tag:'spicy'},
+    {ico:'🍰',lbl:'"Dessert first?"',         sub:'Sweet tooth that cannot be stopped',     tag:'sweet'},
+    {ico:'🌍',lbl:'"Let\'s try something new"',sub:'Always up for experimental cuisine',   tag:'explorer'},
+    {ico:'🏠',lbl:'"I want comfort food"',    sub:'Biryani, dal-chawal, butter chicken',   tag:'comfort'},
+  ]},
+  {opts:[
+    {ico:'🏠',lbl:'Cozy home night',     sub:'Sofa, puja, family around',         tag:'home'},
+    {ico:'🎉',lbl:'Full family gathering',sub:'Lots of people, festive chaos',     tag:'party'},
+    {ico:'👫',lbl:'Just the two of us',  sub:'One-on-one sibling time',            tag:'duo'},
+    {ico:'📱',lbl:'Long-distance',        sub:'Video call, sending them food',     tag:'remote'},
+  ]},
+];
+const RES={
+  dramatic:{ico:'🎭',type:'The Dramatic Foodie',desc:'For them, a meal is not just food — it is a cinematic event. They will send 14 voice notes about how this was the best biryani of their life.',col:'#e23744',
+    meals:[
+      {ico:'🍗',name:'Butter Chicken + Garlic Naan',cuis:'North Indian',why:'The classic they will dramatically claim is better than anything they have ever tasted',price:'₹380–550'},
+      {ico:'🍨',name:'Gulab Jamun Ice Cream Combo',cuis:'Dessert',why:'The sweet ending they absolutely did not need but will demand anyway',price:'₹120–180'},
+    ],note:'"They will call you three times during the meal to describe it in real time. You have been warned." 😂'},
+  planner:{ico:'📋',type:'The Strategic Eater',desc:'They have already researched the restaurant ratings, read every review, and have a backup option. They appreciate quality and consistency above all.',col:'#006aff',
+    meals:[
+      {ico:'🍱',name:'Complete Thali — Full Meal Set',cuis:'Indian Multi-course',why:'Complete, balanced, satisfying — appeals perfectly to their checklist personality',price:'₹450–650'},
+      {ico:'🧁',name:'Assorted Mithai Box',cuis:'Indian Sweets',why:'Systematic sweetness — one of each type, neatly categorised',price:'₹250–400'},
+    ],note:'"They will rate the meal 7.8/10, note what they would change, and send you the restaurant link with commentary."'},
+  rebel:{ico:'🔥',type:'The Contrarian Critic',desc:'They will order the thing nobody else would, insist it was better, then steal food from everyone else\'s plate. Classic.',col:'#f87c43',
+    meals:[
+      {ico:'🌮',name:'Korean BBQ or Japanese Sushi Platter',cuis:'International Fusion',why:'Something unexpected that lets them feel culinarily superior to everyone else',price:'₹600–900'},
+      {ico:'🌶️',name:'Fiery Ghost Pepper Wings',cuis:'American / Bar Food',why:'The extreme option they choose just to prove they can handle it',price:'₹350–500'},
+    ],note:'"They will say they knew about this cuisine before it was cool. Just smile and nod — and steal their wings." 🌶️'},
+  carer:{ico:'🫂',type:'The Thoughtful Nurturer',desc:'They will make sure everyone at the table has eaten before touching their own food. They still remember your favourite dish from 5 years ago.',col:'#00a650',
+    meals:[
+      {ico:'🍛',name:'Dal Makhani + Mixed Veg Thali',cuis:'North Indian Comfort',why:'Wholesome, warming, the culinary equivalent of a hug you did not know you needed',price:'₹320–480'},
+      {ico:'🍮',name:'Kheer or Rasmalai',cuis:'Indian Dessert',why:'Traditional sweet that tastes like home, love, and everything good',price:'₹150–220'},
+    ],note:'"They will insist you eat more and try to send you home with leftovers. Let them. It is their love language." 🫂'},
+};
+let answers=Array(3).fill(null);
+QS.forEach((q,qi)=>{
+  const g=document.getElementById('o'+qi);
+  q.opts.forEach((o,oi)=>{
+    const el=document.createElement('div');el.className='opt';
+    el.innerHTML=`<span class="opt-ico">${o.ico}</span><div class="opt-lbl">${o.lbl}</div><div class="opt-sub">${o.sub}</div>`;
+    el.onclick=()=>{
+      g.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));
+      el.classList.add('sel');answers[qi]={...o};
+      document.getElementById('pd'+qi).classList.remove('active');document.getElementById('pd'+qi).classList.add('done');
+      setTimeout(()=>{
+        if(qi<2){
+          document.getElementById('q'+qi).classList.remove('active');
+          const nq=qi+1;document.getElementById('q'+nq).classList.add('active');
+          document.getElementById('pd'+nq).classList.add('active');
+          window.scrollTo({top:0,behavior:'smooth'});
+        } else {showResult();}
+      },380);
+    };
+    g.appendChild(el);
+  });
+});
+function showResult(){
+  document.getElementById('q2').classList.remove('active');
+  const type=answers[0]?.tag||'carer';const r=RES[type];
+  const banner=document.getElementById('rcBanner');banner.style.background=`linear-gradient(135deg,${r.col},${r.col}bb)`;
+  document.getElementById('rcIco').textContent=r.ico;
+  document.getElementById('rcType').textContent=r.type;
+  document.getElementById('rcDesc').textContent=r.desc;
+  let mHtml='';
+  r.meals.forEach(m=>{mHtml+=`<div class="meal"><div class="m-ico">${m.ico}</div><div><div class="m-name">${m.name}</div><div class="m-cuis">${m.cuis}</div><div class="m-why">${m.why}</div><div class="m-price">${m.price}</div></div></div>`;});
+  document.getElementById('mealsList').innerHTML=mHtml;
+  let note=r.note;
+  if(answers[2]?.tag==='remote')note='For your long-distance Bhai Dooj — schedule the delivery to arrive right when you\'re video calling. The look on their face is the real gift. 🥹';
+  document.getElementById('rcNote').textContent=note;
+  document.getElementById('resultWrap').classList.add('show');
+  document.getElementById('rebuildBtn').style.display='block';
+  setTimeout(()=>document.getElementById('coup').classList.add('show'),600);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function cc(el,code){navigator.clipboard.writeText(code).catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+function orderNow(){const t=answers[0]?.tag||'carer';const r=RES[t];alert('🍕 Opening Zomato!\n\nOrdering for your sibling: '+r.type+'\nRecommended: '+r.meals[0].name+'\n\n🏷️ Use BHAI150 for ₹150 off!\n\nBhai Dooj Mubarak! 🤝');}
+function shareRes(){const t=answers[0]?.tag||'carer';const r=RES[t];alert('🤝 "Hey! Zomato says you are: '+r.type+'!\n\nI\'m ordering you '+r.meals[0].name+' tonight 🍱\n\nBhai Dooj Mubarak ❤️\nUse BHAI150 for ₹150 off on Zomato!"');}
+</script>
+</body>
+</html>

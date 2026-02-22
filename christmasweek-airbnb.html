@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Week — Airbnb · Find Your Holiday Stay</title>
+<link href="https://fonts.googleapis.com/css2?family=Canela:ital,wght@0,700;1,500&family=Cedarville+Cursive&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,700;1,400&family=Jost:wght@300;400;500;600;700&display=swap');
+:root{--bg:#fdf6ef;--surface:#fff;--border:#ecddd0;--coral:#ff5a5f;--coral-d:#e04045;--warm:#f7e8d8;--charcoal:#2a1f1a;--text:#2a1f1a;--muted:#8a6a58}
+body{background:var(--bg);font-family:'Jost',sans-serif;color:var(--text);min-height:100vh;overflow-x:hidden}
+
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:13px 36px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Libre Baskerville';font-size:20px;font-weight:700;color:var(--coral);letter-spacing:-0.5px}
+.logo-tag{font-size:10px;font-weight:400;color:var(--muted);display:block;letter-spacing:2px;text-transform:uppercase}
+.hbadge{background:rgba(255,90,95,0.1);border:1px solid rgba(255,90,95,0.3);color:var(--coral);font-size:11px;font-weight:600;padding:6px 14px;border-radius:999px}
+
+.hero{background:linear-gradient(160deg,#1a0f0a,#2d1810,#3d2010);padding:56px 24px 44px;text-align:center;position:relative;overflow:hidden}
+.hero-texture{position:absolute;inset:0;background-image:radial-gradient(circle at 20% 80%,rgba(255,90,95,0.15) 0%,transparent 45%),radial-gradient(circle at 80% 20%,rgba(247,232,216,0.1) 0%,transparent 45%)}
+.hero-tag{position:relative;z-index:2;font-size:10px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:rgba(247,232,216,0.5);margin-bottom:14px}
+.hero-dates{position:relative;z-index:2;background:rgba(255,90,95,0.15);border:1px solid rgba(255,90,95,0.3);display:inline-block;border-radius:999px;padding:6px 18px;font-size:12px;font-weight:600;color:rgba(255,90,95,0.9);margin-bottom:20px;letter-spacing:1px}
+.hero h1{position:relative;z-index:2;font-family:'Libre Baskerville';font-size:clamp(30px,5vw,54px);color:#fff;line-height:1.1;margin-bottom:14px;font-weight:700}
+.hero h1 em{color:var(--coral);font-style:italic}
+.hero-p{position:relative;z-index:2;font-size:14px;color:rgba(255,255,255,0.5);max-width:420px;margin:0 auto;line-height:1.82;font-weight:300}
+.hero-ico{position:relative;z-index:2;font-size:54px;display:block;margin-bottom:14px;animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* step flow */
+.step-row{display:flex;justify-content:center;align-items:center;gap:8px;padding:22px 20px 0;max-width:520px;margin:0 auto}
+.sr-item{display:flex;align-items:center;gap:6px}
+.sr-dot{width:24px;height:24px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--muted);transition:all 0.4s;flex-shrink:0}
+.sr-item.done .sr-dot{background:var(--coral);color:#fff}
+.sr-item.active .sr-dot{background:var(--coral);color:#fff;box-shadow:0 0 0 3px rgba(255,90,95,0.2)}
+.sr-lbl{font-size:11px;font-weight:600;color:var(--muted)}
+.sr-item.active .sr-lbl,.sr-item.done .sr-lbl{color:var(--coral)}
+.sr-line{width:22px;height:2px;background:var(--border);transition:background 0.4s}
+.sr-item.done+.sr-line{background:var(--coral)}
+
+.flow{max-width:520px;margin:0 auto;padding:20px 20px 0}
+.sc{background:var(--surface);border-radius:22px;border:1px solid var(--border);padding:28px 24px;margin-bottom:14px;display:none;box-shadow:0 4px 24px rgba(42,31,26,0.06)}
+.sc.active{display:block;animation:fadeUp 0.4s cubic-bezier(0.34,1.1,0.64,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.sc-step{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--coral);margin-bottom:12px}
+.sc-ico{font-size:42px;display:block;text-align:center;margin-bottom:12px}
+.sc-title{font-family:'Libre Baskerville';font-size:19px;color:var(--text);text-align:center;margin-bottom:6px;font-weight:700}
+.sc-sub{font-size:12px;color:var(--muted);text-align:center;margin-bottom:20px;line-height:1.75}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.tile{background:var(--bg);border:2px solid var(--border);border-radius:16px;padding:16px 12px;cursor:pointer;text-align:center;transition:all 0.22s;position:relative}
+.tile:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(255,90,95,0.1);border-color:rgba(255,90,95,0.3)}
+.tile.sel{border-color:var(--coral);background:rgba(255,90,95,0.06)}
+.tile.sel::after{content:'✓';position:absolute;top:8px;right:10px;font-size:12px;font-weight:900;color:var(--coral)}
+.t-ico{font-size:28px;display:block;margin-bottom:7px}
+.t-name{font-size:13px;font-weight:700;color:var(--text)}
+.t-sub{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.4}
+.nav-row{display:flex;gap:10px}
+.nav-btn{flex:1;padding:14px;border-radius:13px;border:none;cursor:pointer;font-family:'Jost';font-size:13px;font-weight:700;transition:all 0.2s}
+.nb-next{background:var(--coral);color:#fff}
+.nb-next:hover{background:var(--coral-d)}
+.nb-next:disabled{background:var(--border);color:var(--muted);cursor:not-allowed}
+.nb-back{background:var(--bg);color:var(--muted);border:1px solid var(--border)}
+
+/* RESULTS */
+.results{display:none;max-width:520px;margin:0 auto;padding:0 20px 100px}
+.results.show{display:block;animation:fadeUp 0.5s ease}
+
+.stay-hero{border-radius:22px;overflow:hidden;margin-bottom:14px;box-shadow:0 12px 48px rgba(42,31,26,0.15)}
+.sh-banner{padding:28px 22px;text-align:center}
+.sh-ico{font-size:54px;display:block;margin-bottom:10px;animation:float 4s ease-in-out infinite}
+.sh-tag{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;margin-bottom:8px;color:rgba(255,255,255,0.6)}
+.sh-type{font-family:'Libre Baskerville';font-size:22px;color:#fff;margin-bottom:8px;font-weight:700}
+.sh-desc{font-size:13px;color:rgba(255,255,255,0.62);line-height:1.72;max-width:320px;margin:0 auto}
+.sh-body{background:var(--surface);padding:20px 22px}
+.sh-stay-lbl{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--coral);margin-bottom:14px}
+
+.stay-card{background:var(--bg);border:1px solid var(--border);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.stay-img{height:120px;display:flex;align-items:center;justify-content:center;font-size:56px;position:relative}
+.stay-img-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,0.35),transparent 60%)}
+.stay-body{padding:14px 16px}
+.stay-type{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--coral);margin-bottom:4px}
+.stay-name{font-family:'Libre Baskerville';font-size:16px;font-weight:700;color:var(--text)}
+.stay-loc{font-size:11px;color:var(--muted);margin-top:2px;display:flex;align-items:center;gap:4px}
+.stay-features{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.sf{background:rgba(255,90,95,0.08);border-radius:999px;padding:4px 10px;font-size:10px;font-weight:700;color:var(--coral)}
+.stay-price{font-size:14px;font-weight:700;color:var(--text);margin-top:8px}
+.stay-price span{font-size:11px;color:var(--muted);font-weight:400}
+.stay-why{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.55}
+.book-btn{width:100%;padding:12px;border-radius:10px;border:none;cursor:pointer;background:var(--coral);color:#fff;font-family:'Jost';font-size:13px;font-weight:700;margin-top:10px;transition:all 0.2s}
+.book-btn:hover{background:var(--coral-d)}
+
+.sh-tip{background:rgba(255,90,95,0.06);border:1px solid rgba(255,90,95,0.18);border-radius:12px;padding:12px 14px;font-size:12px;color:var(--muted);line-height:1.65;font-style:italic;margin-bottom:14px}
+.sh-tip strong{color:var(--coral)}
+
+.act-row{display:flex;gap:9px;margin-bottom:12px}
+.act-btn{flex:1;padding:14px;border-radius:13px;border:none;cursor:pointer;font-family:'Jost';font-size:13px;font-weight:700;transition:all 0.2s}
+.act-p{background:var(--coral);color:#fff}
+.act-p:hover{background:var(--coral-d)}
+.act-s{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+.rebuild{width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'Jost';font-size:13px;cursor:pointer;margin-bottom:14px;transition:all 0.2s}
+.rebuild:hover{border-color:var(--coral);color:var(--coral)}
+
+.coup-box{background:linear-gradient(160deg,#1a0f0a,#2d1810);border:1.5px solid var(--coral);border-radius:22px;padding:28px;text-align:center}
+.coup-ico{font-size:40px;margin-bottom:10px;display:block}
+.coup-title{font-family:'Libre Baskerville';font-size:20px;color:var(--coral);margin-bottom:6px;font-weight:700}
+.coup-sub{font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:18px;line-height:1.65}
+.coup-code{background:rgba(255,90,95,0.1);border:1.5px dashed var(--coral);border-radius:12px;padding:14px;font-family:monospace;font-size:24px;color:var(--coral);letter-spacing:6px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px;transition:all 0.2s}
+.coup-code:hover{background:rgba(255,90,95,0.18)}
+.coup-note{font-size:11px;color:rgba(255,255,255,0.2)}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">airbnb</div>
+    <div class="logo-tag">Don't just go — belong anywhere</div>
+  </div>
+  <div class="hbadge">🏠 Christmas Week · 25–31 Dec</div>
+</header>
+
+<div class="hero">
+  <div class="hero-texture"></div>
+  <div class="hero-tag">Christmas Week · 25–31 December 2025</div>
+  <span class="hero-ico">🏡</span>
+  <div class="hero-dates">📅 7 days · 25 Dec – 31 Dec</div>
+  <h1>Where Will You<br>Spend <em>Christmas<br>Week?</em></h1>
+  <p class="hero-p">The holidays are for gathering, resting, exploring. Tell us your vibe, your group and your budget — and Airbnb will find your perfect Christmas Week stay.</p>
+</div>
+
+<div class="step-row" id="stepRow">
+  <div class="sr-item active" id="sr0"><div class="sr-dot">1</div><span class="sr-lbl">Vibe</span></div>
+  <div class="sr-line" id="srl0"></div>
+  <div class="sr-item" id="sr1"><div class="sr-dot">2</div><span class="sr-lbl">Group</span></div>
+  <div class="sr-line" id="srl1"></div>
+  <div class="sr-item" id="sr2"><div class="sr-dot">3</div><span class="sr-lbl">Budget</span></div>
+  <div class="sr-line" id="srl2"></div>
+  <div class="sr-item" id="sr3"><div class="sr-dot">🏠</div><span class="sr-lbl">Stays</span></div>
+</div>
+
+<div class="flow">
+  <div class="sc active" id="s0">
+    <div class="sc-step">Step 1 of 3 · Holiday Vibe</div>
+    <span class="sc-ico">✨</span>
+    <div class="sc-title">What kind of Christmas Week do you want?</div>
+    <div class="sc-sub">Your dream holiday vibe — choose the feeling you want to wake up to every morning of Christmas Week.</div>
+    <div class="grid2" id="vibeGrid"></div>
+    <div class="nav-row" style="justify-content:flex-end"><button class="nav-btn nb-next" id="s0n" onclick="goStep(1)" disabled style="flex:none;padding:14px 28px">Next →</button></div>
+  </div>
+
+  <div class="sc" id="s1">
+    <div class="sc-step">Step 2 of 3 · Your Group</div>
+    <span class="sc-ico">👥</span>
+    <div class="sc-title">Who are you travelling with?</div>
+    <div class="sc-sub">The right space depends on your group — intimate couple's retreat or sprawling family escape?</div>
+    <div class="grid2" id="groupGrid"></div>
+    <div class="nav-row"><button class="nav-btn nb-back" onclick="goStep(0)">← Back</button><button class="nav-btn nb-next" id="s1n" onclick="goStep(2)" disabled>Next →</button></div>
+  </div>
+
+  <div class="sc" id="s2">
+    <div class="sc-step">Step 3 of 3 · Your Budget</div>
+    <span class="sc-ico">💰</span>
+    <div class="sc-title">What's your budget per night?</div>
+    <div class="sc-sub">Christmas Week stays fill fast — knowing your budget helps us show you the best available options.</div>
+    <div class="grid2" id="budgetGrid"></div>
+    <div class="nav-row"><button class="nav-btn nb-back" onclick="goStep(1)">← Back</button><button class="nav-btn nb-next" id="s2n" onclick="showStays()" disabled>Find My Stays →</button></div>
+  </div>
+</div>
+
+<div class="results" id="results">
+  <div class="stay-hero">
+    <div class="sh-banner" id="shBanner">
+      <span class="sh-ico" id="shIco">🏠</span>
+      <div class="sh-tag">Your Perfect Christmas Week</div>
+      <div class="sh-type" id="shType">—</div>
+      <div class="sh-desc" id="shDesc">—</div>
+    </div>
+    <div class="sh-body">
+      <div class="sh-stay-lbl">🏡 Handpicked Christmas Week Stays</div>
+      <div id="staysList"></div>
+      <div class="sh-tip" id="shTip">—</div>
+    </div>
+  </div>
+  <div class="act-row">
+    <button class="act-btn act-p" onclick="bookNow()">🔍 Search on Airbnb</button>
+    <button class="act-btn act-s" onclick="shareStay()">📤 Share with Group</button>
+  </div>
+  <button class="rebuild" onclick="location.reload()">↩ Try a different vibe</button>
+  <div class="coup-box">
+    <span class="coup-ico">🏡</span>
+    <div class="coup-title">Christmas Week Special</div>
+    <div class="coup-sub">₹1,500 off on Christmas Week stays of 4+ nights<br>across all Airbnb properties in India</div>
+    <div class="coup-code" id="cCode" onclick="cc()">XMASWEEK</div>
+    <div class="coup-note">Valid 20–31 Dec 2025 · Min 4 nights · Airbnb app · Tap to copy</div>
+  </div>
+</div>
+
+<script>
+const VIBES = [
+  {ico:'🏔️',name:'Mountain & Mist',   sub:'Snowflakes, chai, foggy mornings',    tag:'mountain', col:'#4a6fa5'},
+  {ico:'🌊',name:'Beach & Sunshine',  sub:'Warm waves, no jumper needed',         tag:'beach',    col:'#00919b'},
+  {ico:'🏙️',name:'City & Culture',   sub:'Museums, markets, festive lights',     tag:'city',     col:'#c43a10'},
+  {ico:'🌿',name:'Nature & Silence',  sub:'Jungle, farm, stars at night',         tag:'nature',   col:'#2a7a2a'},
+];
+const GROUPS = [
+  {ico:'💑',name:'Just the Two of Us',   sub:'Romantic Christmas getaway',    tag:'couple'},
+  {ico:'👨‍👩‍👧‍👦',name:'Family with Kids',    sub:'Space, activities, good vibes', tag:'family'},
+  {ico:'👫',name:'Friends Trip',          sub:'6–12 people, festive chaos',    tag:'friends'},
+  {ico:'🧘',name:'Solo Retreat',          sub:'Just me, myself, and rest',     tag:'solo'},
+];
+const BUDGETS = [
+  {ico:'🪙',name:'Under ₹3,000/night',  sub:'Budget-friendly and beautiful',  tag:'budget'},
+  {ico:'💳',name:'₹3,000–₹7,000/night', sub:'Mid-range comfort',              tag:'mid'},
+  {ico:'💎',name:'₹7,000–₹15,000/night',sub:'Premium stays',                  tag:'premium'},
+  {ico:'👑',name:'₹15,000+/night',       sub:'Luxury, no compromises',         tag:'luxury'},
+];
+
+const STAYS_DB = {
+  mountain:{ico:'🏔️',type:'Mountain Escape',desc:'The most magical Christmas Week is in the mountains. Cold air, warm interiors, crackling fire, and a view that makes you forget the rest of the world.',col:'linear-gradient(160deg,#1a2a4a,#2a3a5a)',
+    stays:[
+      {ico:'🏡',bg:'linear-gradient(135deg,#2a3a5a,#1a2a4a)',type:'Cozy Himalayan Cottage',name:'Pine Nest Cottage — Manali',loc:'📍 Manali, Himachal Pradesh',features:['Mountain View','Fireplace','2 Bedrooms'],price:'₹4,200 / night',why:'Waking up to snow-dusted mountains on Christmas morning. This is the dream.'},
+      {ico:'🏠',bg:'linear-gradient(135deg,#3a2a1a,#2a1a0a)',type:'Heritage Mountain Home',name:'Deodar Estate — Mussoorie',loc:'📍 Mussoorie, Uttarakhand',features:['Valley View','Wood Stove','4 Bedrooms'],price:'₹6,800 / night',why:'A century-old estate with Christmas lights woven through deodar trees. Timeless.'},
+    ],tip:'<strong>Book by Dec 15</strong> — mountain stays sell out weeks before Christmas Week. Manali and Mussoorie are the top picks for Indian families.'},
+  beach:{ico:'🌊',type:'Coastal Christmas',desc:'Who says Christmas needs to be cold? A beach Christmas Week is warm, unhurried, and secretly the most relaxing holiday you will ever have.',col:'linear-gradient(160deg,#003a4a,#005a6a)',
+    stays:[
+      {ico:'🏖️',bg:'linear-gradient(135deg,#003a4a,#005a6a)',type:'Beachfront Villa',name:'Coral House — Goa North',loc:'📍 Anjuna, North Goa',features:['Sea View','Private Pool','3 Bedrooms'],price:'₹8,500 / night',why:'Goa at Christmas is electric — the Portuguese heritage, the beach shacks, the midnight mass tradition.'},
+      {ico:'🌴',bg:'linear-gradient(135deg,#004a2a,#006a3a)',type:'Kerala Backwater Home',name:'Kettuvallam Houseboats — Alleppey',loc:'📍 Alleppey, Kerala',features:['Backwater View','Full Kitchen','Houseboat'],price:'₹5,200 / night',why:'A Kerala houseboat Christmas — fresh fish, moonlit backwaters, and complete, total peace.'},
+    ],tip:'<strong>Goa peaks at Christmas</strong> — expect higher rates and festive street parties. Kerala backwaters offer identical beauty with less crowd and better value.'},
+  city:{ico:'🏙️',type:'Urban Festive Stay',desc:'Christmas markets, light installations, restaurants fully booked, streets buzzing — the city in Christmas Week is electric. Stay in the heart of it.',col:'linear-gradient(160deg,#1a0a0a,#3a1010)',
+    stays:[
+      {ico:'🏢',bg:'linear-gradient(135deg,#2a1010,#1a0a0a)',type:'Heritage City Apartment',name:'Bandra Bungalow — Mumbai',loc:'📍 Bandra West, Mumbai',features:['City Views','Rooftop','2 Bedrooms'],price:'₹7,200 / night',why:'Bandra at Christmas is the closest India gets to a European festive atmosphere — lights, cafes, midnight mass at Mount Mary.'},
+      {ico:'🏛️',bg:'linear-gradient(135deg,#1a1a3a,#0a0a2a)',type:'Colonial Heritage Home',name:'British-Era Bungalow — Shimla',loc:'📍 The Mall, Shimla, HP',features:['Heritage Architecture','Mountain Views','3 Bedrooms'],price:'₹9,500 / night',why:'Shimla is India\'s original Christmas town — Victorian architecture, fog, carols, and Mall Road celebrations.'},
+    ],tip:'<strong>Mumbai\'s Bandra</strong> has the best Christmas street energy in India. <strong>Shimla</strong> gives you a colonial Christmas that feels straight out of a novel.'},
+  nature:{ico:'🌿',type:'Into the Wild',desc:'Switch off, unplug, breathe. Christmas Week in a forest stay or farm retreat is the anti-holiday holiday — silence, stars, and nothing to do but exist.',col:'linear-gradient(160deg,#0a2a0a,#1a3a1a)',
+    stays:[
+      {ico:'🌳',bg:'linear-gradient(135deg,#0a2a0a,#1a3a1a)',type:'Forest Treehouse Stay',name:'Canopy Hideout — Coorg',loc:'📍 Madikeri, Coorg, Karnataka',features:['Forest Canopy','Outdoor Bath','Coffee Estate'],price:'₹5,800 / night',why:'A treehouse in Coorg\'s coffee estate at Christmas — misty mornings, birdsong, and no Wi-Fi (by choice).'},
+      {ico:'🌾',bg:'linear-gradient(135deg,#2a1a0a,#1a0a00)',type:'Heritage Farm Stay',name:'Spice Farm House — Wayanad',loc:'📍 Wayanad, Kerala',features:['Spice Garden','Farm Fresh Meals','2 Rooms'],price:'₹3,200 / night',why:'Wake up to a Wayanad farm in the mist. Christmas Week without crowds, noise, or plans. Pure restoration.'},
+    ],tip:'<strong>Coorg and Wayanad</strong> are India\'s best-kept Christmas Week secrets — no tourist rush, extraordinary natural beauty, and stays that reset your nervous system.'},
+};
+
+let selVibe=null, selGroup=null, selBudget=null, curStep=0;
+
+function buildGrid(id, items, onSel, colorFn) {
+  const g = document.getElementById(id);
+  items.forEach(item => {
+    const t = document.createElement('div'); t.className = 'tile';
+    if (colorFn) { const c = colorFn(item); t.style.borderColor = c + '30'; }
+    t.innerHTML = `<span class="t-ico">${item.ico}</span><div class="t-name">${item.name}</div><div class="t-sub">${item.sub}</div>`;
+    t.onclick = () => {
+      g.querySelectorAll('.tile').forEach(x => { x.classList.remove('sel'); x.style.borderColor = ''; });
+      t.classList.add('sel');
+      if (colorFn) { const c = colorFn(item); t.style.borderColor = c; }
+      onSel(item);
+    };
+    g.appendChild(t);
+  });
+}
+
+buildGrid('vibeGrid', VIBES, (v) => { selVibe = v; document.getElementById('s0n').disabled = false; }, v => v.col);
+buildGrid('groupGrid', GROUPS, (g) => { selGroup = g; document.getElementById('s1n').disabled = false; });
+buildGrid('budgetGrid', BUDGETS, (b) => { selBudget = b; document.getElementById('s2n').disabled = false; });
+
+function setStepUI(n) {
+  for (let i = 0; i < 4; i++) {
+    const s = document.getElementById('sr' + i);
+    s.classList.remove('active', 'done');
+    if (i < n) s.classList.add('done');
+    else if (i === n) s.classList.add('active');
+    const l = document.getElementById('srl' + i);
+    if (l) l.style.background = i < n ? 'var(--coral)' : 'var(--border)';
+  }
+}
+function goStep(n) {
+  document.getElementById('s' + curStep).classList.remove('active');
+  curStep = n;
+  document.getElementById('s' + n).classList.add('active');
+  setStepUI(n);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showStays() {
+  document.querySelector('.flow').style.display = 'none';
+  document.querySelector('.step-row').style.display = 'none';
+  setStepUI(3);
+  const tag = selVibe?.tag || 'mountain';
+  const db = STAYS_DB[tag];
+  document.getElementById('shBanner').style.background = db.col;
+  document.getElementById('shIco').textContent = db.ico;
+  document.getElementById('shType').textContent = db.type;
+  document.getElementById('shDesc').textContent = db.desc;
+  document.getElementById('staysList').innerHTML = db.stays.map(s => `
+    <div class="stay-card">
+      <div class="stay-img" style="background:${s.bg}"><span style="font-size:52px;position:relative;z-index:2">${s.ico}</span><div class="stay-img-overlay"></div></div>
+      <div class="stay-body">
+        <div class="stay-type">${s.type}</div>
+        <div class="stay-name">${s.name}</div>
+        <div class="stay-loc">${s.loc}</div>
+        <div class="stay-features">${s.features.map(f=>`<span class="sf">${f}</span>`).join('')}</div>
+        <div class="stay-price">${s.price} <span>· Christmas Week</span></div>
+        <div class="stay-why">${s.why}</div>
+        <button class="book-btn" onclick="bookNow()">View on Airbnb →</button>
+      </div>
+    </div>`).join('');
+  document.getElementById('shTip').innerHTML = db.tip;
+  document.getElementById('results').classList.add('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function cc() { const el=document.getElementById('cCode'); navigator.clipboard.writeText('XMASWEEK').catch(()=>{}); const o=el.textContent; el.textContent='✓ Copied!'; setTimeout(()=>el.textContent=o,2000); }
+function bookNow() { const tag=selVibe?.tag||'mountain'; const db=STAYS_DB[tag]; alert('🔍 Opening Airbnb search!\n\nVibe: '+db.type+'\nGroup: '+(selGroup?.name||'Not specified')+'\nBudget: '+(selBudget?.name||'Not specified')+'\n\n🏷️ Apply XMASWEEK for ₹1,500 off!\n\nHappy Holidays! 🏠'); }
+function shareStay() { const tag=selVibe?.tag||'mountain'; const db=STAYS_DB[tag]; alert('📤 "Planning a '+db.type+' for Christmas Week 2025! 🏡\n\nFound these stays on Airbnb — use XMASWEEK for ₹1,500 off!\n\n#ChristmasWeek #Airbnb #HolidayTravel"'); }
+</script>
+</body>
+</html>

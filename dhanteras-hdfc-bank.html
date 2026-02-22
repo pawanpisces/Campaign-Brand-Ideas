@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhanteras — HDFC Bank · Dhan Score</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#06050a;--s1:#0e0b14;--s2:#160f1c;--border:#231a30;--gold:#c89a2a;--bright:#f0c040;--pale:#f8e8a8;--text:#f0e8d8;--muted:rgba(240,232,216,0.42)}
+body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--text);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:0.5}
+header{background:rgba(6,5,10,0.96);border-bottom:1px solid var(--border);padding:14px 36px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.logo-name{font-family:'Cormorant Garamond';font-size:20px;font-weight:700;color:var(--bright);letter-spacing:1px}
+.logo-tag{font-size:10px;font-weight:500;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:1px}
+.hbadge{background:rgba(192,154,42,0.12);border:1px solid rgba(192,154,42,0.35);color:var(--gold);font-size:11px;font-weight:500;padding:6px 14px;border-radius:999px}
+.hero{padding:52px 24px 36px;text-align:center;position:relative;overflow:hidden}
+.hero-glow{position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(192,154,42,0.14),transparent 65%)}
+.hero-ring{position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:480px;height:480px;border-radius:50%;border:1px solid rgba(192,154,42,0.07);animation:rPulse 4s ease-in-out infinite}
+@keyframes rPulse{0%,100%{opacity:0.3;transform:translateX(-50%) scale(0.96)}50%{opacity:1;transform:translateX(-50%) scale(1.02)}}
+.hero-tag{position:relative;z-index:2;font-size:10px;font-weight:500;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.hero-lamp{position:relative;z-index:2;font-size:52px;display:block;margin-bottom:14px;filter:drop-shadow(0 0 24px rgba(240,192,64,0.5));animation:lFlicker 3s ease-in-out infinite}
+@keyframes lFlicker{0%,100%{filter:drop-shadow(0 0 18px rgba(240,192,64,0.4))}50%{filter:drop-shadow(0 0 38px rgba(240,192,64,0.8))}}
+.hero h1{position:relative;z-index:2;font-family:'Cormorant Garamond';font-size:clamp(32px,5.5vw,58px);line-height:1.05;margin-bottom:12px;font-weight:700}
+.hero h1 em{color:var(--bright);font-style:italic}
+.hero-p{position:relative;z-index:2;font-size:13px;color:var(--muted);max-width:420px;margin:0 auto;line-height:1.85;font-weight:300}
+.score-wrap{max-width:500px;margin:24px auto 0;padding:0 20px}
+.sc-card{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:16px 20px}
+.sc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sc-lbl{font-size:10px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+.sc-num{font-family:'Cormorant Garamond';font-size:24px;font-weight:700;color:var(--bright)}
+.sc-track{height:8px;background:var(--border);border-radius:4px;overflow:hidden}
+.sc-fill{height:100%;width:0%;background:linear-gradient(90deg,#6a3a00,#c89a2a,#f0c040,#f8e8a8);border-radius:4px;transition:width 0.7s cubic-bezier(0.34,1.2,0.64,1)}
+.sc-dots{display:flex;gap:6px;margin-top:10px;justify-content:center}
+.sd{width:8px;height:8px;border-radius:50%;background:var(--border);transition:all 0.4s}
+.sd.lit{background:var(--gold);box-shadow:0 0 8px rgba(192,154,42,0.6)}
+.qs{max-width:500px;margin:20px auto 0;padding:0 20px}
+.qc{background:var(--s1);border:1px solid var(--border);border-radius:20px;padding:26px 22px;margin-bottom:14px;display:none}
+.qc.active{display:block;animation:qSlide 0.45s cubic-bezier(0.34,1.1,0.64,1)}
+@keyframes qSlide{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.qmeta{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.qmeta-ico{font-size:22px}
+.qmeta-num{font-size:10px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+.qt{font-family:'Cormorant Garamond';font-size:19px;font-weight:600;color:var(--text);line-height:1.35;margin-bottom:16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{background:rgba(240,232,216,0.03);border:1.5px solid var(--border);border-radius:14px;padding:13px 12px;cursor:pointer;transition:all 0.22s;position:relative;overflow:hidden}
+.opt:hover{border-color:rgba(192,154,42,0.4);transform:translateY(-2px)}
+.opt.sel{border-color:var(--gold);background:rgba(192,154,42,0.1)}
+.opt.sel::after{content:'✓';position:absolute;top:8px;right:10px;font-size:11px;font-weight:700;color:var(--gold)}
+.opt-pts{font-size:10px;font-weight:600;color:var(--gold);margin-bottom:4px}
+.opt-v{font-size:13px;font-weight:600;color:var(--text);line-height:1.3}
+.opt-s{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4}
+.result{max-width:500px;margin:20px auto;padding:0 20px 100px;display:none}
+.result.show{display:block;animation:qSlide 0.5s ease}
+.rh{background:linear-gradient(160deg,var(--s2),var(--s1));border:1px solid rgba(192,154,42,0.3);border-radius:22px;padding:32px 24px;text-align:center;margin-bottom:14px;position:relative;overflow:hidden}
+.rh-shimmer{position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(192,154,42,0.05),transparent);animation:shim 3s ease-in-out infinite 0.8s;pointer-events:none}
+@keyframes shim{0%{left:-100%}100%{left:200%}}
+.rh-lamp{font-size:54px;display:block;margin-bottom:12px;position:relative;z-index:2;animation:lFlicker 3s ease-in-out infinite}
+.rh-badge{font-size:9px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;position:relative;z-index:2}
+.rh-score{font-family:'Cormorant Garamond';font-size:62px;font-weight:700;color:var(--bright);line-height:1;position:relative;z-index:2}
+.rh-score-sub{font-size:12px;color:var(--muted);position:relative;z-index:2}
+.rh-level{font-family:'Cormorant Garamond';font-size:24px;font-weight:600;color:var(--pale);margin:12px 0 8px;position:relative;z-index:2}
+.rh-msg{font-size:13px;color:var(--muted);line-height:1.8;max-width:360px;margin:0 auto;position:relative;z-index:2}
+.badge-row{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap;position:relative;z-index:2}
+.badge{background:rgba(192,154,42,0.06);border:1px solid var(--border);border-radius:10px;padding:8px 12px;text-align:center;transition:all 0.5s}
+.badge.earned{border-color:rgba(192,154,42,0.4);background:rgba(192,154,42,0.12)}
+.badge-ico{font-size:18px;display:block;margin-bottom:3px;opacity:0.18;transition:opacity 0.5s}
+.badge.earned .badge-ico{opacity:1}
+.badge-txt{font-size:9px;font-weight:600;color:var(--muted)}
+.badge.earned .badge-txt{color:var(--gold)}
+.tips-card{background:var(--s1);border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-bottom:12px}
+.tips-head{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.th-ico{font-size:18px}
+.th-title{font-family:'Cormorant Garamond';font-size:16px;font-weight:700;color:var(--bright)}
+.tip-row{padding:14px 20px;display:flex;gap:12px;border-bottom:1px solid rgba(35,26,48,0.6)}
+.tip-row:last-child{border:none}
+.tr-ico{font-size:15px;flex-shrink:0;margin-top:2px}
+.tr-q{font-size:10px;font-weight:600;letter-spacing:1px;color:var(--gold);text-transform:uppercase;margin-bottom:3px}
+.tr-tip{font-size:12px;color:rgba(240,232,216,0.58);line-height:1.65}
+.tr-tip strong{color:var(--pale)}
+.retry-btn{width:100%;padding:13px;border-radius:13px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'DM Sans';font-size:13px;cursor:pointer;margin-bottom:14px;transition:all 0.2s}
+.retry-btn:hover{border-color:var(--gold);color:var(--gold)}
+.coup-box{background:linear-gradient(160deg,var(--s2),var(--s1));border:1.5px solid var(--bright);border-radius:22px;padding:28px;text-align:center;position:relative;overflow:hidden}
+.cb-glow{position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:200px;height:60px;background:radial-gradient(ellipse,rgba(240,192,64,0.22),transparent);pointer-events:none}
+.cb-ico{font-size:38px;margin-bottom:10px;position:relative;z-index:2;display:block}
+.cb-title{font-family:'Cormorant Garamond';font-size:22px;font-weight:700;color:var(--bright);margin-bottom:6px;position:relative;z-index:2}
+.cb-sub{font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.7;position:relative;z-index:2}
+.cb-code{background:rgba(240,192,64,0.08);border:1.5px dashed var(--bright);border-radius:12px;padding:14px;font-family:monospace;font-size:24px;color:var(--bright);letter-spacing:6px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px;position:relative;z-index:2;transition:all 0.2s}
+.cb-code:hover{background:rgba(240,192,64,0.14)}
+.cb-note{font-size:11px;color:rgba(240,232,216,0.2);position:relative;z-index:2}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo-name">HDFC Bank</div>
+    <div class="logo-tag">We understand your world</div>
+  </div>
+  <div class="hbadge">🪔 Dhanteras · 6 Nov</div>
+</header>
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-tag">Dhanteras · 6 November 2025</div>
+  <span class="hero-lamp">🪔</span>
+  <h1>How Wealthy<br>Are You <em>Really?</em></h1>
+  <p class="hero-p">Dhanteras is not just about buying gold — it is about honouring wealth in all its forms. Take the 5-question Dhan Score quiz and discover your true financial health this season.</p>
+</div>
+<div class="score-wrap">
+  <div class="sc-card">
+    <div class="sc-top"><span class="sc-lbl">Dhan Score</span><span class="sc-num" id="scNum">0 / 100</span></div>
+    <div class="sc-track"><div class="sc-fill" id="scFill"></div></div>
+    <div class="sc-dots" id="scDots"></div>
+  </div>
+</div>
+<div class="qs" id="qs">
+  <div class="qc active" id="q0"><div class="qmeta"><span class="qmeta-ico">💰</span><span class="qmeta-num">1 of 5 · Savings</span></div><div class="qt">What percentage of your monthly income do you save each month?</div><div class="opts" id="o0"></div></div>
+  <div class="qc" id="q1"><div class="qmeta"><span class="qmeta-ico">🛡️</span><span class="qmeta-num">2 of 5 · Emergency Fund</span></div><div class="qt">How many months of expenses do you have saved as an emergency buffer?</div><div class="opts" id="o1"></div></div>
+  <div class="qc" id="q2"><div class="qmeta"><span class="qmeta-ico">📈</span><span class="qmeta-num">3 of 5 · Investments</span></div><div class="qt">Do you invest beyond Fixed Deposits — in SIPs, stocks, mutual funds, or gold bonds?</div><div class="opts" id="o2"></div></div>
+  <div class="qc" id="q3"><div class="qmeta"><span class="qmeta-ico">💳</span><span class="qmeta-num">4 of 5 · Debt</span></div><div class="qt">What is your current debt situation?</div><div class="opts" id="o3"></div></div>
+  <div class="qc" id="q4"><div class="qmeta"><span class="qmeta-ico">🏥</span><span class="qmeta-num">5 of 5 · Insurance</span></div><div class="qt">Are you covered with adequate health and life insurance?</div><div class="opts" id="o4"></div></div>
+</div>
+<div class="result" id="result">
+  <div class="rh">
+    <div class="rh-shimmer"></div>
+    <span class="rh-lamp" id="rhLamp">🪔</span>
+    <div class="rh-badge">Your Dhanteras 2025 Dhan Score</div>
+    <div class="rh-score" id="rhScore">0</div>
+    <div class="rh-score-sub">out of 100</div>
+    <div class="rh-level" id="rhLevel">—</div>
+    <div class="rh-msg" id="rhMsg">—</div>
+    <div class="badge-row" id="bRow"></div>
+  </div>
+  <div class="tips-card"><div class="tips-head"><span class="th-ico">🪔</span><div class="th-title">Your Personalised Dhan Tips</div></div><div id="tList"></div></div>
+  <button class="retry-btn" onclick="location.reload()">↩ Retake the quiz</button>
+  <div class="coup-box"><div class="cb-glow"></div><span class="cb-ico">🪔</span><div class="cb-title">Dhanteras Gold Offer</div><div class="cb-sub">₹500 off on Digital Gold purchase via HDFC Bank<br>+ zero making charges on Sovereign Gold Bonds this Dhanteras</div><div class="cb-code" id="cbCode" onclick="copyCode()">DHAN500</div><div class="cb-note">Valid 5–8 Nov 2025 · HDFC Bank app & netbanking · Tap to copy</div></div>
+</div>
+<script>
+const QS=[
+  {ico:'💰',lbl:'Savings Rate',opts:[
+    {p:5, v:'Less than 5%', s:'Spending almost everything earned'},
+    {p:12,v:'5% – 15%',     s:'Some savings each month'},
+    {p:18,v:'15% – 30%',   s:'Disciplined saving habit'},
+    {p:25,v:'30%+',         s:'Top-tier saver discipline'},
+  ],tips:['Start an auto-debit SIP of ₹500/month. HDFC SmartWealth makes this a 3-minute setup — even tiny amounts compound powerfully.','Increase your saving rate by 1% every 3 months. Painless and transformative. Aim for 20% by next Dhanteras.','Excellent discipline. Park surplus in <strong>HDFC Liquid Funds</strong> for better returns than savings accounts.','Top 5% of Indian savers. Move surplus to HDFC Balanced Advantage Fund for optimal long-term growth.']},
+  {ico:'🛡️',lbl:'Emergency Fund',opts:[
+    {p:0, v:'None',        s:'No dedicated emergency buffer'},
+    {p:6, v:'1–2 months',  s:'Some buffer in place'},
+    {p:14,v:'3–5 months',  s:'Good emergency coverage'},
+    {p:20,v:'6+ months',   s:'Fully protected'},
+  ],tips:['Urgent gap. Set aside ₹1,000/month in a separate HDFC Savings Account. First goal: 1 month of expenses.','Push to 3 months. <strong>HDFC Liquid Fund</strong> — better interest than savings, instantly redeemable anytime.','Solid foundation. Move part to HDFC Overnight Fund for marginally better returns without lock-in.','Excellent protection. Now direct this discipline toward long-term wealth creation.']},
+  {ico:'📈',lbl:'Investments',opts:[
+    {p:3, v:'FD only',          s:'Fixed deposits and savings only'},
+    {p:9, v:'1–2 SIPs started', s:'Dipping a toe in'},
+    {p:16,v:'Diversified SIPs', s:'Mutual funds, gold, or stocks'},
+    {p:20,v:'Full portfolio',   s:'Stocks, MFs, gold, NPS, real estate'},
+  ],tips:['FDs lose to inflation long term. Start a ₹500 <strong>HDFC Flexicap Fund SIP</strong> today — 12–15% CAGR historically vs 7% FD.','Add a mid-cap SIP and a Sovereign Gold Bond to diversify. HDFC Asset Management automates this.','Good diversification. Increase SIP amounts by 10% every year when your salary grows.','Outstanding discipline. Consider <strong>HDFC Retirement Fund</strong> to optimise your tax-saving investments.']},
+  {ico:'💳',lbl:'Debt',opts:[
+    {p:0, v:'High debt',      s:'Struggling with EMIs & credit card dues'},
+    {p:7, v:'Some debt',      s:'Manageable home or car loan'},
+    {p:14,v:'Only home loan', s:'Productive leverage only'},
+    {p:20,v:'Debt-free',      s:'Zero outstanding loans or dues'},
+  ],tips:['High-interest debt is an emergency. Pay credit card dues first (24–36% interest). <strong>HDFC Balance Transfer</strong> at 10.5% consolidates loans.','Manageable debt is healthy. Prepay 1 extra EMI per year — it saves significant total interest.','Home loan is productive wealth building. Build investments alongside your EMI systematically.','Debt-free is powerful. Channel all freed cash flow into long-term wealth creation.']},
+  {ico:'🏥',lbl:'Insurance',opts:[
+    {p:0, v:'No coverage',     s:'Not insured yet'},
+    {p:4, v:'Employer only',   s:'Company health insurance only'},
+    {p:8, v:'Personal health', s:'Own health insurance policy'},
+    {p:15,v:'Fully covered',   s:'Health + life + critical illness'},
+  ],tips:['Critical gap. A ₹5 lakh health policy costs ₹8,000–12,000/year. <strong>HDFC ERGO Health Optima</strong> is India\'s most trusted policy.','Employer coverage ends with your job. Get a personal ₹5L backup policy — under ₹1,000/month.','Health covered. Now add term life insurance. ₹1 Cr cover costs ₹800–1,200/month under age 35.','Perfect insurance portfolio. Review sum assured every 3 years to keep pace with inflation.']},
+];
+const LVS=[
+  {max:30,lamp:'🌑',lvl:'Dhan Beginner',    msg:'Your wealth journey is just beginning — Lakshmi rewards those who start. Every step forward from here is a step toward financial freedom.'},
+  {max:55,lamp:'🌓',lvl:'Dhan Aware',       msg:'You have the awareness — now build the habits. This Dhanteras, commit to making one new financial decision.'},
+  {max:75,lamp:'🌕',lvl:'Dhan Stable',      msg:'A stable and healthy financial foundation. You are doing better than 80% of Indians. Now focus on accelerating your wealth creation.'},
+  {max:100,lamp:'🪔',lvl:'Dhan Sampanna',   msg:'Financial abundance achieved. Lakshmi smiles on those who manage wealth with wisdom — and you are doing exactly that.'},
+];
+const BDGS=[{ico:'💰',txt:'Saver',q:0,min:12},{ico:'🛡️',txt:'Protected',q:1,min:6},{ico:'📈',txt:'Investor',q:2,min:9},{ico:'🧘',txt:'Debt-free',q:3,min:14},{ico:'🏥',txt:'Insured',q:4,min:8}];
+const scD=document.getElementById('scDots');
+for(let i=0;i<5;i++){const d=document.createElement('div');d.className='sd';d.id='d'+i;scD.appendChild(d);}
+let scores=Array(5).fill(null),total=0;
+QS.forEach((q,qi)=>{
+  const g=document.getElementById('o'+qi);
+  q.opts.forEach((o,oi)=>{
+    const el=document.createElement('div');el.className='opt';
+    el.innerHTML=`<div class="opt-pts">+${o.p} pts</div><div class="opt-v">${o.v}</div><div class="opt-s">${o.s}</div>`;
+    el.onclick=()=>{
+      if(scores[qi]!==null)return;
+      g.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));
+      el.classList.add('sel');scores[qi]={p:o.p,i:oi};
+      total=scores.reduce((s,x)=>s+(x?x.p:0),0);
+      document.getElementById('scFill').style.width=total+'%';
+      document.getElementById('scNum').textContent=total+' / 100';
+      document.getElementById('d'+qi).classList.add('lit');
+      setTimeout(()=>{
+        if(qi<4){document.getElementById('q'+qi).classList.remove('active');const nq=qi+1;document.getElementById('q'+nq).classList.add('active');document.getElementById('q'+nq).scrollIntoView({behavior:'smooth',block:'nearest'});}
+        else showResult();
+      },420);
+    };
+    g.appendChild(el);
+  });
+});
+function showResult(){
+  document.getElementById('qs').style.display='none';
+  const res=document.getElementById('result');res.classList.add('show');
+  const lv=LVS.find(l=>total<=l.max)||LVS[3];
+  document.getElementById('rhLamp').textContent=lv.lamp;
+  document.getElementById('rhScore').textContent=total;
+  document.getElementById('rhLevel').textContent=lv.lvl;
+  document.getElementById('rhMsg').textContent=lv.msg;
+  const br=document.getElementById('bRow');
+  BDGS.forEach(b=>{const e=scores[b.q]&&scores[b.q].p>=b.min;const el=document.createElement('div');el.className='badge'+(e?' earned':'');el.innerHTML=`<span class="badge-ico">${b.ico}</span><div class="badge-txt">${b.txt}</div>`;br.appendChild(el);});
+  const tl=document.getElementById('tList');
+  QS.forEach((q,qi)=>{if(!scores[qi])return;tl.innerHTML+=`<div class="tip-row"><span class="tr-ico">${q.ico}</span><div><div class="tr-q">${q.lbl}</div><div class="tr-tip">${q.tips[scores[qi].i]}</div></div></div>`;});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function copyCode(){const el=document.getElementById('cbCode');navigator.clipboard.writeText('DHAN500').catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+</script>
+</body>
+</html>

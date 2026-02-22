@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Year's Eve — Bacardi · Mix Your 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#050508;--s1:#0a0a10;--s2:#0f0f18;--border:#1a1a28;--bat:#00d4aa;--bat-d:#009a7a;--bat-glow:rgba(0,212,170,0.25);--gold:#f0c040;--text:#fff;--muted:rgba(255,255,255,0.38)}
+body{background:var(--bg);font-family:'Barlow',sans-serif;color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* scanlines */
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,212,170,0.008) 2px,rgba(0,212,170,0.008) 4px);pointer-events:none;z-index:999}
+
+header{background:var(--s1);border-bottom:1px solid var(--border);padding:13px 36px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.logo{font-family:'Bebas Neue';font-size:26px;color:var(--bat);letter-spacing:3px;text-shadow:0 0 20px var(--bat-glow)}
+.logo-tag{font-size:9px;font-weight:600;color:var(--muted);display:block;letter-spacing:3px;text-transform:uppercase}
+.hbadge{background:rgba(0,212,170,0.1);border:1px solid rgba(0,212,170,0.3);color:var(--bat);font-size:11px;font-weight:600;padding:6px 14px;border-radius:999px}
+
+/* HERO */
+.hero{background:linear-gradient(160deg,#050508,#080810,#0a0a18);padding:52px 24px 40px;text-align:center;position:relative;overflow:hidden}
+.hero-glow{position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:500px;height:300px;background:radial-gradient(ellipse,rgba(0,212,170,0.12),transparent 65%);pointer-events:none}
+.hero-particles{position:absolute;inset:0}
+.particle{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--bat);animation:rise linear infinite}
+@keyframes rise{0%{bottom:-10px;opacity:0}10%{opacity:1}90%{opacity:1}100%{bottom:110%;opacity:0}}
+.hero-tag{position:relative;z-index:2;font-size:10px;font-weight:700;letter-spacing:6px;text-transform:uppercase;color:var(--bat);margin-bottom:14px}
+.hero h1{position:relative;z-index:2;font-family:'Bebas Neue';font-size:clamp(52px,10vw,100px);color:#fff;line-height:0.9;letter-spacing:3px;margin-bottom:14px;text-shadow:0 0 40px rgba(0,212,170,0.2)}
+.hero h1 em{color:var(--bat);font-style:normal;display:block;text-shadow:0 0 40px rgba(0,212,170,0.5)}
+.hero-p{position:relative;z-index:2;font-size:14px;color:var(--muted);max-width:400px;margin:0 auto 28px;line-height:1.72;font-weight:400}
+
+/* COUNTDOWN */
+.countdown{position:relative;z-index:2;display:inline-flex;align-items:center;gap:0;background:rgba(0,212,170,0.06);border:1px solid rgba(0,212,170,0.2);border-radius:16px;padding:16px 24px;margin-bottom:10px}
+.cdu{text-align:center;min-width:52px}
+.cd-val{font-family:'Bebas Neue';font-size:36px;color:var(--bat);letter-spacing:2px;display:block;line-height:1;text-shadow:0 0 20px rgba(0,212,170,0.6)}
+.cd-lbl{font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.cd-colon{font-family:'Bebas Neue';font-size:28px;color:rgba(0,212,170,0.35);padding:0 4px;margin-bottom:12px;animation:blink 1s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.1}}
+.hero-warning{position:relative;z-index:2;font-size:11px;color:rgba(0,212,170,0.45);font-weight:600;letter-spacing:1px}
+
+/* FLOW */
+.flow{max-width:500px;margin:0 auto;padding:24px 20px 0}
+.qc{background:var(--s1);border:1px solid var(--border);border-radius:20px;padding:28px 24px;margin-bottom:14px;display:none}
+.qc.active{display:block;animation:neonIn 0.4s cubic-bezier(0.34,1.1,0.64,1)}
+@keyframes neonIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.qnum{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--bat);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.qnum::after{content:'';flex:1;height:1px;background:var(--border)}
+.qico{font-size:44px;display:block;text-align:center;margin-bottom:12px}
+.qt{font-family:'Bebas Neue';font-size:22px;color:#fff;text-align:center;letter-spacing:1px;margin-bottom:6px;line-height:1.15}
+.qsub{font-size:12px;color:var(--muted);text-align:center;margin-bottom:20px;font-weight:500;line-height:1.65}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.opt{background:rgba(255,255,255,0.03);border:1.5px solid var(--border);border-radius:14px;padding:14px 10px;cursor:pointer;text-align:center;transition:all 0.22s;position:relative}
+.opt:hover{border-color:rgba(0,212,170,0.45);transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,0.4),0 0 16px rgba(0,212,170,0.08)}
+.opt.sel{border-color:var(--bat);background:rgba(0,212,170,0.07);box-shadow:0 0 20px rgba(0,212,170,0.1)}
+.opt.sel::after{content:'✓';position:absolute;top:7px;right:10px;font-size:12px;font-weight:900;color:var(--bat)}
+.opt-ico{font-size:30px;display:block;margin-bottom:7px}
+.opt-lbl{font-size:12px;font-weight:700;color:#fff;line-height:1.3}
+.opt-sub{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.3;font-weight:500}
+
+/* RESULT */
+.result{display:none;max-width:500px;margin:0 auto;padding:0 20px 100px}
+.result.show{display:block;animation:neonIn 0.5s ease}
+
+.cocktail-hero{background:var(--s1);border:1px solid rgba(0,212,170,0.2);border-radius:22px;padding:30px 24px;text-align:center;margin-bottom:14px;position:relative;overflow:hidden}
+.ch-glow{position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:300px;height:150px;background:radial-gradient(ellipse,var(--bat-glow),transparent 65%);pointer-events:none}
+.ch-ico{font-size:58px;display:block;margin-bottom:12px;position:relative;z-index:2;animation:glassShake 4s ease-in-out infinite}
+@keyframes glassShake{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.ch-tag{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--bat);margin-bottom:8px;position:relative;z-index:2}
+.ch-name{font-family:'Bebas Neue';font-size:30px;color:#fff;letter-spacing:2px;position:relative;z-index:2;text-shadow:0 0 20px rgba(0,212,170,0.3)}
+.ch-drink{font-family:'Bebas Neue';font-size:20px;color:var(--bat);letter-spacing:1px;margin-top:4px;position:relative;z-index:2}
+.ch-desc{font-size:13px;color:var(--muted);line-height:1.72;max-width:320px;margin:12px auto 0;position:relative;z-index:2}
+
+.recipe-card{background:var(--s1);border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-bottom:14px}
+.rc-head{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.rch-ico{font-size:18px}
+.rch-title{font-family:'Bebas Neue';font-size:17px;color:var(--bat);letter-spacing:1px}
+.recipe-row{padding:14px 20px;display:flex;align-items:center;gap:14px;border-bottom:1px solid rgba(26,26,40,0.7)}
+.recipe-row:last-child{border:none}
+.rr-step{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--bat);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue';font-size:13px;color:var(--bat);flex-shrink:0}
+.rr-ico{font-size:20px;flex-shrink:0}
+.rr-text{font-size:13px;color:rgba(255,255,255,0.7);line-height:1.5;font-weight:500}
+.rr-text strong{color:#fff}
+
+.party-card{background:var(--s2);border:1px solid var(--border);border-radius:20px;padding:20px 22px;margin-bottom:14px}
+.pc-title{font-family:'Bebas Neue';font-size:17px;color:var(--bat);letter-spacing:1px;margin-bottom:12px}
+.playlist-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.playlist-row:last-child{border:none}
+.pr-num{font-family:'Bebas Neue';font-size:13px;color:var(--muted);width:16px;flex-shrink:0}
+.pr-ico{font-size:18px;flex-shrink:0}
+.pr-name{font-size:13px;font-weight:600;color:#fff}
+.pr-type{font-size:11px;color:var(--muted)}
+.pr-bat{margin-left:auto;background:rgba(0,212,170,0.1);border:1px solid rgba(0,212,170,0.2);color:var(--bat);font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px}
+
+.act-row{display:flex;gap:9px;margin-bottom:12px}
+.act-btn{flex:1;padding:14px;border-radius:13px;border:none;cursor:pointer;font-family:'Bebas Neue';font-size:18px;letter-spacing:1px;transition:all 0.2s}
+.act-p{background:var(--bat);color:#050508;box-shadow:0 4px 20px rgba(0,212,170,0.3)}
+.act-p:hover{background:#00f0c0;transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,212,170,0.4)}
+.act-s{background:rgba(0,212,170,0.08);color:var(--bat);border:1px solid rgba(0,212,170,0.2)}
+.rebuild{width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'Barlow';font-size:13px;cursor:pointer;margin-bottom:14px;transition:all 0.2s}
+.rebuild:hover{border-color:var(--bat);color:var(--bat)}
+
+.coup-box{background:linear-gradient(160deg,#050508,#080812);border:1.5px solid var(--bat);border-radius:22px;padding:28px;text-align:center;position:relative;overflow:hidden}
+.coup-glow{position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:250px;height:60px;background:radial-gradient(ellipse,rgba(0,212,170,0.2),transparent);pointer-events:none}
+.coup-ico{font-size:40px;margin-bottom:10px;display:block;position:relative;z-index:2}
+.coup-title{font-family:'Bebas Neue';font-size:24px;color:var(--bat);letter-spacing:2px;margin-bottom:6px;position:relative;z-index:2;text-shadow:0 0 20px rgba(0,212,170,0.4)}
+.coup-sub{font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.65;position:relative;z-index:2}
+.coup-code{background:rgba(0,212,170,0.08);border:1.5px dashed var(--bat);border-radius:12px;padding:14px;font-family:monospace;font-size:24px;color:var(--bat);letter-spacing:6px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px;position:relative;z-index:2;transition:all 0.2s;text-shadow:0 0 12px rgba(0,212,170,0.3)}
+.coup-code:hover{background:rgba(0,212,170,0.14)}
+.coup-note{font-size:11px;color:rgba(255,255,255,0.15);position:relative;z-index:2}
+.age-note{font-size:10px;color:var(--muted);text-align:center;margin-top:6px;position:relative;z-index:2;font-style:italic}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">BACARDI</div>
+    <div class="logo-tag">Do What Moves You · NYE 2025</div>
+  </div>
+  <div class="hbadge">🥂 New Year's Eve · 31 Dec</div>
+</header>
+
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-tag">New Year's Eve · 31 December 2025</div>
+  <h1>MIX YOUR<br><em>2026.</em></h1>
+  <p class="hero-p">Your perfect NYE starts with the right drink, the right vibe, and the right countdown moment. Answer 4 questions — Bacardi builds your night.</p>
+  <div class="countdown">
+    <div class="cdu"><span class="cd-val" id="cdD">00</span><div class="cd-lbl">Days</div></div>
+    <div class="cd-colon">:</div>
+    <div class="cdu"><span class="cd-val" id="cdH">00</span><div class="cd-lbl">Hrs</div></div>
+    <div class="cd-colon">:</div>
+    <div class="cdu"><span class="cd-val" id="cdM">00</span><div class="cd-lbl">Min</div></div>
+    <div class="cd-colon">:</div>
+    <div class="cdu"><span class="cd-val" id="cdS">00</span><div class="cd-lbl">Sec</div></div>
+  </div>
+  <div class="hero-warning">⚡ Until midnight Dec 31 — your countdown to 2026</div>
+</div>
+
+<div class="flow" id="flow">
+  <div class="qc active" id="q0">
+    <div class="qnum">01 / 04 · YOUR NYE STYLE</div>
+    <span class="qico">🎉</span>
+    <div class="qt">How are you celebrating New Year's Eve?</div>
+    <div class="qsub">Your NYE vibe shapes everything — the drink, the playlist, the vibe.</div>
+    <div class="opts" id="o0"></div>
+  </div>
+  <div class="qc" id="q1">
+    <div class="qnum">02 / 04 · YOUR TASTE</div>
+    <span class="qico">👅</span>
+    <div class="qt">What flavour profile moves you?</div>
+    <div class="qsub">Your ideal cocktail starts with what your palate loves most.</div>
+    <div class="opts" id="o1"></div>
+  </div>
+  <div class="qc" id="q2">
+    <div class="qnum">03 / 04 · YOUR MIDNIGHT MOOD</div>
+    <span class="qico">🌙</span>
+    <div class="qt">How do you want to feel at midnight?</div>
+    <div class="qsub">The countdown moment defines the whole night.</div>
+    <div class="opts" id="o2"></div>
+  </div>
+  <div class="qc" id="q3">
+    <div class="qnum">04 / 04 · YOUR 2026 INTENTION</div>
+    <span class="qico">✨</span>
+    <div class="qt">One word for 2026 — what are you entering it as?</div>
+    <div class="qsub">The last question of 2025. Make it count.</div>
+    <div class="opts" id="o3"></div>
+  </div>
+</div>
+
+<div class="result" id="result">
+  <div class="cocktail-hero">
+    <div class="ch-glow"></div>
+    <span class="ch-ico" id="chIco">🍹</span>
+    <div class="ch-tag">Your Signature 2026 Cocktail</div>
+    <div class="ch-name" id="chName">—</div>
+    <div class="ch-drink" id="chDrink">—</div>
+    <div class="ch-desc" id="chDesc">—</div>
+  </div>
+
+  <div class="recipe-card">
+    <div class="rc-head"><span class="rch-ico">🥃</span><div class="rch-title">HOW TO MIX IT</div></div>
+    <div id="recipeSteps"></div>
+  </div>
+
+  <div class="party-card">
+    <div class="pc-title">🎵 YOUR NYE PLAYLIST</div>
+    <div id="playlist"></div>
+  </div>
+
+  <div class="act-row">
+    <button class="act-btn act-p" onclick="shopBacardi()">🥂 Shop Bacardi</button>
+    <button class="act-btn act-s" onclick="shareNYE()">🎉 Share Your Night</button>
+  </div>
+  <button class="rebuild" onclick="location.reload()">↩ Build a different night</button>
+
+  <div class="coup-box">
+    <div class="coup-glow"></div>
+    <span class="coup-ico">🥂</span>
+    <div class="coup-title">NYE COUNTDOWN OFFER</div>
+    <div class="coup-sub">20% off on Bacardi products on Swiggy Instamart & Zomato<br>+ free cocktail recipe card with every order this NYE</div>
+    <div class="coup-code" id="cCode" onclick="cc()">NYE2026</div>
+    <div class="coup-note">Valid 28–31 Dec 2025 · Swiggy Instamart & Zomato · Tap to copy</div>
+    <div class="age-note">🔞 Must be 25+ years. Drink responsibly. Don't drink and drive.</div>
+  </div>
+</div>
+
+<script>
+// Particles
+const pc = document.getElementById('particles');
+for(let i=0;i<20;i++){
+  const p=document.createElement('div');p.className='particle';
+  p.style.left=Math.random()*100+'%';
+  p.style.animationDuration=(4+Math.random()*8)+'s';
+  p.style.animationDelay=Math.random()*6+'s';
+  p.style.opacity=0.3+Math.random()*0.5;
+  pc.appendChild(p);
+}
+
+// Countdown
+function tick(){
+  const now=new Date();
+  const nye=new Date(now.getFullYear()+'-12-31T23:59:59');
+  if(nye<now)nye.setFullYear(nye.getFullYear()+1);
+  let d=nye-now;
+  const days=Math.floor(d/86400000);
+  const h=Math.floor((d%86400000)/3600000);
+  const m=Math.floor((d%3600000)/60000);
+  const s=Math.floor((d%60000)/1000);
+  document.getElementById('cdD').textContent=String(days).padStart(2,'0');
+  document.getElementById('cdH').textContent=String(h).padStart(2,'0');
+  document.getElementById('cdM').textContent=String(m).padStart(2,'0');
+  document.getElementById('cdS').textContent=String(s).padStart(2,'0');
+}
+tick();setInterval(tick,1000);
+
+const QS=[
+  {opts:[
+    {ico:'🎊',lbl:'Big House Party',      sub:'100 people, loud music, midnight madness', tag:'party'},
+    {ico:'🍽️',lbl:'Intimate Dinner',      sub:'8–12 close friends, good food, good vibes', tag:'dinner'},
+    {ico:'🏠',lbl:'Cosy Night In',         sub:'Few people, amazing cocktails, PJs',        tag:'cosy'},
+    {ico:'🎭',lbl:'Club or Event',          sub:'Venue, DJ, full NYE experience',             tag:'club'},
+  ]},
+  {opts:[
+    {ico:'🍋',lbl:'Citrus & Fresh',        sub:'Zingy, bright, light on sweetness'},
+    {ico:'🍓',lbl:'Fruity & Sweet',        sub:'Bold fruit, smooth, crowd-pleasing'},
+    {ico:'🌿',lbl:'Herbal & Complex',      sub:'Minty, layered, sophisticated'},
+    {ico:'🔥',lbl:'Strong & Spirit-Forward',sub:'Clean spirit, minimal mixer, no nonsense'},
+  ]},
+  {opts:[
+    {ico:'🥰',lbl:'Sentimental & Grateful',sub:'Hugging people, teary toasts',         tag:'warm'},
+    {ico:'⚡',lbl:'Electrified & Ready',    sub:'Countdown energy is at maximum',         tag:'electric'},
+    {ico:'🧘',lbl:'Calm & Present',         sub:'Taking it all in, fully in the moment', tag:'calm'},
+    {ico:'💃',lbl:'Dancing & Free',          sub:'Can\'t stop moving, pure joy',           tag:'dance'},
+  ]},
+  {opts:[
+    {ico:'🚀',lbl:'Bold',     sub:'2026 is the year I go for it'},
+    {ico:'🌿',lbl:'Grounded', sub:'Back to what matters most'},
+    {ico:'💫',lbl:'Open',     sub:'Whatever comes, I\'m ready'},
+    {ico:'🔥',lbl:'On Fire',  sub:'I\'ve never felt more ready'},
+  ]},
+];
+
+const COCKTAILS={
+  party:{ico:'🎊',name:'THE MIDNIGHT RIOT',drink:'Bacardi Carta Blanca Rum Punch',desc:'For the host who gives their whole self to the party. This punch bowl cocktail serves the crowd, fuels the countdown, and announces itself the moment it hits the table.',
+    recipe:[
+      {ico:'🍾',text:'<strong>120ml Bacardi Carta Blanca</strong> per serving (scale for crowd)'},
+      {ico:'🍍',text:'<strong>60ml pineapple juice</strong> — fresh squeezed if you want applause'},
+      {ico:'🍋',text:'<strong>30ml fresh lime juice</strong> + <strong>20ml sugar syrup</strong>'},
+      {ico:'🌿',text:'<strong>Handful of fresh mint</strong>, slapped against palm to release oils'},
+      {ico:'🧊',text:'Fill punch bowl with ice — serve in short glasses, garnish with lime wheel'},
+    ],
+    playlist:[
+      {ico:'🎵',name:'Levitating — Dua Lipa',type:'Party opener',badge:'🔥 Peak energy'},
+      {ico:'🎵',name:'Blinding Lights — The Weeknd',type:'10 mins before midnight'},
+      {ico:'🎵',name:'Can\'t Stop The Feeling — JT',type:'Countdown vibes'},
+      {ico:'🎵',name:'Jai Ho — A.R. Rahman',type:'Midnight — the whole room sings'},
+    ]},
+  dinner:{ico:'🍽️',name:'THE INTIMATE TOAST',drink:'Bacardi Spiced Rum Old Fashioned',desc:'Sophisticated, warming, sippable all evening. Made for a dinner table where everyone knows everyone and the conversation never stops.',
+    recipe:[
+      {ico:'🍾',text:'<strong>60ml Bacardi Spiced Rum</strong> — the backbone of this whole glass'},
+      {ico:'🍊',text:'<strong>2 dashes Angostura bitters</strong> + <strong>1 sugar cube dissolved in water</strong>'},
+      {ico:'🟠',text:'<strong>Large ice sphere or cube</strong> — it matters, it melts slower'},
+      {ico:'🍊',text:'<strong>Orange peel</strong>, twisted and expressed over the glass'},
+      {ico:'✨',text:'Stir 30 seconds. Do not rush. The ritual is part of the drink.'},
+    ],
+    playlist:[
+      {ico:'🎵',name:'Fly Me To The Moon — Frank Sinatra',type:'Dinner ambiance'},
+      {ico:'🎵',name:'Golden Hour — JVKE',type:'Wine and conversation'},
+      {ico:'🎵',name:'Tum Hi Ho — Arijit Singh',type:'When the evening goes deep'},
+      {ico:'🎵',name:'Auld Lang Syne — Jazz version',type:'Midnight — everyone knows the words'},
+    ]},
+  cosy:{ico:'🏠',name:'THE SLOW SERENADE',drink:'Bacardi Coconut Rum Cocoa Twist',desc:'Comfortable, warming, low-effort high-reward. You do not need to impress anyone tonight — just taste something that feels like the last night of a good year.',
+    recipe:[
+      {ico:'🍾',text:'<strong>45ml Bacardi Coconut Rum</strong> — smooth and slightly sweet'},
+      {ico:'☕',text:'<strong>150ml warm hot chocolate</strong> — stovetop, not a packet'},
+      {ico:'🍫',text:'<strong>Pinch of sea salt + grated dark chocolate</strong> on top'},
+      {ico:'🍬',text:'<strong>Mini marshmallows</strong> — optional but strongly recommended'},
+      {ico:'🕯️',text:'Serve in a mug. Wrap in a blanket. This is the drink.'},
+    ],
+    playlist:[
+      {ico:'🎵',name:'As It Was — Harry Styles',type:'Cozy opener'},
+      {ico:'🎵',name:'Lover — Taylor Swift',type:'Slow and warm vibes'},
+      {ico:'🎵',name:'Tere Bina — Guru (Rahman)',type:'Midnight nostalgia'},
+      {ico:'🎵',name:'New Year\'s Day — Taylor Swift',type:'11:58 PM — perfect timing'},
+    ]},
+  club:{ico:'🎭',name:'THE ELECTRIC COUNTDOWN',drink:'Bacardi Lime Mojito Surge',desc:'You are dressed, you are there, the floor is already moving. This drink matches the energy of a club at 11:59 PM when the whole room knows what is coming.',
+    recipe:[
+      {ico:'🍾',text:'<strong>50ml Bacardi Carta Blanca</strong> — crisp and clean, as it should be'},
+      {ico:'🍋',text:'<strong>30ml fresh lime juice</strong> + <strong>15ml sugar syrup</strong>'},
+      {ico:'🌿',text:'<strong>8 fresh mint leaves</strong>, muddled — not bruised, muddled'},
+      {ico:'🫧',text:'<strong>Top with chilled soda water</strong> — pour along the ice, keep the bubbles'},
+      {ico:'🍋',text:'Lime wheel + mint sprig. Hold the glass. You are ready.'},
+    ],
+    playlist:[
+      {ico:'🎵',name:'Chemical — Post Malone',type:'Pre-midnight build'},
+      {ico:'🎵',name:'Naatu Naatu — MM Keeravani',type:'Floor filler'},
+      {ico:'🎵',name:'Pasoori — Shae Gill',type:'Peak energy block'},
+      {ico:'🎵',name:'Sandstorm — Darude',type:'MIDNIGHT — absolute classic'},
+    ]},
+};
+
+let answers=Array(4).fill(null);
+
+QS.forEach((q,qi)=>{
+  const g=document.getElementById('o'+qi);
+  q.opts.forEach((o,oi)=>{
+    const el=document.createElement('div');el.className='opt';
+    el.innerHTML=`<span class="opt-ico">${o.ico}</span><div class="opt-lbl">${o.lbl}</div><div class="opt-sub">${o.sub}</div>`;
+    el.onclick=()=>{
+      if(answers[qi])return;
+      g.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));
+      el.classList.add('sel');answers[qi]=o;
+      setTimeout(()=>{
+        if(qi<3){document.getElementById('q'+qi).classList.remove('active');document.getElementById('q'+(qi+1)).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+        else showResult();
+      },360);
+    };
+    g.appendChild(el);
+  });
+});
+
+function showResult(){
+  document.getElementById('flow').style.display='none';
+  const res=document.getElementById('result');res.classList.add('show');
+  const tag=answers[0]?.tag||'party';
+  const c=COCKTAILS[tag];
+  document.getElementById('chIco').textContent=c.ico;
+  document.getElementById('chName').textContent=c.name;
+  document.getElementById('chDrink').textContent=c.drink;
+  document.getElementById('chDesc').textContent=c.desc;
+  document.getElementById('recipeSteps').innerHTML=c.recipe.map((r,i)=>`<div class="recipe-row"><div class="rr-step">${i+1}</div><span class="rr-ico">${r.ico}</span><div class="rr-text">${r.text}</div></div>`).join('');
+  document.getElementById('playlist').innerHTML=c.playlist.map((p,i)=>`<div class="playlist-row"><div class="pr-num">${i+1}</div><span class="pr-ico">${p.ico}</span><div><div class="pr-name">${p.name}</div><div class="pr-type">${p.type}</div></div>${p.badge?`<span class="pr-bat">${p.badge}</span>`:''}</div>`).join('');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function cc(){const el=document.getElementById('cCode');navigator.clipboard.writeText('NYE2026').catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+function shopBacardi(){const tag=answers[0]?.tag||'party';const c=COCKTAILS[tag];alert('🥂 Opening Bacardi India!\n\nYour signature cocktail: '+c.name+'\nBase spirit: '+c.drink.split(' ').slice(0,3).join(' ')+'\n\n🏷️ Apply NYE2026 for 20% off!\n\nHappy New Year! 🎊\n\n🔞 Please drink responsibly. 25+ only.');}
+function shareNYE(){const tag=answers[0]?.tag||'party';const c=COCKTAILS[tag];alert('🎉 "My 2026 countdown cocktail: '+c.name+'!\n\nBuilt with Bacardi — what\'s yours?\nUse NYE2026 for 20% off.\n\n#NYE2026 #HappyNewYear #Bacardi #MixYour2026"\n\n🔞 Drink responsibly.');}
+</script>
+</body>
+</html>

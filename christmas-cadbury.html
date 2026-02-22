@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas — Cadbury · The Perfect Chocolate Gift Finder</title>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#1a0a00;--s1:#240e02;--s2:#2e1204;--border:#3d1e08;--purple:#4a148c;--gold:#f5a623;--cream:#fff8ee;--red:#c8102e;--green:#1a5c2a;--text:#fff8ee;--muted:rgba(255,248,238,0.42)}
+body{background:var(--bg);font-family:'Nunito',sans-serif;color:var(--text);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(74,20,140,0.2),transparent 60%)}
+
+/* snow particles */
+.snow{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:hidden}
+.flake{position:absolute;top:-20px;color:rgba(255,255,255,0.35);font-size:14px;animation:snowfall linear infinite}
+@keyframes snowfall{0%{transform:translateY(-20px) rotate(0deg);opacity:0.7}100%{transform:translateY(110vh) rotate(360deg);opacity:0}}
+
+header{background:linear-gradient(135deg,var(--purple),#2d0060);padding:13px 36px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:10;border-bottom:2px solid var(--gold)}
+.logo{font-family:'Abril Fatface';font-size:22px;color:var(--gold);letter-spacing:1px}
+.logo-tag{font-size:10px;font-weight:600;color:rgba(245,166,35,0.55);display:block;letter-spacing:2px;text-transform:uppercase}
+.hbadge{background:rgba(245,166,35,0.15);border:1px solid rgba(245,166,35,0.4);color:var(--gold);font-size:11px;font-weight:700;padding:6px 14px;border-radius:999px}
+
+.hero{background:linear-gradient(160deg,#180060,#2d0060,#3d0070);padding:52px 24px 40px;text-align:center;position:relative;overflow:hidden;z-index:2}
+.hero-stars{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,0.15) 1px,transparent 1px);background-size:28px 28px;animation:starTwinkle 4s ease-in-out infinite}
+@keyframes starTwinkle{0%,100%{opacity:0.4}50%{opacity:0.9}}
+.hero-tag{position:relative;z-index:2;font-size:10px;font-weight:800;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.hero-choc{position:relative;z-index:2;font-size:58px;display:block;margin-bottom:14px;animation:chomp 3s ease-in-out infinite}
+@keyframes chomp{0%,100%{transform:rotate(-5deg) scale(1)}50%{transform:rotate(5deg) scale(1.08)}}
+.hero h1{position:relative;z-index:2;font-family:'Abril Fatface';font-size:clamp(32px,6vw,62px);color:var(--cream);line-height:1;margin-bottom:14px;letter-spacing:1px}
+.hero h1 em{color:var(--gold);font-style:normal;display:block}
+.hero-p{position:relative;z-index:2;font-size:14px;color:var(--muted);max-width:400px;margin:0 auto;line-height:1.82;font-weight:400}
+
+/* progress */
+.prog-wrap{max-width:500px;margin:22px auto 0;padding:0 20px;position:relative;z-index:2}
+.prog-bar{height:5px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),#ffcc44);border-radius:3px;transition:width 0.6s ease;width:0%}
+.prog-dots{display:flex;justify-content:space-between;margin-top:8px;padding:0 4px}
+.pd{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,0.15);transition:all 0.4s}
+.pd.done{background:var(--gold)}
+.pd.active{background:var(--gold);box-shadow:0 0 0 3px rgba(245,166,35,0.25);transform:scale(1.2)}
+
+/* question cards */
+.flow{max-width:500px;margin:0 auto;padding:20px 20px 0;position:relative;z-index:2}
+.qc{background:var(--s1);border:1px solid var(--border);border-radius:22px;padding:26px 22px;margin-bottom:14px;display:none}
+.qc.active{display:block;animation:giftDrop 0.45s cubic-bezier(0.34,1.2,0.64,1)}
+@keyframes giftDrop{from{opacity:0;transform:translateY(-18px) scale(0.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.qnum{font-size:9px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.qico{font-size:46px;display:block;text-align:center;margin-bottom:12px}
+.qt{font-family:'Abril Fatface';font-size:20px;color:var(--cream);text-align:center;line-height:1.25;margin-bottom:6px}
+.qsub{font-size:12px;color:var(--muted);text-align:center;margin-bottom:18px;font-weight:600;line-height:1.65}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.opt{background:rgba(255,248,238,0.04);border:2px solid var(--border);border-radius:15px;padding:14px 10px;cursor:pointer;text-align:center;transition:all 0.22s;position:relative}
+.opt:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,0.3)}
+.opt.sel{border-color:var(--gold);background:rgba(245,166,35,0.1)}
+.opt.sel::after{content:'🎄';position:absolute;top:6px;right:8px;font-size:12px}
+.opt-ico{font-size:30px;display:block;margin-bottom:7px}
+.opt-lbl{font-family:'Nunito';font-size:12px;font-weight:800;color:var(--cream);line-height:1.3}
+.opt-sub{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.3;font-weight:600}
+
+/* RESULT */
+.result{display:none;position:relative;z-index:2;max-width:500px;margin:0 auto;padding:0 20px 100px}
+.result.show{display:block;animation:giftDrop 0.5s ease}
+.result-banner{border-radius:22px;overflow:hidden;margin-bottom:14px;box-shadow:0 12px 48px rgba(0,0,0,0.4)}
+.rb-top{padding:28px 22px;text-align:center;background:linear-gradient(160deg,var(--purple),#2d0060)}
+.rb-ico{font-size:58px;display:block;margin-bottom:10px;animation:chomp 3s ease-in-out infinite}
+.rb-tag{font-size:9px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:rgba(245,166,35,0.7);margin-bottom:8px}
+.rb-name{font-family:'Abril Fatface';font-size:24px;color:var(--gold);margin-bottom:8px;letter-spacing:0.5px}
+.rb-desc{font-size:13px;color:rgba(255,255,255,0.6);line-height:1.72;max-width:320px;margin:0 auto;font-weight:600}
+.rb-body{background:var(--s2);padding:20px 22px}
+.rb-gift-lbl{font-size:9px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.gift-row{background:var(--s1);border:1px solid var(--border);border-radius:15px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:13px}
+.gr-ico{font-size:42px;flex-shrink:0}
+.gr-name{font-family:'Abril Fatface';font-size:16px;color:var(--cream);letter-spacing:0.3px}
+.gr-range{font-size:11px;font-weight:700;color:var(--gold);margin-top:2px}
+.gr-why{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5;font-weight:600}
+.gr-price{font-size:14px;font-weight:900;color:var(--gold);margin-top:4px}
+.rb-note{background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.2);border-radius:12px;padding:12px 15px;font-size:12px;color:var(--muted);font-style:italic;line-height:1.65;font-weight:600;margin-bottom:14px;text-align:center}
+
+.act-row{display:flex;gap:9px;margin-bottom:12px}
+.act-btn{flex:1;padding:14px;border-radius:14px;border:none;cursor:pointer;font-family:'Nunito';font-size:13px;font-weight:800;transition:all 0.2s}
+.act-p{background:linear-gradient(135deg,var(--purple),#2d0060);color:#fff;box-shadow:0 4px 16px rgba(74,20,140,0.4)}
+.act-p:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(74,20,140,0.5)}
+.act-s{background:rgba(245,166,35,0.1);color:var(--gold);border:1px solid rgba(245,166,35,0.3)}
+.rebuild{width:100%;padding:13px;border-radius:13px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'Nunito';font-size:13px;font-weight:700;cursor:pointer;margin-bottom:14px;transition:all 0.2s}
+.rebuild:hover{border-color:var(--gold);color:var(--gold)}
+
+.coup-box{background:linear-gradient(135deg,#180060,#2d0060);border:2px solid var(--gold);border-radius:22px;padding:28px;text-align:center;position:relative;overflow:hidden}
+.coup-stars{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(245,166,35,0.15) 1px,transparent 1px);background-size:20px 20px}
+.coup-ico{font-size:40px;margin-bottom:10px;display:block;position:relative;z-index:2}
+.coup-title{font-family:'Abril Fatface';font-size:22px;color:var(--gold);margin-bottom:6px;position:relative;z-index:2;letter-spacing:0.5px}
+.coup-sub{font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.65;position:relative;z-index:2}
+.coup-code{background:rgba(245,166,35,0.1);border:2px dashed var(--gold);border-radius:12px;padding:14px;font-family:monospace;font-size:24px;color:var(--gold);letter-spacing:6px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px;position:relative;z-index:2;transition:all 0.2s}
+.coup-code:hover{background:rgba(245,166,35,0.18)}
+.coup-note{font-size:11px;color:rgba(255,255,255,0.2);position:relative;z-index:2}
+</style>
+</head>
+<body>
+
+<!-- Snow -->
+<div class="snow" id="snow"></div>
+
+<header>
+  <div>
+    <div class="logo">Cadbury</div>
+    <div class="logo-tag">Kuch Meetha Ho Jaye</div>
+  </div>
+  <div class="hbadge">🎄 Christmas · 25 Dec</div>
+</header>
+
+<div class="hero">
+  <div class="hero-stars"></div>
+  <div class="hero-tag">Christmas · 25 December 2025</div>
+  <span class="hero-choc">🎁</span>
+  <h1>FIND THE PERFECT<br><em>CHOCOLATE GIFT</em></h1>
+  <p class="hero-p">Every person in your life deserves a chocolate gift that actually feels like them. Answer 4 questions and Cadbury will match you to the most perfect gift for the people you love.</p>
+</div>
+
+<div class="prog-wrap">
+  <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+  <div class="prog-dots" id="progDots"></div>
+</div>
+
+<div class="flow" id="flow">
+  <div class="qc active" id="q0">
+    <div class="qnum">Question 1 of 4</div>
+    <span class="qico">🤔</span>
+    <div class="qt">Who are you gifting this Christmas?</div>
+    <div class="qsub">The right chocolate gift starts with knowing who is receiving it.</div>
+    <div class="opts" id="o0"></div>
+  </div>
+  <div class="qc" id="q1">
+    <div class="qnum">Question 2 of 4</div>
+    <span class="qico">💝</span>
+    <div class="qt">What's their relationship with sweetness?</div>
+    <div class="qsub">Their chocolate personality reveals the perfect gift.</div>
+    <div class="opts" id="o1"></div>
+  </div>
+  <div class="qc" id="q2">
+    <div class="qnum">Question 3 of 4</div>
+    <span class="qico">🎄</span>
+    <div class="qt">What kind of Christmas person are they?</div>
+    <div class="qsub">Their Christmas personality is the key to the perfect gift.</div>
+    <div class="opts" id="o2"></div>
+  </div>
+  <div class="qc" id="q3">
+    <div class="qnum">Question 4 of 4</div>
+    <span class="qico">💰</span>
+    <div class="qt">What's your gifting budget for this person?</div>
+    <div class="qsub">Cadbury has something magical for every budget.</div>
+    <div class="opts" id="o3"></div>
+  </div>
+</div>
+
+<div class="result" id="result">
+  <div class="result-banner">
+    <div class="rb-top">
+      <span class="rb-ico" id="rIco">🍫</span>
+      <div class="rb-tag">Their Chocolate Gift Personality</div>
+      <div class="rb-name" id="rName">—</div>
+      <div class="rb-desc" id="rDesc">—</div>
+    </div>
+    <div class="rb-body">
+      <div class="rb-gift-lbl">🎁 Perfect Cadbury Gifts For Them</div>
+      <div id="giftsList"></div>
+      <div class="rb-note" id="rNote">—</div>
+    </div>
+  </div>
+  <div class="act-row">
+    <button class="act-btn act-p" onclick="shopGift()">🍫 Shop on Cadbury</button>
+    <button class="act-btn act-s" onclick="shareGift()">🎄 Share Wish</button>
+  </div>
+  <button class="rebuild" onclick="location.reload()">↩ Find a gift for someone else</button>
+  <div class="coup-box">
+    <div class="coup-stars"></div>
+    <span class="coup-ico">🎄</span>
+    <div class="coup-title">Christmas Sweet Deal</div>
+    <div class="coup-sub">20% off on all Cadbury gifting collections<br>+ free Christmas gift wrapping on orders above ₹499</div>
+    <div class="coup-code" id="cCode" onclick="cc()">XMAS20</div>
+    <div class="coup-note">Valid 20–31 Dec 2025 · Cadbury website & partnered stores · Tap to copy</div>
+  </div>
+</div>
+
+<script>
+// Snow effect
+const snowCont = document.getElementById('snow');
+const flakes = ['❄','❅','❆','*','·'];
+for(let i=0;i<18;i++){
+  const f=document.createElement('div');f.className='flake';
+  f.textContent=flakes[Math.floor(Math.random()*flakes.length)];
+  f.style.left=Math.random()*100+'%';
+  f.style.animationDuration=(6+Math.random()*10)+'s';
+  f.style.animationDelay=Math.random()*8+'s';
+  f.style.fontSize=(10+Math.random()*12)+'px';
+  snowCont.appendChild(f);
+}
+
+// Progress dots
+const pd = document.getElementById('progDots');
+for(let i=0;i<4;i++){const d=document.createElement('div');d.className='pd';d.id='dot'+i;pd.appendChild(d);}
+document.getElementById('dot0').classList.add('active');
+
+const QS = [
+  {opts:[
+    {ico:'👴',lbl:'Parents / Grandparents', sub:'The ones who gave you everything',   tag:'elder'},
+    {ico:'💑',lbl:'Partner / Spouse',        sub:'The person who has your heart',       tag:'lover'},
+    {ico:'👫',lbl:'Best Friend',              sub:'Your chosen family',                  tag:'bestie'},
+    {ico:'👧',lbl:'Child / Niece / Nephew',  sub:'The little one who lights up the room',tag:'child'},
+  ]},
+  {opts:[
+    {ico:'🍫',lbl:'Pure Chocolate Devotee', sub:'Dark, rich, no compromises',        tag:'pure'},
+    {ico:'🍬',lbl:'Sweet Tooth Supreme',    sub:'The sweeter the better, always',    tag:'sweet'},
+    {ico:'🌰',lbl:'Nutty & Interesting',    sub:'Texture, crunch, layers of flavour', tag:'nutty'},
+    {ico:'🍰',lbl:'Chocolate as Luxury',    sub:'Gifting is an occasion, not a snack', tag:'luxury'},
+  ]},
+  {opts:[
+    {ico:'🎅',lbl:'Traditional & Warm',     sub:'Carols, family, midnight mass',     tag:'trad'},
+    {ico:'🥂',lbl:'Festive & Celebratory',  sub:'Parties, tinsel, champagne vibes',  tag:'party'},
+    {ico:'🏠',lbl:'Cosy & Homebody',        sub:'Hot cocoa, blankets, movies',       tag:'cosy'},
+    {ico:'🌟',lbl:'Generous Gift-Giver',    sub:'Always the one with the best gifts', tag:'giver'},
+  ]},
+  {opts:[
+    {ico:'💸',lbl:'Under ₹300',     sub:'Thoughtful & sweet within budget', tag:'low'},
+    {ico:'💰',lbl:'₹300 – ₹700',   sub:'The generous middle ground',       tag:'mid'},
+    {ico:'🤑',lbl:'₹700 – ₹1,500', sub:'Premium gifting territory',        tag:'high'},
+    {ico:'💎',lbl:'₹1,500+',        sub:'No limit — they deserve it all',   tag:'premium'},
+  ]},
+];
+
+const RESULTS = {
+  elder: {ico:'🎁',name:'The Timeless Gift',desc:'They have lived rich lives and appreciate things made with love. For them, a gift is a gesture — it is the thought wrapped in chocolate.',
+    gifts:[
+      {ico:'🍫',name:'Cadbury Celebrations Premium Box',range:'Milk Chocolate',why:'An assortment of India\'s most-loved Cadbury classics — Dairy Milk, 5 Star, Perk — beautifully boxed for a classic gifting moment.',price:'₹450 – ₹850'},
+      {ico:'🎀',name:'Cadbury Dairy Milk Silk Gifting Hamper',range:'Silk Collection',why:'Silk is a step up — smoother, richer, more special. The hamper format tells them this gift was chosen with care.',price:'₹599 – ₹999'},
+    ],note:'"For elders, the ritual of giving matters as much as the gift. Wrap it beautifully. Watch their eyes light up." 🎄'},
+  lover: {ico:'❤️',name:'The Romance Bar',desc:'Chocolate and love have been the same thing for centuries. This Christmas, the right Cadbury gift says everything words cannot quite manage.',
+    gifts:[
+      {ico:'🍫',name:'Cadbury Dairy Milk Silk — Heart Pop Up',range:'Silk Romance',why:'Opens to reveal a heart. Literally. The one Cadbury gift designed specifically to make someone fall a little more in love.',price:'₹299 – ₹499'},
+      {ico:'🎀',name:'Cadbury Silk Personalised Gift Box',range:'Silk Special Edition',why:'Add their name or a message. Because love has a name and it tastes like Silk.',price:'₹699 – ₹1,299'},
+    ],note:'"Chocolate is love in a wrapper. Give Silk, give a memory, give them a reason to smile on Christmas morning." ❤️'},
+  bestie:{ico:'🤝',name:'The Fun-Size Fest',desc:'Best friends do not need grand gestures — they need the gift that makes them burst out laughing or immediately reach for a piece. Something fun, generous, and totally them.',
+    gifts:[
+      {ico:'🍫',name:'Cadbury Chocobakes Gift Box',range:'Biscuits & Chocolate',why:'Chocobakes are the friend snack — shareable, impossible to eat just one, and perfect for a movie night.',price:'₹250 – ₹450'},
+      {ico:'🎁',name:'Cadbury Party Mix Hamper',range:'Assorted Collection',why:'A massive mix of Perk, 5 Star, Gems, Éclairs, Bytes — the gift that basically pays for a full friends hangout.',price:'₹499 – ₹799'},
+    ],note:'"The best Christmas gift for a best friend is the one they immediately open and share — with you." 🤝'},
+  child: {ico:'🌟',name:'The Magic Maker',desc:'Christmas is pure magic when you are a child — and the right chocolate gift makes it even more magical. Go big. Go colourful. Go Cadbury.',
+    gifts:[
+      {ico:'🌈',name:'Cadbury Gems Rainbow Jar',range:'Gems Collection',why:'A full jar of multicoloured Gems is the most visually exciting Cadbury product ever — children lose their minds for it.',price:'₹199 – ₹350'},
+      {ico:'🎄',name:'Cadbury Christmas Chocolate Stocking Set',range:'Seasonal Special',why:'The Christmas stocking filled with miniature Cadbury treats — designed for the exact magic of Christmas morning unwrapping.',price:'₹399 – ₹699'},
+    ],note:'"The chocolate gift for a child is not about the taste — it is about the moment of discovery. Make it colourful, make it big." 🌟'},
+};
+
+let answers = Array(4).fill(null);
+
+QS.forEach((q, qi) => {
+  const g = document.getElementById('o' + qi);
+  q.opts.forEach((o, oi) => {
+    const el = document.createElement('div'); el.className = 'opt';
+    el.innerHTML = `<span class="opt-ico">${o.ico}</span><div class="opt-lbl">${o.lbl}</div><div class="opt-sub">${o.sub}</div>`;
+    el.onclick = () => {
+      if (answers[qi]) return;
+      g.querySelectorAll('.opt').forEach(x => x.classList.remove('sel'));
+      el.classList.add('sel'); answers[qi] = o;
+      // update progress
+      const filled = answers.filter(Boolean).length;
+      document.getElementById('progFill').style.width = (filled / 4 * 100) + '%';
+      ['dot0','dot1','dot2','dot3'].forEach((id,i) => {
+        const d = document.getElementById(id); d.classList.remove('active','done');
+        if(i < filled) d.classList.add('done');
+        else if(i === filled) d.classList.add('active');
+      });
+      setTimeout(() => {
+        if (qi < 3) {
+          document.getElementById('q'+qi).classList.remove('active');
+          document.getElementById('q'+(qi+1)).classList.add('active');
+          window.scrollTo({top:0,behavior:'smooth'});
+        } else showResult();
+      }, 380);
+    };
+    g.appendChild(el);
+  });
+});
+
+function showResult() {
+  document.getElementById('flow').style.display = 'none';
+  document.getElementById('progFill').style.width = '100%';
+  const res = document.getElementById('result'); res.classList.add('show');
+  const tag = answers[0]?.tag || 'bestie';
+  const r = RESULTS[tag];
+  document.getElementById('rIco').textContent = r.ico;
+  document.getElementById('rName').textContent = r.name;
+  document.getElementById('rDesc').textContent = r.desc;
+  document.getElementById('giftsList').innerHTML = r.gifts.map(g =>
+    `<div class="gift-row"><div class="gr-ico">${g.ico}</div><div><div class="gr-name">${g.name}</div><div class="gr-range">${g.range}</div><div class="gr-why">${g.why}</div><div class="gr-price">${g.price}</div></div></div>`
+  ).join('');
+  document.getElementById('rNote').textContent = r.note;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function cc() { const el=document.getElementById('cCode'); navigator.clipboard.writeText('XMAS20').catch(()=>{}); const o=el.textContent; el.textContent='✓ Copied!'; setTimeout(()=>el.textContent=o,2000); }
+function shopGift() { const t=answers[0]?.tag||'bestie'; const r=RESULTS[t]; alert('🍫 Opening Cadbury Gift Shop!\n\nPerfect gift: '+r.gifts[0].name+'\n\n🏷️ Apply XMAS20 for 20% off + free wrapping!\n\nMerry Christmas! 🎄'); }
+function shareGift() { const t=answers[0]?.tag||'bestie'; const r=RESULTS[t]; alert('🎄 "My perfect Cadbury Christmas gift pick: '+r.gifts[0].name+'!\n\nFind yours at Cadbury.in 🍫\nUse XMAS20 for 20% off!\n#Christmas #Cadbury #KuchMeethaHoJaye"'); }
+</script>
+</body>
+</html>

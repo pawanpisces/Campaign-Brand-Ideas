@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World AIDS Day — Durex · Know More, Fear Less</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0d0000;--s1:#160404;--s2:#1e0606;--border:#300a0a;--red:#e01020;--bright:#ff3040;--pale:#ff9090;--ribbon:#e01020;--text:#f8eaea;--muted:rgba(248,234,234,0.42)}
+body{background:var(--bg);font-family:'Instrument Sans',sans-serif;color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* ribbon header */
+header{background:var(--red);padding:13px 36px;display:flex;align-items:center;justify-content:space-between;position:relative}
+header::after{content:'';position:absolute;bottom:-8px;left:0;right:0;height:8px;background:linear-gradient(0deg,transparent,rgba(224,16,32,0.3))}
+.logo{font-family:'Syne';font-size:20px;font-weight:800;color:#fff;letter-spacing:1px}
+.logo-tag{font-size:10px;font-weight:500;color:rgba(255,255,255,0.6);display:block;letter-spacing:2px;text-transform:uppercase}
+.hbadge{background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.35);color:#fff;font-size:11px;font-weight:600;padding:6px 14px;border-radius:999px}
+
+/* HERO */
+.hero{background:linear-gradient(160deg,var(--bg),var(--s1),var(--s2));padding:52px 24px 40px;text-align:center;position:relative;overflow:hidden}
+.hero-ribbon{position:absolute;top:20px;left:50%;transform:translateX(-50%);font-size:80px;opacity:0.06;line-height:1;pointer-events:none;animation:ribbonPulse 4s ease-in-out infinite}
+@keyframes ribbonPulse{0%,100%{opacity:0.05;transform:translateX(-50%) scale(0.96)}50%{opacity:0.1;transform:translateX(-50%) scale(1.02)}}
+.hero-date{position:relative;z-index:2;font-size:10px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:var(--pale);margin-bottom:14px}
+.hero-ribbon-icon{font-size:52px;display:block;margin-bottom:14px;position:relative;z-index:2;filter:drop-shadow(0 0 20px rgba(224,16,32,0.6));animation:glowPulse 3s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{filter:drop-shadow(0 0 16px rgba(224,16,32,0.5))}50%{filter:drop-shadow(0 0 36px rgba(255,48,64,0.9))}}
+.hero h1{position:relative;z-index:2;font-family:'Syne';font-size:clamp(32px,6vw,60px);line-height:1;margin-bottom:14px;font-weight:800;letter-spacing:-1px}
+.hero h1 em{color:var(--bright);font-style:normal;display:block}
+.hero-p{position:relative;z-index:2;font-size:14px;color:var(--muted);max-width:420px;margin:0 auto;line-height:1.82;font-weight:400}
+
+/* STATS ROW */
+.stats-row{display:flex;gap:0;max-width:520px;margin:28px auto 0;padding:0 20px}
+.stat{flex:1;text-align:center;padding:16px 8px;background:var(--s1);border:1px solid var(--border);position:relative}
+.stat:first-child{border-radius:14px 0 0 14px}
+.stat:last-child{border-radius:0 14px 14px 0}
+.stat+.stat{border-left:none}
+.stat-num{font-family:'Syne';font-size:22px;font-weight:800;color:var(--bright);display:block}
+.stat-lbl{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.4}
+
+/* QUIZ */
+.quiz-section{max-width:520px;margin:28px auto 0;padding:0 20px}
+.quiz-intro{background:var(--s1);border:1px solid var(--border);border-radius:18px;padding:20px 22px;margin-bottom:14px;text-align:center}
+.qi-head{font-family:'Syne';font-size:15px;font-weight:800;color:var(--bright);margin-bottom:6px}
+.qi-sub{font-size:12px;color:var(--muted);line-height:1.65}
+
+.q-card{background:var(--s1);border:1px solid var(--border);border-radius:20px;padding:26px 22px;margin-bottom:14px;display:none}
+.q-card.active{display:block;animation:qSlide 0.4s cubic-bezier(0.34,1.1,0.64,1)}
+@keyframes qSlide{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.qc-meta{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.qc-num{font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--pale)}
+.qc-prog{flex:1;height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.qc-prog-fill{height:100%;background:var(--red);border-radius:2px;transition:width 0.5s ease}
+.q-text{font-family:'Syne';font-size:18px;font-weight:700;color:var(--text);line-height:1.35;margin-bottom:18px}
+.q-ribbon{font-size:32px;display:block;text-align:center;margin-bottom:14px}
+.q-opts{display:flex;flex-direction:column;gap:8px}
+.q-opt{background:rgba(248,234,234,0.03);border:1.5px solid var(--border);border-radius:13px;padding:14px 16px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:12px}
+.q-opt:hover{border-color:rgba(224,16,32,0.4);transform:translateX(4px)}
+.q-opt.correct{border-color:#22c55e;background:rgba(34,197,94,0.08);animation:correctFlash 0.4s ease}
+.q-opt.wrong{border-color:var(--red);background:rgba(224,16,32,0.08);animation:wrongShake 0.3s ease}
+.q-opt.reveal-correct{border-color:#22c55e;background:rgba(34,197,94,0.06)}
+@keyframes correctFlash{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
+@keyframes wrongShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.q-opt-letter{width:26px;height:26px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--muted);flex-shrink:0;transition:all 0.2s}
+.q-opt.correct .q-opt-letter{background:#22c55e;color:#fff}
+.q-opt.wrong .q-opt-letter{background:var(--red);color:#fff}
+.q-opt.reveal-correct .q-opt-letter{background:#22c55e;color:#fff}
+.q-opt-text{font-size:13px;color:var(--text);line-height:1.4}
+.q-feedback{margin-top:14px;padding:14px 16px;border-radius:12px;font-size:13px;line-height:1.65;display:none}
+.q-feedback.correct{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);color:#86efac}
+.q-feedback.wrong{background:rgba(224,16,32,0.08);border:1px solid rgba(224,16,32,0.3);color:var(--pale)}
+.q-next{margin-top:14px;width:100%;padding:13px;border-radius:12px;border:none;cursor:pointer;font-family:'Instrument Sans';font-size:13px;font-weight:600;background:var(--red);color:#fff;display:none;transition:all 0.2s}
+.q-next:hover{background:var(--bright)}
+
+/* RESULT */
+.result-section{display:none;max-width:520px;margin:0 auto;padding:0 20px 100px}
+.result-section.show{display:block;animation:qSlide 0.5s ease}
+.result-hero{background:linear-gradient(160deg,var(--s2),var(--s1));border:1px solid rgba(224,16,32,0.3);border-radius:22px;padding:30px 24px;text-align:center;margin-bottom:14px;position:relative;overflow:hidden}
+.rh-shimmer{position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(224,16,32,0.06),transparent);animation:shim 3s ease-in-out infinite;pointer-events:none}
+@keyframes shim{0%{left:-100%}100%{left:200%}}
+.rh-ico{font-size:52px;display:block;margin-bottom:12px;position:relative;z-index:2;animation:glowPulse 3s ease-in-out infinite}
+.rh-score-lbl{font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--pale);margin-bottom:8px;position:relative;z-index:2}
+.rh-score{font-family:'Syne';font-size:58px;font-weight:800;color:var(--bright);line-height:1;position:relative;z-index:2}
+.rh-score-sub{font-size:13px;color:var(--muted);margin-bottom:12px;position:relative;z-index:2}
+.rh-level{font-family:'Syne';font-size:22px;font-weight:800;color:var(--text);margin-bottom:8px;position:relative;z-index:2}
+.rh-msg{font-size:13px;color:var(--muted);line-height:1.78;max-width:360px;margin:0 auto;position:relative;z-index:2}
+
+/* FACT CARDS */
+.facts-wrap{background:var(--s1);border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-bottom:14px}
+.facts-head{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.fh-ico{font-size:18px}
+.fh-title{font-family:'Syne';font-size:15px;font-weight:800;color:var(--bright)}
+.fact-row{padding:14px 20px;border-bottom:1px solid rgba(48,10,10,0.6);display:flex;gap:12px}
+.fact-row:last-child{border:none}
+.fr-ico{font-size:15px;flex-shrink:0;margin-top:2px}
+.fr-body{flex:1}
+.fr-q{font-size:11px;font-weight:600;letter-spacing:1px;color:var(--pale);text-transform:uppercase;margin-bottom:3px}
+.fr-fact{font-size:12px;color:rgba(248,234,234,0.58);line-height:1.65}
+.fr-fact strong{color:var(--pale)}
+
+/* PLEDGE */
+.pledge-card{background:linear-gradient(135deg,var(--s2),var(--s1));border:1.5px solid var(--bright);border-radius:22px;padding:28px 24px;text-align:center;margin-bottom:14px;position:relative;overflow:hidden}
+.pc-glow{position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:200px;height:60px;background:radial-gradient(ellipse,rgba(224,16,32,0.2),transparent);pointer-events:none}
+.pc-ico{font-size:38px;display:block;margin-bottom:10px;position:relative;z-index:2}
+.pc-title{font-family:'Syne';font-size:20px;font-weight:800;color:var(--bright);margin-bottom:8px;position:relative;z-index:2}
+.pc-pledge{font-size:13px;color:var(--muted);line-height:1.78;margin-bottom:20px;position:relative;z-index:2}
+.pledge-items{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;position:relative;z-index:2}
+.pi{background:rgba(224,16,32,0.08);border:1px solid rgba(224,16,32,0.2);border-radius:11px;padding:12px 16px;display:flex;align-items:center;gap:10px;text-align:left}
+.pi-ico{font-size:16px;flex-shrink:0}
+.pi-txt{font-size:12px;color:rgba(248,234,234,0.7);line-height:1.5}
+.pi-txt strong{color:var(--pale)}
+.pledge-btn{width:100%;padding:14px;border-radius:13px;border:none;cursor:pointer;font-family:'Syne';font-size:16px;font-weight:800;background:var(--red);color:#fff;position:relative;z-index:2;transition:all 0.2s;letter-spacing:0.5px}
+.pledge-btn:hover{background:var(--bright);transform:scale(1.02)}
+
+.retry-btn{width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'Instrument Sans';font-size:13px;cursor:pointer;margin-bottom:14px;transition:all 0.2s}
+.retry-btn:hover{border-color:var(--red);color:var(--pale)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">durex <span class="logo-tag">Real Talk · Real Protection</span></div>
+  <div class="hbadge">🎗️ World AIDS Day · 1 Dec</div>
+</header>
+
+<div class="hero">
+  <div class="hero-ribbon">🎗️</div>
+  <div class="hero-date">World AIDS Day · 1 December 2025</div>
+  <span class="hero-ribbon-icon">🎗️</span>
+  <h1>KNOW MORE.<br><em>FEAR LESS.</em></h1>
+  <p class="hero-p">38 million people live with HIV worldwide. Most myths about HIV are completely false — and those myths cause more harm than the virus itself. Take our myth-buster quiz today.</p>
+</div>
+
+<div class="stats-row">
+  <div class="stat"><span class="stat-num">39M</span><div class="stat-lbl">people living with HIV globally</div></div>
+  <div class="stat"><span class="stat-num">95%</span><div class="stat-lbl">can be undetectable with treatment</div></div>
+  <div class="stat"><span class="stat-num">0%</span><div class="stat-lbl">transmission risk when undetectable</div></div>
+</div>
+
+<div class="quiz-section" id="quizSection">
+  <div class="quiz-intro">
+    <div class="qi-head">🎗️ HIV Myth Buster Quiz</div>
+    <div class="qi-sub">5 questions. Test what you think you know — then learn the truth that could change how you see and support people living with HIV.</div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="q-card active" id="q0">
+    <div class="qc-meta"><span class="qc-num">1 / 5</span><div class="qc-prog"><div class="qc-prog-fill" style="width:20%"></div></div></div>
+    <span class="q-ribbon">🤔</span>
+    <div class="q-text">Can you get HIV from casual contact — sharing food, hugging, or shaking hands?</div>
+    <div class="q-opts" id="opts0"></div>
+    <div class="q-feedback" id="fb0"></div>
+    <button class="q-next" id="next0" onclick="nextQ(1)">Next Question →</button>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card" id="q1">
+    <div class="qc-meta"><span class="qc-num">2 / 5</span><div class="qc-prog"><div class="qc-prog-fill" style="width:40%"></div></div></div>
+    <span class="q-ribbon">💊</span>
+    <div class="q-text">With modern antiretroviral treatment, someone living with HIV can have a normal life expectancy.</div>
+    <div class="q-opts" id="opts1"></div>
+    <div class="q-feedback" id="fb1"></div>
+    <button class="q-next" id="next1" onclick="nextQ(2)">Next Question →</button>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card" id="q2">
+    <div class="qc-meta"><span class="qc-num">3 / 5</span><div class="qc-prog"><div class="qc-prog-fill" style="width:60%"></div></div></div>
+    <span class="q-ribbon">🔬</span>
+    <div class="q-text">If someone is HIV-positive but has an "undetectable" viral load, can they transmit the virus to a partner?</div>
+    <div class="q-opts" id="opts2"></div>
+    <div class="q-feedback" id="fb2"></div>
+    <button class="q-next" id="next2" onclick="nextQ(3)">Next Question →</button>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card" id="q3">
+    <div class="qc-meta"><span class="qc-num">4 / 5</span><div class="qc-prog"><div class="qc-prog-fill" style="width:80%"></div></div></div>
+    <span class="q-ribbon">🛡️</span>
+    <div class="q-text">Using a condom correctly every time is one of the most effective ways to prevent HIV transmission.</div>
+    <div class="q-opts" id="opts3"></div>
+    <div class="q-feedback" id="fb3"></div>
+    <button class="q-next" id="next3" onclick="nextQ(4)">Next Question →</button>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card" id="q4">
+    <div class="qc-meta"><span class="qc-num">5 / 5</span><div class="qc-prog"><div class="qc-prog-fill" style="width:100%"></div></div></div>
+    <span class="q-ribbon">🌍</span>
+    <div class="q-text">HIV only affects certain types of people — it is a disease of specific communities or lifestyles.</div>
+    <div class="q-opts" id="opts4"></div>
+    <div class="q-feedback" id="fb4"></div>
+    <button class="q-next" id="next4" onclick="showResult()">See My Results →</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="result-section" id="resultSection">
+  <div class="result-hero">
+    <div class="rh-shimmer"></div>
+    <span class="rh-ico">🎗️</span>
+    <div class="rh-score-lbl">Your HIV Awareness Score</div>
+    <div class="rh-score" id="rhScore">0</div>
+    <div class="rh-score-sub">out of 5 correct</div>
+    <div class="rh-level" id="rhLevel">—</div>
+    <div class="rh-msg" id="rhMsg">—</div>
+  </div>
+
+  <div class="facts-wrap">
+    <div class="facts-head"><span class="fh-ico">🎗️</span><div class="fh-title">Key Facts to Remember & Share</div></div>
+    <div class="fact-row"><span class="fr-ico">🤝</span><div class="fr-body"><div class="fr-q">Casual contact</div><div class="fr-fact">HIV <strong>cannot be transmitted</strong> through hugging, handshakes, shared meals, coughs, sneezes, or toilet seats. Only specific bodily fluids — blood, semen, vaginal fluids, breast milk — can carry the virus.</div></div></div>
+    <div class="fact-row"><span class="fr-ico">💊</span><div class="fr-body"><div class="fr-q">Modern treatment</div><div class="fr-fact">With antiretroviral therapy (ART), people with HIV can now live as long as HIV-negative people. <strong>HIV is a manageable chronic condition</strong> — not a death sentence.</div></div></div>
+    <div class="fact-row"><span class="fr-ico">🔬</span><div class="fr-body"><div class="fr-q">Undetectable = Untransmittable</div><div class="fr-fact">When someone on treatment reaches an <strong>undetectable viral load (U=U)</strong>, they cannot transmit HIV to sexual partners. This is scientifically proven.</div></div></div>
+    <div class="fact-row"><span class="fr-ico">🛡️</span><div class="fr-body"><div class="fr-q">Condom protection</div><div class="fr-fact"><strong>Correct and consistent condom use reduces HIV transmission risk by over 90%.</strong> Condoms also protect against other STIs simultaneously.</div></div></div>
+    <div class="fact-row"><span class="fr-ico">🌍</span><div class="fr-body"><div class="fr-q">HIV affects everyone</div><div class="fr-fact">HIV does not discriminate. It affects people of all genders, orientations, ages, and backgrounds worldwide. <strong>Stigma — not the virus — is the biggest barrier</strong> to testing and treatment.</div></div></div>
+  </div>
+
+  <div class="pledge-card">
+    <div class="pc-glow"></div>
+    <span class="pc-ico">🎗️</span>
+    <div class="pc-title">Take the Red Ribbon Pledge</div>
+    <div class="pc-pledge">This World AIDS Day, pledge to fight the real enemy — stigma and silence.</div>
+    <div class="pledge-items">
+      <div class="pi"><span class="pi-ico">💬</span><div class="pi-txt">I will <strong>speak without stigma</strong> about HIV and people living with it</div></div>
+      <div class="pi"><span class="pi-ico">🔬</span><div class="pi-txt">I will <strong>get tested</strong> — knowing your status is an act of courage and love</div></div>
+      <div class="pi"><span class="pi-ico">🛡️</span><div class="pi-txt">I will <strong>protect myself and others</strong> — because prevention is care</div></div>
+      <div class="pi"><span class="pi-ico">🤝</span><div class="pi-txt">I will <strong>stand with</strong> people living with HIV — without judgment, without fear</div></div>
+    </div>
+    <button class="pledge-btn" onclick="takePledge()">🎗️ I Take This Pledge</button>
+  </div>
+
+  <button class="retry-btn" onclick="location.reload()">↩ Retake the quiz</button>
+</div>
+
+<script>
+const QUESTIONS = [
+  {correct:1, opts:['Yes — HIV spreads easily through casual contact','No — HIV cannot spread through casual contact','Only if one person has an open wound','Depends on how long the contact lasts'],
+   feedback:{correct:'Correct! HIV is <strong>not spread</strong> through hugging, sharing food, handshakes, sneezes, or toilet seats. Only specific bodily fluids transmit the virus.',wrong:'Actually — HIV <strong>cannot</strong> spread through casual contact. You cannot get HIV from hugging, sharing food, or shaking hands with someone who is HIV-positive.'}},
+  {correct:0, opts:['True — with treatment, normal life expectancy is achievable','False — HIV significantly shortens life regardless of treatment','Only in wealthy countries with expensive drugs','Only if diagnosed before age 30'],
+   feedback:{correct:'Correct! Modern antiretroviral therapy (ART) is so effective that <strong>people with HIV now have near-normal life expectancy</strong>. HIV is a manageable chronic condition, like diabetes.',wrong:'Actually this is <strong>True</strong>. With modern ART treatment, people living with HIV can now have a normal life expectancy. HIV is no longer a terminal illness.'}},
+  {correct:1, opts:['Yes — they can still transmit at any time','No — Undetectable = Untransmittable (U=U)','Only with certain types of contact','Only during the first year of treatment'],
+   feedback:{correct:'Correct! This is the powerful <strong>U=U fact</strong>: When someone on treatment achieves an undetectable viral load, they <strong>cannot transmit HIV</strong> to sexual partners. Scientifically proven.',wrong:'The answer is <strong>No — U=U</strong>. Undetectable = Untransmittable. When someone on HIV treatment achieves an undetectable viral load, they cannot pass the virus to partners. This is proven science.'}},
+  {correct:0, opts:['True — condoms are highly effective against HIV','False — condoms provide no protection against HIV','Only female condoms work, not male condoms','Only if used with medication'],
+   feedback:{correct:'Correct! <strong>Correct and consistent condom use reduces HIV transmission risk by over 90%</strong>. Durex condoms, used properly every time, are one of the most accessible and effective protection tools available.',wrong:'Actually <strong>True</strong> — correct and consistent condom use is one of the most effective HIV prevention tools available, reducing transmission risk by over 90%.'}},
+  {correct:1, opts:['True — HIV mainly affects specific groups','False — HIV can affect anyone, regardless of who they are','Only true in developing countries','True, but the groups change by region'],
+   feedback:{correct:'Correct! <strong>HIV affects people of all genders, orientations, ages, and backgrounds</strong>. The myth that HIV only affects certain communities has caused devastating harm by keeping people from getting tested.',wrong:'This is <strong>False</strong>. HIV does not discriminate — it affects people of all genders, orientations, ages, and backgrounds worldwide. This dangerous myth prevents people from getting tested and seeking help.'}},
+];
+
+let score = 0;
+let answered = Array(5).fill(false);
+let curQ = 0;
+
+// Build option buttons
+QUESTIONS.forEach((q, qi) => {
+  const container = document.getElementById('opts' + qi);
+  const letters = ['A','B','C','D'];
+  q.opts.forEach((opt, oi) => {
+    const el = document.createElement('div'); el.className = 'q-opt';
+    el.innerHTML = `<div class="q-opt-letter">${letters[oi]}</div><div class="q-opt-text">${opt}</div>`;
+    el.onclick = () => answerQ(qi, oi);
+    container.appendChild(el);
+  });
+});
+
+function answerQ(qi, chosen) {
+  if (answered[qi]) return;
+  answered[qi] = true;
+  const q = QUESTIONS[qi];
+  const opts = document.getElementById('opts' + qi).querySelectorAll('.q-opt');
+  const fb = document.getElementById('fb' + qi);
+  const isCorrect = chosen === q.correct;
+  if (isCorrect) score++;
+
+  opts.forEach((o, i) => {
+    o.style.pointerEvents = 'none';
+    if (i === q.correct) o.classList.add('reveal-correct');
+    if (i === chosen && !isCorrect) o.classList.add('wrong');
+    if (i === chosen && isCorrect) o.classList.add('correct');
+  });
+
+  fb.className = 'q-feedback ' + (isCorrect ? 'correct' : 'wrong');
+  fb.innerHTML = (isCorrect ? '✅ ' : '❌ ') + q.feedback[isCorrect ? 'correct' : 'wrong'];
+  fb.style.display = 'block';
+  document.getElementById('next' + qi).style.display = 'block';
+}
+
+function nextQ(n) {
+  document.getElementById('q' + (n-1)).classList.remove('active');
+  curQ = n;
+  document.getElementById('q' + n).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showResult() {
+  document.getElementById('quizSection').style.display = 'none';
+  const res = document.getElementById('resultSection'); res.classList.add('show');
+  document.getElementById('rhScore').textContent = score;
+  const levels = [
+    {min:0,max:1,l:'Awareness Needed 🎗️',m:'There are some important facts about HIV that could change how you see and support people. Read through the key facts below — this knowledge could save lives, including your own.'},
+    {min:2,max:3,l:'Growing Awareness 🎗️',m:'You have some knowledge about HIV — now sharpen it. The facts below will help you see through the myths and become someone who stands up against stigma.'},
+    {min:4,max:4,l:'HIV Champion 🎗️',m:'Strong awareness! You understand most of the truth about HIV. Share what you know — your knowledge can fight the stigma that keeps people from getting tested and seeking care.'},
+    {min:5,max:5,l:'HIV Awareness Hero 🎗️',m:'Perfect score — you know the truth about HIV and have the power to change minds. Share this quiz. Your voice matters in ending AIDS-related stigma.'},
+  ];
+  const lv = levels.find(l => score >= l.min && score <= l.max) || levels[0];
+  document.getElementById('rhLevel').textContent = lv.l;
+  document.getElementById('rhMsg').textContent = lv.m;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function takePledge() {
+  const btn = document.querySelector('.pledge-btn');
+  btn.textContent = '✅ Pledge Taken — Thank You!';
+  btn.style.background = '#22c55e';
+  btn.style.pointerEvents = 'none';
+  setTimeout(() => alert('🎗️ Thank you for taking the Red Ribbon Pledge!\n\nShare this quiz with your friends — every person who learns the truth helps end HIV stigma.\n\n#WorldAIDSDay #KnowMoreFearLess #Durex'), 300);
+}
+</script>
+</body>
+</html>

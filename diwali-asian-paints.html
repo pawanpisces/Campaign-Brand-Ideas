@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diwali — Asian Paints · Colour Palette Finder</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#faf4ee;--surface:#fff;--border:#e8ddd0;--red:#c43a10;--amber:#e08a0a;--saffron:#f5c020;--text:#1a0a04;--muted:#8a6048}
+body{background:var(--bg);font-family:'Plus Jakarta Sans',sans-serif;color:var(--text);overflow-x:hidden}
+
+header{background:linear-gradient(135deg,#c43a10,#8a1a04);padding:14px 36px;display:flex;align-items:center;justify-content:space-between}
+.logo-name{font-family:'Plus Jakarta Sans';font-size:17px;font-weight:700;color:#fff}
+.logo-tag{font-size:10px;font-weight:400;color:rgba(255,255,255,0.5);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+.hbadge{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;font-size:11px;font-weight:600;padding:6px 14px;border-radius:999px}
+
+.hero{background:linear-gradient(155deg,#1a0502,#280c04,#381606);padding:48px 24px 36px;text-align:center;position:relative;overflow:hidden}
+.hero-dots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,0.07) 1px,transparent 1px);background-size:20px 20px;opacity:0.6}
+.hero-tag{position:relative;z-index:2;font-size:10px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:var(--saffron);margin-bottom:14px}
+.hero h1{position:relative;z-index:2;font-family:'Fraunces';font-size:clamp(30px,5.5vw,56px);color:#fff;line-height:1.06;margin-bottom:12px;font-weight:800}
+.hero h1 em{color:var(--saffron);font-style:italic;font-weight:500}
+.hero-p{position:relative;z-index:2;font-size:13px;color:rgba(255,255,255,0.48);max-width:400px;margin:0 auto;line-height:1.82;font-weight:300}
+
+/* Step indicators */
+.steps{display:flex;justify-content:center;align-items:center;gap:10px;padding:22px 20px 0;max-width:500px;margin:0 auto}
+.st{display:flex;align-items:center;gap:8px}
+.st-dot{width:26px;height:26px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--muted);transition:all 0.4s;flex-shrink:0}
+.st.done .st-dot{background:var(--red);color:#fff}
+.st.active .st-dot{background:var(--amber);color:#fff;box-shadow:0 0 0 3px rgba(224,138,10,0.2)}
+.st-lbl{font-size:11px;font-weight:600;color:var(--muted)}
+.st.active .st-lbl,.st.done .st-lbl{color:var(--red)}
+.st-line{width:28px;height:2px;background:var(--border);transition:background 0.4s}
+.st.done+.st-line,.st.done .st-line{background:var(--red)}
+
+.flow{max-width:520px;margin:0 auto;padding:20px 20px 80px}
+
+/* Step cards */
+.sc{background:var(--surface);border-radius:22px;border:1px solid var(--border);padding:26px 22px;margin-bottom:12px;display:none;box-shadow:0 4px 24px rgba(196,58,16,0.07)}
+.sc.active{display:block;animation:sUp 0.4s cubic-bezier(0.34,1.1,0.64,1)}
+@keyframes sUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.sc-step{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+.sc-ico{font-size:40px;display:block;text-align:center;margin-bottom:12px}
+.sc-title{font-family:'Fraunces';font-size:19px;color:var(--text);text-align:center;margin-bottom:5px;font-weight:700}
+.sc-sub{font-size:12px;color:var(--muted);text-align:center;margin-bottom:8px;line-height:1.75}
+
+/* Multi-select hint */
+.multi-hint{background:rgba(224,138,10,0.08);border:1px solid rgba(224,138,10,0.25);border-radius:10px;padding:9px 14px;margin-bottom:18px;display:flex;align-items:center;gap:9px}
+.mh-ico{font-size:16px;flex-shrink:0}
+.mh-txt{font-size:12px;color:rgba(26,10,4,0.6);line-height:1.5}
+.mh-txt strong{color:var(--amber)}
+
+/* Room grid - multi select */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.tile{border-radius:16px;border:2px solid var(--border);padding:16px 12px;cursor:pointer;text-align:center;transition:all 0.22s;position:relative;background:var(--bg)}
+.tile:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,0.07)}
+.tile.sel{transform:translateY(-2px);border-color:var(--red);background:rgba(196,58,16,0.06)}
+.tile.sel::after{content:'✓';position:absolute;top:8px;right:11px;font-size:13px;font-weight:900;color:var(--red)}
+.t-ico{font-size:28px;display:block;margin-bottom:8px}
+.t-name{font-size:13px;font-weight:700}
+.t-sub{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.35}
+
+/* Selected pills */
+.sel-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;min-height:28px}
+.pill{background:rgba(196,58,16,0.1);border:1px solid rgba(196,58,16,0.3);border-radius:999px;padding:4px 11px;font-size:11px;font-weight:700;color:var(--red);display:flex;align-items:center;gap:5px;animation:pillPop 0.25s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes pillPop{from{transform:scale(0.6);opacity:0}to{transform:scale(1);opacity:1}}
+.pill-x{cursor:pointer;opacity:0.5;font-size:10px}
+.pill-x:hover{opacity:1}
+.sel-note{font-size:11px;color:var(--muted);text-align:center;margin-bottom:4px}
+
+/* Mood grid */
+.mood-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.mood-tile{border-radius:16px;border:2px solid var(--border);padding:16px 12px;cursor:pointer;text-align:center;transition:all 0.22s;position:relative;background:var(--bg)}
+.mood-tile:hover{transform:translateY(-3px)}
+.mood-tile.sel{transform:translateY(-2px)}
+.mood-tile.sel::after{content:'✓';position:absolute;top:8px;right:11px;font-size:13px;font-weight:900}
+
+.nav-row{display:flex;gap:10px}
+.nav-btn{flex:1;padding:14px;border-radius:13px;border:none;cursor:pointer;font-family:'Plus Jakarta Sans';font-size:13px;font-weight:700;transition:all 0.2s}
+.nb-next{background:var(--red);color:#fff}
+.nb-next:hover{background:#a02a08}
+.nb-next:disabled{background:var(--border);color:var(--muted);cursor:not-allowed}
+.nb-back{background:var(--bg);color:var(--muted);border:1px solid var(--border)}
+
+/* RESULTS SECTION */
+.results-section{display:none;max-width:520px;margin:0 auto;padding:0 20px 80px}
+.results-section.show{display:block;animation:sUp 0.5s ease}
+
+.results-mood-badge{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px;padding:12px 20px;background:var(--surface);border:1px solid var(--border);border-radius:14px}
+.rmb-label{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.rmb-mood{font-family:'Fraunces';font-size:18px;font-weight:700;color:var(--red)}
+.rmb-ico{font-size:20px}
+
+/* Individual palette card */
+.pal-card{background:var(--surface);border-radius:22px;overflow:hidden;margin-bottom:16px;box-shadow:0 8px 36px rgba(196,58,16,0.1);animation:sUp 0.4s ease}
+.pal-header{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--border)}
+.ph-room-ico{font-size:22px}
+.ph-room-name{font-family:'Fraunces';font-size:16px;font-weight:700;color:var(--text)}
+.ph-room-sub{font-size:11px;color:var(--muted);margin-top:1px}
+.pal-prev{height:110px;display:flex;position:relative}
+.pal-sw{flex:1}
+.pal-ov{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,0.45) 0%,transparent 55%)}
+.pal-title-over{position:absolute;bottom:10px;left:14px;font-family:'Fraunces';font-size:15px;font-weight:700;color:#fff}
+.pal-body{padding:16px 20px}
+.pal-sub{font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.65}
+.colours{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:7px}
+.chip-dot{width:24px;height:24px;border-radius:50%;border:2px solid rgba(0,0,0,0.07);flex-shrink:0}
+.chip-name{font-size:12px;font-weight:700;color:var(--text)}
+.chip-code{font-size:10px;color:var(--muted);font-family:monospace}
+.pal-tip{background:rgba(196,58,16,0.06);border:1px solid rgba(196,58,16,0.16);border-radius:10px;padding:11px 13px;font-size:12px;color:var(--muted);line-height:1.65}
+.pal-tip strong{color:var(--red)}
+
+/* Summary total */
+.summary-card{background:linear-gradient(135deg,#1a0502,#280c04);border-radius:18px;padding:20px 22px;margin-bottom:14px;color:#fff}
+.sum-title{font-family:'Fraunces';font-size:16px;font-weight:700;color:var(--saffron);margin-bottom:12px}
+.sum-rooms{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.sum-room{background:rgba(255,255,255,0.1);border-radius:999px;padding:5px 13px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px}
+.sum-note{font-size:12px;color:rgba(255,255,255,0.5);line-height:1.65}
+
+.act-row{display:flex;gap:10px;margin-bottom:12px}
+.act-btn{flex:1;padding:14px;border-radius:13px;border:none;cursor:pointer;font-family:'Plus Jakarta Sans';font-size:13px;font-weight:700;transition:all 0.2s}
+.act-p{background:linear-gradient(135deg,var(--red),#8a1a04);color:#fff}
+.act-p:hover{opacity:0.88}
+.act-s{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+.rebuild{width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'Plus Jakarta Sans';font-size:13px;cursor:pointer;margin-bottom:14px}
+
+.coup{display:none;margin-bottom:80px}
+.coup.show{display:block;animation:popIn 0.5s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes popIn{from{transform:scale(0.82);opacity:0}to{transform:scale(1);opacity:1}}
+.coup-inner{background:linear-gradient(155deg,#1a0502,#280c04);border:1.5px solid var(--amber);border-radius:22px;padding:28px;text-align:center}
+.coup-ico{font-size:40px;margin-bottom:10px;display:block}
+.coup-title{font-family:'Fraunces';font-size:22px;color:var(--saffron);margin-bottom:6px;font-weight:700}
+.coup-sub{font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:18px;line-height:1.65}
+.coup-code{background:rgba(245,192,32,0.1);border:1.5px dashed var(--saffron);border-radius:12px;padding:14px;font-family:monospace;font-size:24px;color:var(--saffron);letter-spacing:6px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px}
+.coup-note{font-size:11px;color:rgba(255,255,255,0.18)}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo-name">Asian Paints</div>
+    <div class="logo-tag">Har Ghar Kuch Kehta Hai</div>
+  </div>
+  <div class="hbadge">🪔 Diwali · 8 Nov</div>
+</header>
+
+<div class="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-tag">Diwali (Lakshmi Puja) · 8 November 2025</div>
+  <h1>What Colour Is<br>Your <em>Diwali?</em></h1>
+  <p class="hero-p">Every Diwali home tells a story. Tell us your mood and the rooms you want to transform — Asian Paints will reveal the perfect palette for every single room.</p>
+</div>
+
+<div class="steps" id="stepRow">
+  <div class="st active" id="st0"><div class="st-dot">1</div><span class="st-lbl">Mood</span></div>
+  <div class="st-line" id="stl0"></div>
+  <div class="st" id="st1"><div class="st-dot">2</div><span class="st-lbl">Rooms</span></div>
+  <div class="st-line" id="stl1"></div>
+  <div class="st" id="st2"><div class="st-dot">✨</div><span class="st-lbl">Palettes</span></div>
+</div>
+
+<div class="flow">
+
+  <!-- STEP 0: MOOD -->
+  <div class="sc active" id="s0">
+    <div class="sc-step">Step 1 of 2 · Your Diwali Mood</div>
+    <span class="sc-ico">🎭</span>
+    <div class="sc-title">How do you want your home to feel?</div>
+    <div class="sc-sub">Your Diwali, your atmosphere. Pick the mood every guest should feel the moment they step in.</div>
+    <div class="mood-grid" id="moodGrid"></div>
+    <div class="nav-row" style="justify-content:flex-end">
+      <button class="nav-btn nb-next" id="s0n" onclick="goStep(1)" disabled style="flex:none;padding:14px 28px">Next →</button>
+    </div>
+  </div>
+
+  <!-- STEP 1: ROOMS (multi-select) -->
+  <div class="sc" id="s1">
+    <div class="sc-step">Step 2 of 2 · Pick Your Rooms</div>
+    <span class="sc-ico">🏠</span>
+    <div class="sc-title">Which rooms are you transforming?</div>
+    <div class="sc-sub">Select all the rooms you want to paint this Diwali — we'll create a palette for each one.</div>
+
+    <div class="multi-hint">
+      <span class="mh-ico">🎨</span>
+      <div class="mh-txt"><strong>Select one or more rooms</strong> — get a personalised colour palette for every room you choose</div>
+    </div>
+
+    <div class="grid2" id="roomGrid"></div>
+
+    <!-- Selected room pills -->
+    <div class="sel-pills" id="selPills"></div>
+    <div class="sel-note" id="selNote">Select at least one room to continue</div>
+
+    <div class="nav-row" style="margin-top:16px">
+      <button class="nav-btn nb-back" onclick="goStep(0)">← Back</button>
+      <button class="nav-btn nb-next" id="s1n" onclick="revealPalettes()" disabled>Reveal My Palettes →</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- RESULTS -->
+<div class="results-section" id="resultsSection">
+
+  <div class="results-mood-badge" id="resultsMoodBadge">
+    <span class="rmb-ico" id="rmbIco">🎭</span>
+    <div>
+      <div class="rmb-label">Your Diwali Mood</div>
+      <div class="rmb-mood" id="rmbMood">—</div>
+    </div>
+  </div>
+
+  <div id="palettesContainer"></div>
+
+  <div class="summary-card" id="summaryCard" style="display:none">
+    <div class="sum-title">🪔 Your Complete Diwali Transformation</div>
+    <div class="sum-rooms" id="sumRooms"></div>
+    <div class="sum-note">Each room has its own palette — perfectly matched to your mood, yet harmonious throughout your home.</div>
+  </div>
+
+  <div class="act-row">
+    <button class="act-btn act-p" onclick="shopNow()">🪔 Shop All Palettes</button>
+    <button class="act-btn act-s" onclick="shareCard()">✨ Share</button>
+  </div>
+  <button class="rebuild" onclick="location.reload()">↩ Try another mood or rooms</button>
+
+  <div class="coup" id="coup">
+    <div class="coup-inner">
+      <span class="coup-ico">🪔</span>
+      <div class="coup-title">Diwali Colour Offer</div>
+      <div class="coup-sub">15% off on Asian Paints Royale collection<br>+ free professional colour consultation this Diwali</div>
+      <div class="coup-code" onclick="cc(this,'DIWA15')">DIWA15</div>
+      <div class="coup-note">Valid 5–15 Nov 2025 · All Asian Paints stores · Tap to copy</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const MOODS=[
+  {id:'warm',  ico:'🕯️',name:'Warm & Festive',  sub:'Diya glow, golden light, celebration', col:'#c43a10'},
+  {id:'royal', ico:'👑',name:'Royal & Grand',   sub:'Deep tones, luxury, grand impression', col:'#7a10a0'},
+  {id:'calm',  ico:'🌿',name:'Calm & Earthy',   sub:'Natural, serene, peaceful Diwali',     col:'#0a7860'},
+  {id:'bright',ico:'✨',name:'Bright & Joyful', sub:'Bold pops, playful, full of energy',   col:'#e08a0a'},
+];
+const ROOMS=[
+  {id:'living',  ico:'🛋️',name:'Living Room',   sub:'Where guests are welcomed'},
+  {id:'bedroom', ico:'🛏️',name:'Bedroom',        sub:'Your personal sanctuary'},
+  {id:'kitchen', ico:'🍳',name:'Kitchen',         sub:'Where festive cooking happens'},
+  {id:'puja',    ico:'🪔',name:'Puja Room',       sub:'The most sacred space'},
+];
+const PALS={
+  warm:{
+    living:{t:'Golden Dusk Living',s:'Warm amber walls paired with terracotta accents — a living room that looks lit by a thousand diyas.',c:[{n:'Saffron Dusk',h:'#E8921A',code:'AP 7203'},{n:'Desert Sand',h:'#D4A860',code:'AP 7210'},{n:'Deep Ivory',h:'#F5E8C8',code:'AP 2301'}],tip:'<strong>Asian Paints Royale Shyne</strong> in Saffron Dusk for the accent wall — the satin finish amplifies diya light beautifully.'},
+    bedroom:{t:'Amber Cocoon',s:'Terracotta walls, warm ivory ceiling — a bedroom that feels like a hug on a winter festival night.',c:[{n:'Terracotta Glow',h:'#C8580A',code:'AP 7198'},{n:'Warm Ivory',h:'#F8EDD8',code:'AP 2290'},{n:'Rust Accent',h:'#9A3808',code:'AP 7195'}],tip:'Paint 3 walls in Warm Ivory and use Terracotta Glow as the statement wall behind the bed.'},
+    kitchen:{t:'Spice Market',s:'Rich cumin and turmeric tones — a kitchen that smells festive before you even start cooking.',c:[{n:'Turmeric Gold',h:'#D4920A',code:'AP 7220'},{n:'Paprika',h:'#B84010',code:'AP 7196'},{n:'Cream Base',h:'#F5EAD0',code:'AP 2295'}],tip:'Turmeric Gold as a tile backsplash accent — Apex Exterior Emulsion works beautifully in kitchen spaces.'},
+    puja:{t:'Sacred Flame',s:'Deep vermillion and temple gold — a puja room charged with divine energy and deep devotion.',c:[{n:'Sindoor Red',h:'#C82010',code:'AP 7185'},{n:'Temple Gold',h:'#C8A020',code:'AP 7230'},{n:'Pure White',h:'#F8F4EC',code:'AP 2300'}],tip:'Sindoor Red on the niche wall behind the idol — <strong>Asian Paints Royale Matt</strong> for a sacred, non-reflective finish.'},
+  },
+  royal:{
+    living:{t:'Maharaja Hall',s:'Deep plum and midnight teal — a living room that stops conversation and then demands it.',c:[{n:'Royal Plum',h:'#5A1878',code:'AP 5620'},{n:'Midnight Teal',h:'#0A4858',code:'AP 4210'},{n:'Antique Gold',h:'#C8A030',code:'AP 7228'}],tip:'Royal Plum on the main feature wall with gold trims — <strong>Asian Paints Royale Aspira</strong> for a regal texture finish.'},
+    bedroom:{t:'Navaratri Night',s:'Deep indigo walls with champagne accents — sleep in a room that feels like a palace suite.',c:[{n:'Midnight Indigo',h:'#1A1058',code:'AP 5615'},{n:'Champagne',h:'#E8D8A0',code:'AP 2310'},{n:'Deep Violet',h:'#3A0858',code:'AP 5618'}],tip:'Midnight Indigo on all four walls — works magnificently in lamplight. Pair with gold bedside lighting for full effect.'},
+    kitchen:{t:"Nawab's Kitchen",s:'Deep forest green walls with brass accents — a kitchen that photographs like a design magazine.',c:[{n:'Forest Emerald',h:'#0A4820',code:'AP 4010'},{n:'Brass Accent',h:'#B88A20',code:'AP 7225'},{n:'Cream',h:'#F5F0E0',code:'AP 2295'}],tip:'Forest Emerald on the kitchen island wall only — let other walls stay cream for maximum drama and contrast.'},
+    puja:{t:'Devalaya',s:'Deep gold and sacred green — a puja room that evokes the energy of an ancient temple.',c:[{n:'Temple Green',h:'#0A5830',code:'AP 4020'},{n:'Sacred Gold',h:'#D4A020',code:'AP 7226'},{n:'Sandalwood',h:'#C8A880',code:'AP 7215'}],tip:'Temple green walls let your gold puja items and marigold flowers complete the palette naturally.'},
+  },
+  calm:{
+    living:{t:'Zen Diwali',s:'Sage green and stone — warmth without noise, festival without chaos. The most peaceful Diwali living room.',c:[{n:'Sage Mist',h:'#8AA870',code:'AP 3820'},{n:'Stone White',h:'#E8E4D8',code:'AP 2280'},{n:'Earth Brown',h:'#906040',code:'AP 7140'}],tip:'Sage Mist on one wall, Stone White on three — <strong>Asian Paints Royale Health Shield</strong> for a family-safe formula.'},
+    bedroom:{t:'Forest Retreat',s:'Deep forest and natural linen — a bedroom so calm you will fall asleep before the crackers stop.',c:[{n:'Deep Forest',h:'#2A5830',code:'AP 4015'},{n:'Natural Linen',h:'#EAE0C8',code:'AP 2285'},{n:'Moss',h:'#5A7840',code:'AP 3815'}],tip:'Deep Forest behind the headboard. Natural Linen on remaining walls. Add terracotta pots for earthy depth.'},
+    kitchen:{t:'Herb Garden',s:'Mint and warm white — a kitchen that feels like a healing herb garden on Diwali morning.',c:[{n:'Herb Mint',h:'#70B890',code:'AP 4230'},{n:'Warm White',h:'#F5F2EA',code:'AP 2292'},{n:'Pebble Grey',h:'#B0A898',code:'AP 2250'}],tip:'Herb Mint as a feature tile area — Apcolite Premium Emulsion holds up beautifully in humid kitchen spaces.'},
+    puja:{t:'Himalayan Shrine',s:'Pure white and soft sage — a puja room that feels clean, sacred, and deeply peaceful.',c:[{n:'Pure Sacred',h:'#F8F6F0',code:'AP 2300'},{n:'Soft Sage',h:'#A0B888',code:'AP 3818'},{n:'Stone Neutral',h:'#D0C8B8',code:'AP 2260'}],tip:'Pure white walls — allow the colour of your flowers and deity to be the entire palette. Minimal paint, maximum reverence.'},
+  },
+  bright:{
+    living:{t:'Festival Maximalist',s:'Hot pink meets marigold yellow — a living room that is unabashedly, joyfully, completely Diwali.',c:[{n:'Marigold',h:'#E8B010',code:'AP 7218'},{n:'Festival Pink',h:'#D82868',code:'AP 6120'},{n:'White Pop',h:'#F8F8F8',code:'AP 2298'}],tip:'Marigold and Festival Pink on alternate geometric panels — bold and modern, a Diwali statement wall.'},
+    bedroom:{t:'Bollywood Bedroom',s:'Mustard and coral — a bedroom that wakes you up happy every single Diwali morning.',c:[{n:'Mustard Sun',h:'#D4A010',code:'AP 7216'},{n:'Coral Joy',h:'#E05838',code:'AP 7198'},{n:'Off White',h:'#F8F2E8',code:'AP 2293'}],tip:'Mustard Sun as the accent wall — <strong>Asian Paints Tractor Emulsion Premium</strong> for a budget-friendly yet vibrant finish.'},
+    kitchen:{t:'Market Morning',s:'Bright yellow and cobalt — a kitchen that feels like a spice market at sunrise.',c:[{n:'Sunshine',h:'#F0C018',code:'AP 7222'},{n:'Cobalt',h:'#1838A0',code:'AP 5020'},{n:'Fresh White',h:'#F8F6F0',code:'AP 2299'}],tip:'Cobalt blue as the feature tile colour — pair with sunshine yellow accessories, keep walls white for balance.'},
+    puja:{t:'Celebration Shrine',s:'Vibrant orange and gold — a puja room that pulses with festive joy and divine energy.',c:[{n:'Festive Orange',h:'#E86010',code:'AP 7200'},{n:'Gold Bliss',h:'#D4A820',code:'AP 7224'},{n:'Cream Glow',h:'#F8EDD5',code:'AP 2295'}],tip:'Festive Orange on the focal wall behind the deity — <strong>Royale Shyne</strong> so warm light bounces beautifully.'},
+  },
+};
+
+let selMood = null;
+let selRooms = new Set();
+let curStep = 0;
+
+/* ─── Build Mood Grid ─── */
+const moodG = document.getElementById('moodGrid');
+MOODS.forEach(m => {
+  const t = document.createElement('div'); t.className = 'mood-tile';
+  t.style.cssText = `background:${m.col}10;border-color:${m.col}35;`;
+  t.innerHTML = `<span class="t-ico">${m.ico}</span><div class="t-name" style="color:${m.col}">${m.name}</div><div class="t-sub">${m.sub}</div>`;
+  t.onclick = () => {
+    moodG.querySelectorAll('.mood-tile').forEach(x => { x.classList.remove('sel'); x.style.borderWidth = '2px'; });
+    t.classList.add('sel'); t.style.borderColor = m.col; t.style.borderWidth = '2.5px';
+    selMood = m;
+    document.getElementById('s0n').disabled = false;
+  };
+  moodG.appendChild(t);
+});
+
+/* ─── Build Room Grid (multi-select) ─── */
+const roomG = document.getElementById('roomGrid');
+ROOMS.forEach(r => {
+  const t = document.createElement('div'); t.className = 'tile'; t.id = 'rt_' + r.id;
+  t.innerHTML = `<span class="t-ico">${r.ico}</span><div class="t-name">${r.name}</div><div class="t-sub">${r.sub}</div>`;
+  t.onclick = () => toggleRoom(r.id);
+  roomG.appendChild(t);
+});
+
+function toggleRoom(id) {
+  const tile = document.getElementById('rt_' + id);
+  if (selRooms.has(id)) {
+    selRooms.delete(id);
+    tile.classList.remove('sel');
+  } else {
+    selRooms.add(id);
+    tile.classList.add('sel');
+  }
+  updateRoomPills();
+  document.getElementById('s1n').disabled = selRooms.size === 0;
+  // Update button text
+  const btn = document.getElementById('s1n');
+  if (selRooms.size === 0) btn.textContent = 'Reveal My Palettes →';
+  else if (selRooms.size === 1) btn.textContent = 'Reveal My Palette →';
+  else btn.textContent = `Reveal ${selRooms.size} Palettes →`;
+}
+
+function updateRoomPills() {
+  const pillsCont = document.getElementById('selPills');
+  const note = document.getElementById('selNote');
+  pillsCont.innerHTML = '';
+  selRooms.forEach(id => {
+    const r = ROOMS.find(x => x.id === id);
+    const p = document.createElement('div'); p.className = 'pill';
+    p.innerHTML = `<span>${r.ico}</span><span>${r.name}</span><span class="pill-x" onclick="toggleRoom('${id}')">✕</span>`;
+    pillsCont.appendChild(p);
+  });
+  if (selRooms.size === 0) note.textContent = 'Select at least one room to continue';
+  else if (selRooms.size === 4) note.textContent = '🏠 Full home transformation — all 4 rooms selected!';
+  else note.textContent = `${selRooms.size} room${selRooms.size > 1 ? 's' : ''} selected — or add more`;
+}
+
+/* ─── Step navigation ─── */
+function setStepUI(n) {
+  for (let i = 0; i < 3; i++) {
+    const s = document.getElementById('st' + i);
+    s.classList.remove('active', 'done');
+    if (i < n) s.classList.add('done');
+    else if (i === n) s.classList.add('active');
+    const l = document.getElementById('stl' + i);
+    if (l) l.style.background = i < n ? 'var(--red)' : 'var(--border)';
+  }
+}
+function goStep(n) {
+  document.getElementById('s' + curStep).classList.remove('active');
+  curStep = n;
+  document.getElementById('s' + n).classList.add('active');
+  setStepUI(n);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ─── Reveal all palettes ─── */
+function revealPalettes() {
+  document.getElementById('s1').classList.remove('active');
+  document.querySelector('.flow').style.display = 'none';
+  document.querySelector('.steps').style.display = 'none';
+  setStepUI(2);
+
+  // Mood badge
+  document.getElementById('rmbIco').textContent = selMood.ico;
+  document.getElementById('rmbMood').textContent = selMood.name;
+  document.getElementById('resultsMoodBadge').style.borderColor = selMood.col + '50';
+
+  // Build a palette card for each selected room
+  const container = document.getElementById('palettesContainer');
+  container.innerHTML = '';
+
+  const selectedRoomsList = ROOMS.filter(r => selRooms.has(r.id));
+
+  selectedRoomsList.forEach((room, idx) => {
+    const p = PALS[selMood.id][room.id];
+    const card = document.createElement('div');
+    card.className = 'pal-card';
+    card.style.animationDelay = (idx * 0.1) + 's';
+
+    // Build swatches HTML
+    const swatches = p.c.map(c => `<div class="pal-sw" style="background:${c.h}"></div>`).join('');
+    const chips = p.c.map(c => `<div class="chip"><div class="chip-dot" style="background:${c.h}"></div><div><div class="chip-name">${c.n}</div><div class="chip-code">${c.code}</div></div></div>`).join('');
+
+    card.innerHTML = `
+      <div class="pal-header">
+        <span class="ph-room-ico">${room.ico}</span>
+        <div><div class="ph-room-name">${room.name}</div><div class="ph-room-sub">${room.sub}</div></div>
+      </div>
+      <div class="pal-prev">
+        ${swatches}
+        <div class="pal-ov"></div>
+        <div class="pal-title-over">${p.t}</div>
+      </div>
+      <div class="pal-body">
+        <div class="pal-sub">${p.s}</div>
+        <div class="colours">${chips}</div>
+        <div class="pal-tip">${p.tip}</div>
+      </div>`;
+    container.appendChild(card);
+  });
+
+  // Summary card (only if multiple rooms)
+  if (selRooms.size > 1) {
+    const sumCard = document.getElementById('summaryCard');
+    const sumRooms = document.getElementById('sumRooms');
+    sumCard.style.display = 'block';
+    sumRooms.innerHTML = selectedRoomsList.map(r =>
+      `<div class="sum-room">${r.ico} ${r.name}</div>`
+    ).join('');
+  }
+
+  document.getElementById('resultsSection').classList.add('show');
+  setTimeout(() => document.getElementById('coup').classList.add('show'), 600);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function cc(el, code) { navigator.clipboard.writeText(code).catch(() => {}); const o = el.textContent; el.textContent = '✓ Copied!'; setTimeout(() => el.textContent = o, 2000); }
+
+function shopNow() {
+  const rooms = [...selRooms].map(id => ROOMS.find(r => r.id === id).name).join(', ');
+  alert('🪔 Opening Asian Paints colour studio!\n\nMood: ' + selMood.name + '\nRooms: ' + rooms + '\n\n🏷️ Apply DIWA15 for 15% off!\n\nShubh Diwali! ✨');
+}
+function shareCard() {
+  const rooms = [...selRooms].map(id => ROOMS.find(r => r.id === id).name).join(', ');
+  alert('✨ "My Diwali home transformation:\n\nMood: ' + selMood.name + '\nRooms: ' + rooms + '\n\nFind your palette @AsianPaints 🪔\nUse DIWA15 for 15% off!\n#Diwali #AsianPaints #HarGharKuchKehtaHai"');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Human Rights Day — LinkedIn · Every Voice Matters</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#f0f4f8;--surface:#fff;--border:#dde4ec;--li:#0a66c2;--li-dark:#004182;--li-light:#70b5f9;--text:#1a1a2e;--muted:#5a6a7a;--accent:#e8f0fe}
+body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--text);min-height:100vh;overflow-x:hidden}
+
+header{background:var(--li);padding:13px 36px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'DM Sans';font-size:20px;font-weight:700;color:#fff;letter-spacing:-0.5px}
+.logo span{color:var(--li-light)}
+.logo-tag{font-size:10px;font-weight:400;color:rgba(255,255,255,0.55);display:block;letter-spacing:2px;text-transform:uppercase}
+.hbadge{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;font-size:11px;font-weight:600;padding:6px 14px;border-radius:999px}
+
+/* EDITORIAL HERO */
+.hero{background:linear-gradient(160deg,var(--li-dark),var(--li),#1e7fd4);padding:56px 24px 44px;text-align:center;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.06) 1px,transparent 1px);background-size:40px 40px;opacity:0.5}
+.hero-tag{position:relative;z-index:2;font-size:10px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:var(--li-light);margin-bottom:14px}
+.hero-date-pill{position:relative;z-index:2;display:inline-block;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:999px;padding:5px 16px;font-size:11px;font-weight:600;color:rgba(255,255,255,0.8);margin-bottom:20px}
+.hero h1{position:relative;z-index:2;font-family:'Playfair Display';font-size:clamp(32px,5.5vw,58px);color:#fff;line-height:1.08;margin-bottom:14px;font-weight:800}
+.hero h1 em{color:var(--li-light);font-style:italic}
+.hero-p{position:relative;z-index:2;font-size:14px;color:rgba(255,255,255,0.62);max-width:440px;margin:0 auto;line-height:1.82;font-weight:300}
+
+/* Article 30 strip */
+.article-strip{background:rgba(255,255,255,0.08);border-top:1px solid rgba(255,255,255,0.1);border-bottom:1px solid rgba(255,255,255,0.1);padding:16px 24px;display:flex;align-items:center;justify-content:center;gap:14px;position:relative;z-index:2;margin-top:28px}
+.as-ico{font-size:22px;opacity:0.7}
+.as-text{font-family:'Playfair Display';font-style:italic;font-size:13px;color:rgba(255,255,255,0.65);max-width:460px;line-height:1.6;text-align:center}
+
+/* RIGHTS CAROUSEL */
+.rights-section{max-width:560px;margin:0 auto;padding:28px 20px 0}
+.rs-lbl{font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:18px}
+.rights-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.right-tile{background:var(--surface);border-radius:16px;border:1.5px solid var(--border);padding:18px 14px;cursor:pointer;transition:all 0.25s;position:relative;overflow:hidden}
+.right-tile::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--li);transform:scaleX(0);transform-origin:left;transition:transform 0.3s}
+.right-tile:hover::before{transform:scaleX(1)}
+.right-tile:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(10,102,194,0.12);border-color:var(--li-light)}
+.right-tile.sel{border-color:var(--li);background:var(--accent)}
+.right-tile.sel::before{transform:scaleX(1)}
+.right-tile.sel::after{content:'✓';position:absolute;top:10px;right:12px;font-size:13px;font-weight:700;color:var(--li)}
+.rt-ico{font-size:26px;display:block;margin-bottom:8px}
+.rt-num{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--li);margin-bottom:3px}
+.rt-name{font-size:13px;font-weight:700;color:var(--text)}
+.rt-desc{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4}
+
+/* STORY GENERATOR */
+.story-section{max-width:560px;margin:0 auto;padding:0 20px}
+.story-card{background:var(--surface);border-radius:20px;border:1px solid var(--border);padding:26px 22px;margin-bottom:14px;box-shadow:0 4px 20px rgba(10,102,194,0.06)}
+.sc-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sch-ico{font-size:20px}
+.sch-title{font-family:'Playfair Display';font-size:17px;font-weight:700;color:var(--text)}
+.story-prompt{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:14px}
+.story-textarea{width:100%;padding:14px;border:1.5px solid var(--border);border-radius:13px;font-family:'DM Sans';font-size:13px;color:var(--text);background:var(--bg);resize:none;outline:none;transition:border-color 0.2s;line-height:1.6}
+.story-textarea:focus{border-color:var(--li)}
+.story-textarea::placeholder{color:rgba(90,106,122,0.5)}
+.char-count{font-size:11px;color:var(--muted);text-align:right;margin-top:5px}
+.gen-btn{width:100%;padding:14px;border-radius:13px;border:none;cursor:pointer;font-family:'DM Sans';font-size:13px;font-weight:600;background:var(--li);color:#fff;margin-top:12px;transition:all 0.2s}
+.gen-btn:hover{background:var(--li-dark)}
+.gen-btn:disabled{opacity:0.4;cursor:not-allowed}
+
+/* GENERATED POST */
+.post-preview{background:var(--surface);border-radius:20px;border:1px solid var(--border);padding:22px;margin-bottom:14px;display:none;box-shadow:0 6px 28px rgba(10,102,194,0.1)}
+.post-preview.show{display:block;animation:slideUp 0.4s cubic-bezier(0.34,1.1,0.64,1)}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.pp-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.pp-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--li),var(--li-dark));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.pp-name{font-size:13px;font-weight:700;color:var(--text)}
+.pp-meta{font-size:11px;color:var(--muted)}
+.pp-content{font-size:13px;color:var(--text);line-height:1.72;white-space:pre-line;margin-bottom:14px}
+.pp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.pp-tag{color:var(--li);font-size:12px;font-weight:600;cursor:pointer}
+.pp-actions{display:flex;gap:8px}
+.pp-act{flex:1;padding:10px;border-radius:10px;border:none;cursor:pointer;font-family:'DM Sans';font-size:12px;font-weight:600;transition:all 0.2s}
+.pp-share{background:var(--li);color:#fff}
+.pp-share:hover{background:var(--li-dark)}
+.pp-copy{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+
+/* PLEDGE WALL */
+.pledge-wall{background:linear-gradient(160deg,var(--li-dark),var(--li));border-radius:22px;padding:28px 24px;margin-bottom:14px;color:#fff;position:relative;overflow:hidden}
+.pw-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.04) 1px,transparent 1px);background-size:24px 24px}
+.pw-title{font-family:'Playfair Display';font-size:20px;font-weight:700;margin-bottom:6px;position:relative;z-index:2}
+.pw-sub{font-size:12px;color:rgba(255,255,255,0.6);margin-bottom:18px;position:relative;z-index:2}
+.pledge-counters{display:flex;gap:16px;margin-bottom:20px;position:relative;z-index:2}
+.pc-item{flex:1;background:rgba(255,255,255,0.1);border-radius:12px;padding:12px;text-align:center}
+.pc-num{font-family:'Playfair Display';font-size:26px;font-weight:700;color:#fff}
+.pc-lbl{font-size:10px;color:rgba(255,255,255,0.6);margin-top:2px;font-weight:500}
+.pledge-btns{display:flex;flex-direction:column;gap:8px;position:relative;z-index:2}
+.pb{padding:14px;border-radius:13px;border:none;cursor:pointer;font-family:'DM Sans';font-size:13px;font-weight:600;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.pb-primary{background:#fff;color:var(--li)}
+.pb-primary:hover{background:rgba(255,255,255,0.92)}
+.pb-secondary{background:rgba(255,255,255,0.12);color:#fff;border:1px solid rgba(255,255,255,0.2)}
+.pb-secondary:hover{background:rgba(255,255,255,0.2)}
+
+.rebuild{width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'DM Sans';font-size:13px;cursor:pointer;margin-bottom:40px;transition:all 0.2s}
+.rebuild:hover{border-color:var(--li);color:var(--li)}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">Linked<span>in</span></div>
+    <div class="logo-tag">Every Voice Matters</div>
+  </div>
+  <div class="hbadge">⚖️ Human Rights Day · 10 Dec</div>
+</header>
+
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-tag">Human Rights Day · 10 December 2025</div>
+  <div class="hero-date-pill">December 10 marks 77 years of the Universal Declaration of Human Rights</div>
+  <h1>Your Voice<br>Is a <em>Right.</em><br>Use It.</h1>
+  <p class="hero-p">On this day in 1948, the world agreed: every person is born with rights. In 2025, we use our platforms to speak up for them. Tell your story. Amplify your cause.</p>
+  <div class="article-strip">
+    <span class="as-ico">📜</span>
+    <div class="as-text">"All human beings are born free and equal in dignity and rights." — Article 1, Universal Declaration of Human Rights, 1948</div>
+  </div>
+</div>
+
+<div class="rights-section">
+  <div class="rs-lbl">Step 1 — Which right speaks to you most?</div>
+  <div class="rights-grid" id="rightsGrid"></div>
+</div>
+
+<div class="story-section">
+  <div class="story-card">
+    <div class="sc-head"><span class="sch-ico">✍️</span><div class="sch-title">Share Your Story</div></div>
+    <div class="story-prompt" id="storyPrompt">Select a right above — we'll give you the perfect prompt to craft your LinkedIn post.</div>
+    <textarea class="story-textarea" id="storyInput" rows="5" placeholder="Your story starts here..." maxlength="280" oninput="updateCount()"></textarea>
+    <div class="char-count"><span id="charCount">0</span> / 280</div>
+    <button class="gen-btn" id="genBtn" onclick="generatePost()" disabled>Generate My LinkedIn Post →</button>
+  </div>
+
+  <div class="post-preview" id="postPreview">
+    <div class="pp-head">
+      <div class="pp-avatar">👤</div>
+      <div>
+        <div class="pp-name">You · Your Professional Network</div>
+        <div class="pp-meta">Now · Human Rights Day 2025</div>
+      </div>
+    </div>
+    <div class="pp-content" id="ppContent">—</div>
+    <div class="pp-tags" id="ppTags"></div>
+    <div class="pp-actions">
+      <button class="pp-act pp-share" onclick="sharePost()">📤 Share on LinkedIn</button>
+      <button class="pp-act pp-copy" onclick="copyPost()">📋 Copy Post</button>
+    </div>
+  </div>
+
+  <div class="pledge-wall">
+    <div class="pw-grid"></div>
+    <div class="pw-title">The LinkedIn Rights Wall 2025</div>
+    <div class="pw-sub">Join professionals across India who are speaking up on Human Rights Day</div>
+    <div class="pledge-counters">
+      <div class="pc-item"><div class="pc-num" id="pcPosts">2,847</div><div class="pc-lbl">Posts Shared</div></div>
+      <div class="pc-item"><div class="pc-num" id="pcPledges">14,203</div><div class="pc-lbl">Pledges Made</div></div>
+      <div class="pc-item"><div class="pc-num" id="pcCountries">38</div><div class="pc-lbl">Countries</div></div>
+    </div>
+    <div class="pledge-btns">
+      <button class="pb pb-primary" onclick="addPledge()">⚖️ Add My Pledge to the Wall</button>
+      <button class="pb pb-secondary" onclick="shareWall()">🌍 Share This Campaign</button>
+    </div>
+  </div>
+
+  <button class="rebuild" onclick="location.reload()">↩ Choose a different right</button>
+</div>
+
+<script>
+const RIGHTS = [
+  {ico:'🗣️',num:'Article 19',name:'Freedom of Expression',desc:'The right to speak, write and share ideas freely',
+   prompt:'Tell your network about a time when your voice — or someone\'s silence — changed something.',
+   tags:['#FreedomOfExpression','#HumanRightsDay','#EveryVoiceMatters'],
+   postTemplate:(story)=>`On this Human Rights Day, I want to talk about Article 19 — the right to freedom of expression. 🗣️\n\n${story}\n\nIn a world where voices are silenced daily, the right to speak matters more than ever. Our platforms are a privilege. Use yours.\n\nWhat right will you speak up for today?`},
+  {ico:'⚖️',num:'Article 7',name:'Equality Before the Law',desc:'Every person deserves equal protection and justice',
+   prompt:'Share a moment when you witnessed inequality — or fought for fairness in your professional life.',
+   tags:['#EqualityForAll','#HumanRightsDay','#JusticeMatters'],
+   postTemplate:(story)=>`Human Rights Day 2025. Article 7 says every person is equal before the law. ⚖️\n\n${story}\n\nEquality is not just a legal right — it is a daily practice. It lives in who we hire, who we promote, who we listen to.\n\nBuilding equal workplaces is not a trend. It is a right.`},
+  {ico:'📚',num:'Article 26',name:'Right to Education',desc:'Education is a fundamental human right for all',
+   prompt:'Share what education gave you — or describe the barrier someone you know faced in accessing it.',
+   tags:['#RightToEducation','#HumanRightsDay','#LearningForAll'],
+   postTemplate:(story)=>`Today is Human Rights Day. And I keep thinking about Article 26 — the right to education. 📚\n\n${story}\n\nEducation is not a privilege. It is a right. Yet millions are still locked out of it by poverty, geography, or identity.\n\nEvery LinkedIn connection you make is a node in someone's learning network. Take that seriously.`},
+  {ico:'💼',num:'Article 23',name:'Right to Decent Work',desc:'Fair wages, safe conditions, and dignity at work',
+   prompt:'What does dignity at work mean to you — and have you always had it? Share your perspective.',
+   tags:['#DecentWork','#HumanRightsDay','#WorkplaceDignity'],
+   postTemplate:(story)=>`Article 23: The right to work, free choice of employment, just conditions, and protection against unemployment. 💼\n\n${story}\n\nWe spend most of our lives at work. Dignity in that space is not optional — it is a human right.\n\nToday I commit to creating workplaces where every person feels this.`},
+  {ico:'🌍',num:'Article 13',name:'Freedom of Movement',desc:'The right to live and move freely within borders',
+   prompt:'Share how the freedom to move — across cities, borders, opportunities — has shaped your career or life.',
+   tags:['#FreedomOfMovement','#HumanRightsDay','#BorderlessOpportunity'],
+   postTemplate:(story)=>`Human Rights Day. Article 13: every person has the right to free movement. 🌍\n\n${story}\n\nTalent is equally distributed. Opportunity is not. The freedom to go where your potential takes you should not depend on the passport you were born with.\n\nLet us build a world where borders never cap potential.`},
+  {ico:'🏥',num:'Article 25',name:'Right to Health & Wellbeing',desc:'Adequate standard of living including healthcare',
+   prompt:'Share your perspective on mental health, physical wellbeing, or healthcare access in your professional life.',
+   tags:['#RightToHealth','#HumanRightsDay','#WorkplaceWellbeing'],
+   postTemplate:(story)=>`Article 25: the right to a standard of living adequate for health and wellbeing. 🏥\n\n${story}\n\nThis is not just about hospitals. It is about paid leave, mental health days, access to therapy, and workplaces that do not destroy people.\n\nWellbeing is a right. Build it into how you lead.`},
+];
+
+let selRight = null;
+let pledgeCount = 14203;
+let postCount = 2847;
+
+// Build rights grid
+const rg = document.getElementById('rightsGrid');
+RIGHTS.forEach((r, i) => {
+  const t = document.createElement('div'); t.className = 'right-tile'; t.id = 'rt_' + i;
+  t.innerHTML = `<span class="rt-ico">${r.ico}</span><div class="rt-num">${r.num}</div><div class="rt-name">${r.name}</div><div class="rt-desc">${r.desc}</div>`;
+  t.onclick = () => selectRight(i);
+  rg.appendChild(t);
+});
+
+function selectRight(i) {
+  document.querySelectorAll('.right-tile').forEach(x => x.classList.remove('sel'));
+  document.getElementById('rt_' + i).classList.add('sel');
+  selRight = RIGHTS[i];
+  document.getElementById('storyPrompt').textContent = '✍️ ' + selRight.prompt;
+  document.getElementById('genBtn').disabled = document.getElementById('storyInput').value.trim().length < 10;
+  document.getElementById('postPreview').classList.remove('show');
+  document.getElementById('storyInput').focus();
+}
+
+function updateCount() {
+  const v = document.getElementById('storyInput').value;
+  document.getElementById('charCount').textContent = v.length;
+  document.getElementById('genBtn').disabled = !selRight || v.trim().length < 10;
+}
+
+function generatePost() {
+  if (!selRight) return;
+  const story = document.getElementById('storyInput').value.trim();
+  if (story.length < 10) return;
+  const content = selRight.postTemplate(story);
+  document.getElementById('ppContent').textContent = content;
+  document.getElementById('ppTags').innerHTML = selRight.tags.map(t => `<span class="pp-tag">${t}</span>`).join(' ');
+  document.getElementById('postPreview').classList.add('show');
+  postCount++;
+  document.getElementById('pcPosts').textContent = postCount.toLocaleString('en-IN');
+  document.getElementById('postPreview').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function sharePost() {
+  alert('📤 Opening LinkedIn to share your post!\n\nYour story + Article ' + selRight.num + ' will reach your entire professional network.\n\n#HumanRightsDay #EveryVoiceMatters #LinkedIn');
+}
+function copyPost() {
+  const content = document.getElementById('ppContent').textContent;
+  const tags = selRight.tags.join(' ');
+  navigator.clipboard.writeText(content + '\n\n' + tags).catch(() => {});
+  const btn = document.querySelector('.pp-copy');
+  btn.textContent = '✅ Copied!';
+  setTimeout(() => btn.textContent = '📋 Copy Post', 2000);
+}
+function addPledge() {
+  pledgeCount++;
+  document.getElementById('pcPledges').textContent = pledgeCount.toLocaleString('en-IN');
+  const btn = document.querySelector('.pb-primary');
+  btn.textContent = '✅ Pledge Added — Thank You!';
+  btn.style.background = '#22c55e'; btn.style.color = '#fff'; btn.style.pointerEvents = 'none';
+  setTimeout(() => alert('⚖️ Your pledge has been added to the LinkedIn Rights Wall 2025!\n\nYou are now part of ' + pledgeCount.toLocaleString('en-IN') + ' professionals speaking up for human rights today.\n\n#HumanRightsDay #EveryVoiceMatters'), 200);
+}
+function shareWall() {
+  alert('🌍 Share this campaign:\n\n"On Human Rights Day, I joined LinkedIn\'s Rights Wall 2025 — sharing my story and pledging to speak up.\n\nJoin ' + pledgeCount.toLocaleString('en-IN') + ' professionals worldwide.\n\n#HumanRightsDay #EveryVoiceMatters #LinkedIn"');
+}
+</script>
+</body>
+</html>

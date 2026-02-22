@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Children's Day — LEGO · Find Their Perfect Set</title>
+<link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#fff9f0;--surface:#fff;--red:#da0012;--yellow:#ffd700;--blue:#006db7;--green:#00a650;--orange:#f47b20;--text:#1a1a1a;--muted:#666666}
+body{background:var(--bg);font-family:'Nunito',sans-serif;color:var(--text);overflow-x:hidden}
+header{background:var(--red);padding:14px 36px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Boogaloo';font-size:28px;color:#fff;letter-spacing:2px;text-shadow:2px 2px 0 rgba(0,0,0,0.2)}
+.logo-sub{font-size:11px;font-weight:700;color:rgba(255,255,255,0.65);display:block;font-family:'Nunito';letter-spacing:1px;line-height:1.2}
+.hbadge{background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);color:#fff;font-size:11px;font-weight:800;padding:6px 14px;border-radius:999px}
+.hero{background:linear-gradient(160deg,#da0012,#8a000a,#c00010);padding:44px 24px 32px;text-align:center;position:relative;overflow:hidden}
+.hero-bricks{position:absolute;inset:0;opacity:0.1;background-image:repeating-linear-gradient(0deg,transparent,transparent 18px,rgba(255,255,255,0.15) 18px,rgba(255,255,255,0.15) 20px),repeating-linear-gradient(90deg,transparent,transparent 18px,rgba(255,255,255,0.15) 18px,rgba(255,255,255,0.15) 20px)}
+.hero-tag{position:relative;z-index:2;font-size:10px;font-weight:800;letter-spacing:5px;text-transform:uppercase;color:var(--yellow);margin-bottom:14px}
+.hero h1{position:relative;z-index:2;font-family:'Boogaloo';font-size:clamp(34px,7.5vw,68px);color:#fff;line-height:0.95;margin-bottom:14px;letter-spacing:1px}
+.hero h1 em{color:var(--yellow);font-style:normal;display:block}
+.hero-p{position:relative;z-index:2;font-size:14px;color:rgba(255,255,255,0.72);max-width:400px;margin:0 auto;line-height:1.72;font-weight:600}
+/* Brick step tracker */
+.bricks{display:flex;justify-content:center;gap:10px;padding:22px 20px 0}
+.brick{position:relative;width:48px;height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Boogaloo';font-size:16px;background:#ddd;color:#aaa;transition:all 0.35s}
+.brick::before{content:'';position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:20px;height:9px;border-radius:3px 3px 0 0;background:inherit;filter:brightness(0.9)}
+.brick.done{background:var(--green);color:#fff}
+.brick.done::before{background:var(--green);filter:brightness(0.82)}
+.brick.b0.active{background:var(--red);color:#fff}
+.brick.b0.active::before{background:var(--red)}
+.brick.b1.active{background:var(--blue);color:#fff}
+.brick.b1.active::before{background:var(--blue)}
+.brick.b2.active{background:var(--orange);color:#fff}
+.brick.b2.active::before{background:var(--orange)}
+.brick.b3.active{background:var(--yellow);color:var(--text)}
+.brick.b3.active::before{background:var(--yellow)}
+.flow{max-width:490px;margin:0 auto;padding:20px 20px 80px}
+.qc{background:var(--surface);border-radius:20px;border:3px solid #e8e0d8;padding:26px 22px;margin-bottom:14px;display:none;box-shadow:0 4px 16px rgba(0,0,0,0.08)}
+.qc.active{display:block;animation:brickDrop 0.4s cubic-bezier(0.34,1.35,0.64,1)}
+@keyframes brickDrop{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+.qnum{font-size:9px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.qico{font-size:46px;display:block;text-align:center;margin-bottom:12px}
+.qt{font-family:'Boogaloo';font-size:21px;color:var(--text);text-align:center;margin-bottom:6px;line-height:1.2}
+.qsub{font-size:12px;color:var(--muted);text-align:center;margin-bottom:18px;line-height:1.65;font-weight:700}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.opt{background:var(--bg);border:3px solid #e8e0d8;border-radius:15px;padding:14px 10px;cursor:pointer;text-align:center;transition:all 0.22s;position:relative}
+.opt:hover{transform:translateY(-4px);box-shadow:0 8px 18px rgba(0,0,0,0.1)}
+.opt.sel{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,0.12)}
+.opt-ico{font-size:30px;display:block;margin-bottom:7px}
+.opt-lbl{font-family:'Boogaloo';font-size:16px;color:var(--text)}
+.opt-sub{font-size:10px;color:var(--muted);margin-top:3px;font-weight:700}
+/* RESULT */
+.result{display:none}
+.result.show{display:block;animation:brickDrop 0.5s ease}
+.img-card{background:var(--surface);border-radius:20px;border:3px solid #e8e0d8;overflow:hidden;margin-bottom:12px;box-shadow:0 6px 24px rgba(0,0,0,0.1)}
+.ic-banner{padding:26px 22px;text-align:center}
+.ic-ico{font-size:58px;display:block;margin-bottom:10px;animation:wobble 3s ease-in-out infinite}
+@keyframes wobble{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.ic-tag{font-size:9px;font-weight:900;letter-spacing:3px;text-transform:uppercase;margin-bottom:6px;color:rgba(255,255,255,0.6)}
+.ic-type{font-family:'Boogaloo';font-size:24px;color:#fff;margin-bottom:7px}
+.ic-desc{font-size:12px;color:rgba(255,255,255,0.72);line-height:1.68;max-width:320px;margin:0 auto;font-weight:600}
+.ic-body{padding:18px 22px}
+.ic-set-lbl{font-size:9px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.set-row{background:var(--bg);border-radius:14px;border:3px solid #e8e0d8;padding:14px;margin-bottom:10px;display:flex;align-items:flex-start;gap:13px}
+.sr-ico{font-size:46px;flex-shrink:0;animation:wobble 3.5s ease-in-out infinite}
+.sr-name{font-family:'Boogaloo';font-size:17px;color:var(--text)}
+.sr-line{font-size:11px;font-weight:700;margin-top:2px}
+.sr-pieces{font-size:11px;color:var(--muted);margin-top:3px;font-weight:700}
+.sr-price{font-size:14px;font-weight:900;margin-top:5px}
+.sr-why{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5;font-weight:700}
+.ic-msg{background:rgba(255,215,0,0.15);border:2px solid rgba(255,215,0,0.4);border-radius:12px;padding:13px 15px;font-size:13px;color:var(--text);line-height:1.65;font-weight:700;font-style:italic;text-align:center}
+.act-row{display:flex;gap:9px;margin-bottom:12px}
+.act-btn{flex:1;padding:14px;border-radius:14px;border:none;cursor:pointer;font-family:'Boogaloo';font-size:18px;letter-spacing:0.5px;transition:all 0.2s}
+.act-p{background:var(--red);color:#fff;box-shadow:0 4px 0 #8a0008}
+.act-p:hover{transform:translateY(-2px);box-shadow:0 6px 0 #8a0008}
+.act-p:active{transform:translateY(2px);box-shadow:0 2px 0 #8a0008}
+.act-s{background:var(--yellow);color:var(--text);box-shadow:0 4px 0 #b89000}
+.act-s:hover{transform:translateY(-2px);box-shadow:0 6px 0 #b89000}
+.rebuild{width:100%;padding:12px;border-radius:12px;border:3px solid #e8e0d8;background:transparent;color:var(--muted);font-family:'Nunito';font-size:13px;font-weight:700;cursor:pointer;margin-bottom:12px;display:none}
+.coup{display:none;margin-bottom:80px}
+.coup.show{display:block;animation:brickDrop 0.5s ease}
+.coup-inner{background:var(--blue);border:3px solid #004a80;border-radius:20px;padding:28px;text-align:center;box-shadow:0 6px 0 #004a80}
+.coup-ico{font-size:44px;margin-bottom:10px;display:block}
+.coup-title{font-family:'Boogaloo';font-size:26px;color:#fff;letter-spacing:1px;margin-bottom:6px}
+.coup-sub{font-size:13px;color:rgba(255,255,255,0.72);margin-bottom:18px;line-height:1.65;font-weight:600}
+.coup-code{background:rgba(255,255,255,0.12);border:2px dashed rgba(255,255,255,0.5);border-radius:12px;padding:14px;font-family:monospace;font-size:24px;color:#fff;letter-spacing:6px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px}
+.coup-note{font-size:11px;color:rgba(255,255,255,0.42);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">LEGO <span class="logo-sub">Play On · Children's Day</span></div>
+  <div class="hbadge">🧱 14 Nov · Children's Day</div>
+</header>
+<div class="hero">
+  <div class="hero-bricks"></div>
+  <div class="hero-tag">Children's Day · 14 November 2025</div>
+  <h1>WHAT WORLD<br>WILL YOU<br><em>BUILD TODAY? 🧱</em></h1>
+  <p class="hero-p">Every great builder started by imagining something that did not yet exist. Tell us about the child in your life — and we will match them to the LEGO set that unlocks their world.</p>
+</div>
+<div class="bricks" id="bricksRow">
+  <div class="brick b0 active" id="br0">1</div>
+  <div class="brick b1" id="br1">2</div>
+  <div class="brick b2" id="br2">3</div>
+  <div class="brick b3" id="br3">🧱</div>
+</div>
+<div class="flow">
+  <div class="qc active" id="q0">
+    <div class="qnum">Question 1 of 3</div>
+    <span class="qico">🧒</span>
+    <div class="qt">How old is the child?</div>
+    <div class="qsub">Age shapes what kind of builder they are — from curious little ones to ambitious teens.</div>
+    <div class="opts" id="o0"></div>
+  </div>
+  <div class="qc" id="q1">
+    <div class="qnum">Question 2 of 3</div>
+    <span class="qico">🔮</span>
+    <div class="qt">What's their superpower?</div>
+    <div class="qsub">Every child has a natural gift. What does this one gravitate toward most?</div>
+    <div class="opts" id="o1"></div>
+  </div>
+  <div class="qc" id="q2">
+    <div class="qnum">Question 3 of 3</div>
+    <span class="qico">🌍</span>
+    <div class="qt">What world excites them most?</div>
+    <div class="qsub">The universe they would most want to explore or build from scratch.</div>
+    <div class="opts" id="o2"></div>
+  </div>
+  <div class="result" id="resultWrap">
+    <div class="img-card">
+      <div class="ic-banner" id="icBanner">
+        <span class="ic-ico" id="icIco">🧱</span>
+        <div class="ic-tag">Their Builder Personality</div>
+        <div class="ic-type" id="icType">—</div>
+        <div class="ic-desc" id="icDesc">—</div>
+      </div>
+      <div class="ic-body">
+        <div class="ic-set-lbl">🧱 Perfect LEGO Sets For Them</div>
+        <div id="setsList"></div>
+        <div class="ic-msg" id="icMsg">—</div>
+      </div>
+    </div>
+    <div class="act-row">
+      <button class="act-btn act-p" onclick="shopSet()">🧱 Shop on LEGO.com</button>
+      <button class="act-btn act-s" onclick="shareResult()">🎁 Gift This!</button>
+    </div>
+    <button class="rebuild" id="rebuildBtn" onclick="location.reload()">↩ Try for another child</button>
+    <div class="coup" id="coup">
+      <div class="coup-inner">
+        <span class="coup-ico">🧱</span>
+        <div class="coup-title">CHILDREN'S DAY BUILD!</div>
+        <div class="coup-sub">20% off all LEGO sets this Children's Day<br>— because every child deserves to build their world</div>
+        <div class="coup-code" onclick="cc(this,'BUILD20')">BUILD20</div>
+        <div class="coup-note">Valid 14–21 Nov 2025 · lego.com/in · Min ₹1,500 · Tap to copy</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const QS=[
+  {opts:[
+    {ico:'🍼',lbl:'Ages 4–6',  sub:'Just starting to build',       tag:'little', col:'#f47b20'},
+    {ico:'🎒',lbl:'Ages 7–10', sub:'Ready for real challenges',    tag:'junior', col:'#006db7'},
+    {ico:'🏫',lbl:'Ages 11–14',sub:'The serious builder era',       tag:'teen',   col:'#00a650'},
+    {ico:'🎓',lbl:'15+ or Adult',sub:'Master builders only',       tag:'master', col:'#da0012'},
+  ]},
+  {opts:[
+    {ico:'🎨',lbl:'Creative & Artistic', sub:'Loves colour, design, stories',    tag:'creative'},
+    {ico:'⚙️',lbl:'Technical & Logical',sub:'How things work fascinates them',   tag:'technical'},
+    {ico:'🌿',lbl:'Nature & Animals',    sub:'Obsessed with the natural world',   tag:'nature'},
+    {ico:'🚀',lbl:'Adventurous & Bold',  sub:'Always on the next big challenge',  tag:'adventure'},
+  ]},
+  {opts:[
+    {ico:'🌌',lbl:'Space & Galaxies',   sub:'Stars, rockets, the cosmos'},
+    {ico:'🏙️',lbl:'Cities & Buildings', sub:'Architecture, vehicles, real life'},
+    {ico:'🐉',lbl:'Fantasy & Magic',    sub:'Castles, wizards, dragons'},
+    {ico:'🦕',lbl:'Science & Nature',   sub:'Dinosaurs, oceans, experiments'},
+  ]},
+];
+const SETS={
+  little:{ico:'🌈',type:'The Wonder Builder',desc:'Bright colours, big imagination, and hands that want to touch everything. The very best kind of builder.',col:'#f47b20',
+    sets:[
+      {ico:'🏠',name:'LEGO DUPLO Town House',line:'LEGO DUPLO',pieces:'67 pieces',price:'₹2,499',why:'Giant, easy-to-grab bricks for small hands — builds confidence and fine motor skills simultaneously.'},
+      {ico:'🦁',name:'LEGO DUPLO Wild Animals of the World',line:'LEGO DUPLO',pieces:'142 pieces',price:'₹4,999',why:'Every parent\'s secret weapon: keeps them engaged AND teaches geography, animals, and colours.'},
+    ],msg:'"At this age, building is exploring. Every brick placed is a tiny act of confidence." — LEGO Foundation'},
+  junior:{ico:'⚡',type:'The Challenge Seeker',desc:'Old enough to read instructions, young enough to ignore them and build something better. The golden age of building.',col:'#006db7',
+    sets:[
+      {ico:'🚀',name:'LEGO City Space Station',line:'LEGO City',pieces:'647 pieces',price:'₹8,999',why:'Complex enough to feel like a real achievement, satisfying enough to display on the shelf forever.'},
+      {ico:'🐲',name:'LEGO Ninjago Dragon Rising',line:'LEGO Ninjago',pieces:'532 pieces',price:'₹6,499',why:'Story + building + play = the holy trinity. They will rebuild the storyline 50 different times.'},
+    ],msg:'"This is the golden age of building. Every set completed is a solved problem — and they did it themselves."'},
+  teen:{ico:'🔬',type:'The Precision Architect',desc:'They do not just build — they engineer. Instructions are a starting point, not a destination. They improve on the original.',col:'#00a650',
+    sets:[
+      {ico:'🏎️',name:'LEGO Technic Ferrari Daytona SP3',line:'LEGO Technic',pieces:'3,778 pieces',price:'₹44,999',why:'3,778 pieces of real mechanical engineering — the steering turns, the engine pistons actually move.'},
+      {ico:'🌆',name:'LEGO Architecture Skyline Collection',line:'LEGO Architecture',pieces:'598 pieces',price:'₹7,499',why:'For the teen who thinks about cities and design. Strikingly beautiful on any desk or shelf.'},
+    ],msg:'"The teen who builds LEGO is developing systems thinking, spatial reasoning, and patience. Let them build."'},
+  master:{ico:'🏆',type:'The Master Builder',desc:'Age is just a number. The greatest builders never stop — they just build bigger, harder, and more beautifully as years go by.',col:'#da0012',
+    sets:[
+      {ico:'🌻',name:'LEGO Botanical Sunflowers',line:'LEGO Icons',pieces:'191 pieces',price:'₹3,999',why:'A meditative, beautiful build that sits on any desk. For the builder who appreciates fine details and calm.'},
+      {ico:'🚂',name:'LEGO Icons Steam Train',line:'LEGO Icons',pieces:'1,154 pieces',price:'₹18,999',why:'A complete, moving train with working wheels and extraordinary detail — the crown jewel of any collection.'},
+    ],msg:'"Building has no age limit. The joy of watching pieces click into place is identical at 8 and at 48."'},
+};
+let answers=Array(3).fill(null);
+function setActiveBrick(qi){
+  ['br0','br1','br2','br3'].forEach((id,i)=>{
+    const el=document.getElementById(id);el.classList.remove('active','done');
+    if(i<qi)el.classList.add('done');else if(i===qi)el.classList.add('active');
+  });
+}
+QS.forEach((q,qi)=>{
+  const g=document.getElementById('o'+qi);
+  q.opts.forEach((o,oi)=>{
+    const el=document.createElement('div');el.className='opt';
+    if(o.col){el.style.cssText=`border-color:${o.col}40;`;}
+    el.innerHTML=`<span class="opt-ico">${o.ico}</span><div class="opt-lbl">${o.lbl}</div><div class="opt-sub">${o.sub}</div>`;
+    el.onclick=()=>{
+      g.querySelectorAll('.opt').forEach(x=>{x.classList.remove('sel');x.style.borderColor='';x.style.background='';});
+      el.classList.add('sel');if(o.col){el.style.borderColor=o.col;el.style.background=o.col+'12';}
+      answers[qi]={...o};
+      setTimeout(()=>{
+        if(qi<2){
+          document.getElementById('q'+qi).classList.remove('active');
+          const nq=qi+1;document.getElementById('q'+nq).classList.add('active');
+          setActiveBrick(nq);window.scrollTo({top:0,behavior:'smooth'});
+        } else {showResult();}
+      },380);
+    };
+    g.appendChild(el);
+  });
+});
+function showResult(){
+  document.getElementById('q2').classList.remove('active');setActiveBrick(3);
+  const tag=answers[0]?.tag||'junior';const r=SETS[tag];
+  const banner=document.getElementById('icBanner');banner.style.background=`linear-gradient(135deg,${r.col},${r.col}cc)`;
+  document.getElementById('icIco').textContent=r.ico;
+  document.getElementById('icType').textContent=r.type;
+  document.getElementById('icDesc').textContent=r.desc;
+  document.getElementById('setsList').innerHTML=r.sets.map(s=>`<div class="set-row"><div class="sr-ico">${s.ico}</div><div><div class="sr-name">${s.name}</div><div class="sr-line" style="color:${r.col}">${s.line}</div><div class="sr-pieces">${s.pieces}</div><div class="sr-price" style="color:${r.col}">${s.price}</div><div class="sr-why">${s.why}</div></div></div>`).join('');
+  document.getElementById('icMsg').textContent=r.msg;
+  document.getElementById('resultWrap').classList.add('show');
+  document.getElementById('rebuildBtn').style.display='block';
+  setTimeout(()=>document.getElementById('coup').classList.add('show'),600);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function cc(el,code){navigator.clipboard.writeText(code).catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+function shopSet(){const t=answers[0]?.tag||'junior';alert('🧱 Opening LEGO.com!\n\nPerfect set for: '+SETS[t].type+'\n\n🏷️ Apply BUILD20 for 20% off!\n\nHappy Children\'s Day! 🎉');}
+function shareResult(){const t=answers[0]?.tag||'junior';alert('🧱 "I found the perfect LEGO gift for the '+SETS[t].type+' in my life!\n\nUse BUILD20 for 20% off on lego.com/in!\n\n#ChildrensDay #LEGO #BuildYourWorld"');}
+</script>
+</body>
+</html>
