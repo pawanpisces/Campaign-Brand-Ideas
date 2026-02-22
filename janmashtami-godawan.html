@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Janmashtami — Godawan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0518;font-family:'Inter',sans-serif;color:#fff}
+header{background:#100830;border-bottom:1px solid #1e1040;padding:14px 40px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Cormorant Garamond';font-size:24px;font-weight:700;color:#d4a843;letter-spacing:1px}
+.logo span{color:rgba(212,168,67,0.5);font-size:14px;font-weight:400;letter-spacing:0}
+.hpill{background:rgba(212,168,67,0.1);border:1px solid rgba(212,168,67,0.35);color:#d4a843;font-size:12px;font-weight:700;padding:6px 16px;border-radius:999px}
+.hero{background:linear-gradient(160deg,#050310,#100830,#050310);padding:48px 24px 40px;text-align:center;position:relative;overflow:hidden}
+.hero-glow{position:absolute;width:400px;height:300px;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(70,40,180,0.25),transparent 70%)}
+.hero-tag{color:#d4a843;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-family:'Cormorant Garamond';font-size:clamp(34px,6vw,68px);color:#fff;line-height:1.05;margin-bottom:12px;font-weight:700}
+.hero h1 em{color:#d4a843;font-style:italic}
+.hero p{color:rgba(255,255,255,0.42);font-size:14px;max-width:460px;margin:0 auto;line-height:1.7}
+.flow{max-width:620px;margin:0 auto;padding:24px 20px 80px;display:flex;flex-direction:column;gap:14px}
+.ocard{background:#100830;border-radius:18px;padding:20px 22px;border:1px solid #1e1040}
+.ocard-title{font-family:'Cormorant Garamond';font-size:18px;font-weight:700;color:#d4a843;margin-bottom:14px}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt-btn{padding:13px 10px;border-radius:12px;border:1.5px solid #1e1040;background:rgba(255,255,255,0.03);cursor:pointer;text-align:center;font-family:'Inter';font-size:12px;font-weight:600;color:rgba(255,255,255,0.65);transition:all 0.18s}
+.opt-btn:hover{border-color:#d4a843;color:#fff}
+.opt-btn.active{background:rgba(212,168,67,0.15);border-color:#d4a843;color:#fff}
+.opt-ico{font-size:26px;display:block;margin-bottom:4px}
+
+/* Expression result */
+.result-card{background:#100830;border-radius:20px;overflow:hidden;border:1px solid #1e1040}
+.rc-stage{padding:28px 24px;text-align:center;position:relative;overflow:hidden;transition:background 0.5s}
+.rc-glow{position:absolute;width:260px;height:220px;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+.rc-tag{font-size:10px;font-weight:700;color:rgba(212,168,67,0.6);letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;position:relative;z-index:2}
+.rc-bird{font-size:72px;filter:drop-shadow(0 8px 30px rgba(212,168,67,0.4));position:relative;z-index:2;display:block;margin-bottom:10px}
+.rc-name{font-family:'Cormorant Garamond';font-size:30px;font-weight:700;color:#d4a843;position:relative;z-index:2}
+.rc-sub{font-size:13px;color:rgba(255,255,255,0.42);margin-top:4px;position:relative;z-index:2;font-style:italic}
+.rc-abv{font-size:22px;font-weight:800;color:#fff;position:relative;z-index:2;margin-top:8px;letter-spacing:1px}
+
+/* Tasting + story */
+.tasting-row{display:flex;gap:0;border-top:1px solid #1e1040}
+.tn{flex:1;text-align:center;padding:12px 8px;border-right:1px solid #1e1040}
+.tn:last-child{border-right:none}
+.tn-val{font-size:13px;font-weight:700;color:#d4a843}
+.tn-lbl{font-size:10px;color:rgba(255,255,255,0.35);margin-top:2px;text-transform:uppercase;letter-spacing:1px}
+
+.story-box{margin:14px 20px 0;padding:14px 16px;background:rgba(212,168,67,0.06);border:1px solid rgba(212,168,67,0.18);border-radius:12px}
+.sb-title{font-size:11px;font-weight:700;color:#d4a843;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.sb-text{font-family:'Cormorant Garamond';font-size:15px;color:rgba(255,255,255,0.72);line-height:1.7;font-style:italic}
+
+/* Serve ritual */
+.ritual-box{margin:10px 20px 0;padding:14px 16px;background:rgba(255,255,255,0.03);border:1px solid #1e1040;border-radius:12px}
+.ritual-title{font-size:11px;font-weight:700;color:#d4a843;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.ritual-steps{display:flex;flex-direction:column;gap:7px}
+.rs{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,0.7)}
+.rs-num{width:22px;height:22px;border-radius:50%;background:rgba(212,168,67,0.18);border:1px solid rgba(212,168,67,0.35);font-size:11px;font-weight:800;color:#d4a843;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+.sum-box{margin:10px 20px 0;padding:14px 16px;background:rgba(212,168,67,0.06);border:1px solid rgba(212,168,67,0.2);border-radius:12px}
+.sum-hd{font-size:11px;font-weight:700;color:#d4a843;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.si{background:rgba(255,255,255,0.04);border-radius:8px;padding:9px 12px;border:1px solid #1e1040}
+.si-lbl{font-size:10px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;font-weight:600}
+.si-val{font-size:13px;font-weight:700}
+.si-expr{grid-column:1/-1;background:rgba(212,168,67,0.12);border:1px solid rgba(212,168,67,0.3);border-radius:8px;padding:12px 16px;text-align:center}
+.si-expr .si-lbl{color:rgba(212,168,67,0.6);text-align:center}
+.si-expr .si-val{color:#d4a843;font-family:'Cormorant Garamond';font-size:20px;font-weight:700}
+
+.act-row{display:flex;gap:10px;padding:12px 20px 20px}
+.act-btn{flex:1;padding:14px;border-radius:12px;border:none;cursor:pointer;font-family:'Inter';font-size:14px;font-weight:700;transition:all 0.18s}
+.act-p{background:linear-gradient(135deg,#c8940a,#d4a843);color:#0a0518}
+.act-p:hover{opacity:0.88}
+.act-s{background:rgba(255,255,255,0.06);color:#fff;border:1px solid #1e1040}
+
+.coup{background:linear-gradient(135deg,#050310,#100830);border:1px solid #d4a843;border-radius:18px;padding:26px;text-align:center;display:none}
+.coup.show{display:block;animation:pop 0.45s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes pop{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
+.coup-ico{font-size:38px;margin-bottom:10px}
+.coup-title{font-family:'Cormorant Garamond';font-size:26px;color:#d4a843;margin-bottom:6px;font-weight:700}
+.coup-sub{font-size:13px;color:rgba(255,255,255,0.45);margin-bottom:16px;line-height:1.5}
+.coup-code{background:rgba(255,255,255,0.06);border:1.5px dashed #d4a843;border-radius:10px;padding:12px;font-family:monospace;font-size:22px;color:#d4a843;letter-spacing:5px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px}
+.coup-note{font-size:11px;color:rgba(255,255,255,0.25)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Godawan <span>Indian Single Malt</span></div>
+  <div class="hpill">🦚 Janmashtami · 4 Sept</div>
+</header>
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-tag">Janmashtami · 4 September 2025</div>
+  <h1>Celebrate Like<br><em>Krishna Himself</em></h1>
+  <p>The night of Krishna's birth is unlike any other — full of music, devotion, and the finest company. Tell us how you celebrate and we'll find the Godawan expression that matches your moment.</p>
+</div>
+<div class="flow">
+  <div class="ocard">
+    <div class="ocard-title">How are you celebrating tonight?</div>
+    <div class="opt-grid" id="occasionGrid"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">The mood of your evening</div>
+    <div class="opt-grid" id="moodGrid"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">What's playing in the background?</div>
+    <div class="opt-grid" id="musicGrid"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">You are sharing this with</div>
+    <div class="opt-grid" id="gatherGrid"></div>
+  </div>
+
+  <!-- Expression match -->
+  <div class="result-card">
+    <div class="rc-stage" id="rcStage">
+      <div class="rc-glow" id="rcGlow"></div>
+      <div class="rc-tag">Your Godawan Expression</div>
+      <span class="rc-bird" id="rcBird">🦚</span>
+      <div class="rc-name" id="rcName">Godawan Rare Batch</div>
+      <div class="rc-sub" id="rcSub">Aged 8 years · Rajasthan heritage grain</div>
+      <div class="rc-abv" id="rcAbv">46% ABV</div>
+    </div>
+    <div class="tasting-row" id="tastingRow"></div>
+    <div class="story-box">
+      <div class="sb-title">The Godawan Story</div>
+      <div class="sb-text" id="storyText">Like Krishna himself — born of the Indian earth, shaped by time, and revealed only to those who seek the finest moments.</div>
+    </div>
+    <div class="ritual-box">
+      <div class="ritual-title">How to Serve Tonight</div>
+      <div class="ritual-steps" id="ritualSteps"></div>
+    </div>
+    <div class="sum-box">
+      <div class="sum-hd">🦚 Your Evening Summary</div>
+      <div class="sum-grid">
+        <div class="si"><div class="si-lbl">Occasion</div><div class="si-val" id="sumOccasion">—</div></div>
+        <div class="si"><div class="si-lbl">Mood</div><div class="si-val" id="sumMood">—</div></div>
+        <div class="si"><div class="si-lbl">Music</div><div class="si-val" id="sumMusic">—</div></div>
+        <div class="si"><div class="si-lbl">Company</div><div class="si-val" id="sumGather">—</div></div>
+        <div class="si-expr">
+          <div class="si-lbl">Your Matched Expression</div>
+          <div class="si-val" id="sumExpr">Godawan Rare Batch</div>
+        </div>
+      </div>
+    </div>
+    <div class="act-row">
+      <button class="act-btn act-p" onclick="exploreGodawan()">🦚 Explore Godawan</button>
+      <button class="act-btn act-s" onclick="shareEvening()">✨ Share My Evening</button>
+    </div>
+  </div>
+
+  <div class="coup" id="coup">
+    <div class="coup-ico">🦚</div>
+    <div class="coup-title">Janmashtami Offer</div>
+    <div class="coup-sub">Complimentary Godawan tasting kit with every bottle order<br>— celebrate India's finest this Janmashtami</div>
+    <div class="coup-code" onclick="cc(this,'KRISHNA8')">KRISHNA8</div>
+    <div class="coup-note">Valid 3–6 Sept 2025 · Tap to copy</div>
+  </div>
+</div>
+<script>
+const OCCASIONS=[{id:'intimate',ico:'🕯️',l:'Intimate dahi handi'},{id:'rooftop',ico:'🌙',l:'Rooftop gathering'},{id:'temple',ico:'🛕',l:'Post-temple celebration'},{id:'house',ico:'🏠',l:'Home Janmashtami puja'}];
+const MOODS=[{id:'devotional',ico:'🙏',l:'Devotional & peaceful'},{id:'celebratory',ico:'🎉',l:'Festive & celebratory'},{id:'contemplative',ico:'🌌',l:'Reflective & deep'},{id:'joyful',ico:'✨',l:'Joyful & vibrant'}];
+const MUSICS=[{id:'classical',ico:'🎵',l:'Classical & bhajan'},{id:'flute',ico:'🪈',l:'Flute & instrumental'},{id:'modern',ico:'🎶',l:'Modern fusion'},{id:'silence',ico:'🌿',l:'Serene silence'}];
+const GATHERS=[{id:'solo',ico:'🧘',l:'Solo reflection'},{id:'couple',ico:'💑',l:'Intimate couple'},{id:'friends',ico:'👥',l:'Close friends'},{id:'family',ico:'👨‍👩‍👧‍👦',l:'Family gathering'}];
+
+const EXPRESSIONS={
+  devotional:{
+    name:'Godawan Artisanal',expr:'Artisanal Reserve',abv:'43% ABV',sub:'Single malt · Light & meditative',bird:'🦚',
+    bg:'linear-gradient(150deg,#050318,#0a0828)',glow:'rgba(100,80,200,0.2)',
+    notes:[{v:'Sandalwood',l:'Top Note'},{v:'Honey & Fig',l:'Heart'},{v:'Long & Gentle',l:'Finish'},{v:'43%',l:'ABV'}],
+    story:'Crafted for moments of stillness. The Artisanal Reserve opens gently, like the first notes of a bhajan at dusk — inviting, unhurried, deeply Indian.',
+    ritual:['Pour a small measure neat into a tulip glass','Allow 3 minutes to breathe before the first sip','Add a single drop of water to open the floral notes','Savour slowly — this malt rewards patience']
+  },
+  celebratory:{
+    name:'Godawan Rare Batch',expr:'Rare Batch Reserve',abv:'46% ABV',sub:'Bold & festive · Aged 8 years',bird:'🦅',
+    bg:'linear-gradient(150deg,#180a00,#300e00)',glow:'rgba(212,168,67,0.2)',
+    notes:[{v:'Dried Mango',l:'Top Note'},{v:'Spice & Oak',l:'Heart'},{v:'Warm & Long',l:'Finish'},{v:'46%',l:'ABV'}],
+    story:'Born for celebrations. The Rare Batch carries the warmth of a festive fire — bold dried mango on the nose, spice and oak at heart, finishing with the glow of a night well spent.',
+    ritual:['Serve over a large single ice sphere','Rim the glass with a sliver of dried mango','The bold character pairs beautifully with chaat & mithai','Share the first pour — this expression is made for company']
+  },
+  contemplative:{
+    name:'Godawan Peated',expr:'Peated Expression',abv:'48% ABV',sub:'Smoky & complex · Heritage grain',bird:'🦜',
+    bg:'linear-gradient(150deg,#050510,#0a0a20)',glow:'rgba(100,150,220,0.2)',
+    notes:[{v:'Gentle Smoke',l:'Top Note'},{v:'Dry Fruit',l:'Heart'},{v:'Complex & Dry',l:'Finish'},{v:'48%',l:'ABV'}],
+    story:'For those who think deeply. The Peated Expression carries the mystery of midnight — a gentle smoke that clears to reveal layers of complexity, like Krishna\'s own cosmic riddle.',
+    ritual:['Serve neat at room temperature','No ice — cold mutes the complexity','Take time between sips to notice each layer','Best paired with dark chocolate or roasted nuts']
+  },
+  joyful:{
+    name:'Godawan Heritage',expr:'Heritage Collection',abv:'45% ABV',sub:'Vibrant & layered · Floral & bright',bird:'🦩',
+    bg:'linear-gradient(150deg,#0a0520,#180a38)',glow:'rgba(180,100,255,0.2)',
+    notes:[{v:'Rose & Jasmine',l:'Top Note'},{v:'Vanilla & Citrus',l:'Heart'},{v:'Bright & Clean',l:'Finish'},{v:'45%',l:'ABV'}],
+    story:'Bright as the lamps on Janmashtami night. The Heritage Collection blooms with floral joy — rose and jasmine leading into a vibrant citrus heart that lifts any gathering.',
+    ritual:['Serve with a cube of ice to release the florals','Garnish with a fresh rose petal','Pairs beautifully with sweet mithai and saffron desserts','Share freely — this expression makes every moment festive']
+  },
+};
+let selOccasion=OCCASIONS[0],selMood=MOODS[1],selMusic=MUSICS[0],selGather=GATHERS[2],interacted=0,couponShown=false;
+function buildGrid(id,arr,onSel,ai=0){const g=document.getElementById(id);arr.forEach((x,i)=>{const b=document.createElement('div');b.className='opt-btn'+(i===ai?' active':'');b.innerHTML=`<span class="opt-ico">${x.ico}</span>${x.l}`;b.onclick=()=>{document.querySelectorAll('#'+id+' .opt-btn').forEach(e=>e.classList.remove('active'));b.classList.add('active');onSel(x);updateResult();track();};g.appendChild(b);});}
+buildGrid('occasionGrid',OCCASIONS,x=>selOccasion=x);
+buildGrid('moodGrid',MOODS,x=>selMood=x,1);
+buildGrid('musicGrid',MUSICS,x=>selMusic=x);
+buildGrid('gatherGrid',GATHERS,x=>selGather=x,2);
+function getExpr(){return EXPRESSIONS[selMood.id]||EXPRESSIONS.celebratory;}
+function updateResult(){
+  const ex=getExpr();
+  document.getElementById('rcStage').style.background=ex.bg;
+  document.getElementById('rcGlow').style.background=`radial-gradient(ellipse,${ex.glow},transparent 70%)`;
+  document.getElementById('rcBird').textContent=ex.bird;
+  document.getElementById('rcName').textContent=ex.name;
+  document.getElementById('rcSub').textContent=ex.sub;
+  document.getElementById('rcAbv').textContent=ex.abv;
+  document.getElementById('tastingRow').innerHTML=ex.notes.map(n=>`<div class="tn"><div class="tn-val">${n.v}</div><div class="tn-lbl">${n.l}</div></div>`).join('');
+  document.getElementById('storyText').textContent=ex.story;
+  document.getElementById('ritualSteps').innerHTML=ex.ritual.map((r,i)=>`<div class="rs"><div class="rs-num">${i+1}</div>${r}</div>`).join('');
+  document.getElementById('sumOccasion').textContent=selOccasion.l;
+  document.getElementById('sumMood').textContent=selMood.l;
+  document.getElementById('sumMusic').textContent=selMusic.l;
+  document.getElementById('sumGather').textContent=selGather.l;
+  document.getElementById('sumExpr').textContent=ex.name;
+}
+function track(){interacted++;if(interacted>=5&&!couponShown){couponShown=true;document.getElementById('coup').classList.add('show');}}
+function cc(el,code){navigator.clipboard.writeText(code).catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+function exploreGodawan(){const ex=getExpr();alert('🦚 Exploring Godawan '+ex.name+'...\n\n'+ex.abv+' · '+ex.sub+'\n\nUse KRISHNA8 for a complimentary tasting kit!\n\nVisiting Godawan website...');}
+function shareEvening(){const ex=getExpr();alert('✨ "My Janmashtami evening matched to '+ex.name+'.\n\n'+ex.bird+' '+selMood.l+' mood · '+selMusic.l+'\n\nGodawan — India\'s finest single malt. 🦚 #Janmashtami #Godawan"\n\nSharing to Instagram...');}
+updateResult();
+</script>
+</body>
+</html>

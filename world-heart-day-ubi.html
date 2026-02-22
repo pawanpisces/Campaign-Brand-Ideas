@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Heart Day — Union Bank of India</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#fff5f8;font-family:'Inter',sans-serif;color:#1a0008}
+header{background:#c0003a;padding:14px 40px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:19px;font-weight:900;color:#fff;letter-spacing:-0.5px}
+.logo span{color:rgba(255,255,255,0.5);font-size:12px;font-weight:400}
+.hpill{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;font-size:12px;font-weight:700;padding:6px 16px;border-radius:999px}
+.hero{background:linear-gradient(150deg,#6a0020,#c0003a,#6a0020);padding:46px 24px 38px;text-align:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;font-size:180px;opacity:0.05;top:50%;left:50%;transform:translate(-50%,-50%)}
+.hero-tag{color:#ffb0c8;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-family:'Sora';font-size:clamp(28px,5vw,54px);color:#fff;line-height:1.1;margin-bottom:12px;font-weight:800}
+.hero h1 span{color:#ffb0c8}
+.hero p{color:rgba(255,255,255,0.48);font-size:14px;max-width:460px;margin:0 auto;line-height:1.7}
+
+/* Dual meter */
+.meters-wrap{max-width:600px;margin:0 auto;padding:20px 20px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.meter{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 3px 14px rgba(0,0,0,0.08)}
+.meter-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.meter-lbl{font-size:12px;font-weight:700}
+.meter-num{font-size:16px;font-weight:800}
+.meter-bar{background:#f0d8e0;border-radius:999px;height:8px;overflow:hidden}
+.meter-fill{height:100%;border-radius:999px;transition:width 0.5s ease;width:0%}
+.m-heart .meter-lbl{color:#c0003a}
+.m-heart .meter-num{color:#c0003a}
+.m-heart .meter-fill{background:linear-gradient(90deg,#ff6080,#c0003a)}
+.m-fin .meter-lbl{color:#003f7a}
+.m-fin .meter-num{color:#003f7a}
+.m-fin .meter-fill{background:linear-gradient(90deg,#4080ff,#003f7a)}
+.m-fin .meter-bar{background:#d8e8f8}
+
+.flow{max-width:600px;margin:0 auto;padding:16px 20px 80px;display:flex;flex-direction:column;gap:14px}
+
+/* Section labels */
+.section-label{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px}
+.sl-heart{background:rgba(192,0,58,0.08);border:1px solid rgba(192,0,58,0.2)}
+.sl-fin{background:rgba(0,63,122,0.08);border:1px solid rgba(0,63,122,0.2)}
+.sl-ico{font-size:22px}
+.sl-text{font-size:13px;font-weight:700}
+.sl-sub{font-size:11px;color:#8a6a78;margin-top:1px}
+
+.q-card{background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 3px 14px rgba(0,0,0,0.07)}
+.q-tag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.q-tag.heart{color:#c0003a}
+.q-tag.fin{color:#003f7a}
+.q-ico{font-size:28px;display:block;margin-bottom:8px}
+.q-text{font-size:14px;font-weight:700;line-height:1.45;margin-bottom:12px}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.q-opt{padding:10px;border-radius:10px;border:1.5px solid #e8d0d8;background:#fff8fa;cursor:pointer;text-align:center;font-family:'Inter';font-size:12px;font-weight:600;color:#1a0008;transition:all 0.18s}
+.q-opt.fin-opt{border-color:#d0e0f0;background:#f5f8ff;color:#0a0a2a}
+.q-opt:hover{border-color:#c0003a}
+.q-opt.fin-opt:hover{border-color:#003f7a}
+.q-opt.active{background:#c0003a;border-color:#c0003a;color:#fff}
+.q-opt.fin-opt.active{background:#003f7a;border-color:#003f7a;color:#fff}
+
+/* Combined result */
+.result-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 36px rgba(0,0,0,0.12);display:none}
+.result-card.show{display:block;animation:fadeUp 0.4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.r-top{padding:28px 24px;text-align:center;background:linear-gradient(150deg,#6a0020,#c0003a)}
+.r-hearts{font-size:28px;letter-spacing:4px;margin-bottom:10px}
+.r-total-lbl{font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.r-total-num{font-family:'Sora';font-size:72px;font-weight:800;line-height:1;color:#ffb0c8}
+.r-total-max{font-size:18px;color:rgba(255,255,255,0.4)}
+.r-title{font-family:'Sora';font-size:22px;font-weight:800;color:#fff;margin-top:8px}
+.r-sub{font-size:13px;color:rgba(255,255,255,0.45);margin-top:4px}
+
+/* Dual score breakdown */
+.score-breakdown{display:flex;gap:0;border-top:1px solid #f0d8e0}
+.sb-item{flex:1;padding:16px 14px;text-align:center;border-right:1px solid #f0d8e0}
+.sb-item:last-child{border-right:none}
+.sb-score{font-family:'Sora';font-size:32px;font-weight:800}
+.sb-label{font-size:12px;font-weight:700;margin-top:3px}
+.sb-sub{font-size:11px;color:#8a6a78;margin-top:2px}
+
+.tips-body{padding:16px 22px 0}
+.tips-section{margin-bottom:12px}
+.ts-title{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.ts-title.heart{color:#c0003a}
+.ts-title.fin{color:#003f7a}
+.tip-list{display:flex;flex-direction:column;gap:8px}
+.tip-row{display:flex;gap:10px;padding:11px 13px;border-radius:10px;font-size:13px;line-height:1.55}
+.tip-row.heart-tip{background:#fff0f4;border:1px solid #ffd0dc}
+.tip-row.fin-tip{background:#f0f4ff;border:1px solid #d0dcf8}
+.tip-ico{font-size:18px;flex-shrink:0}
+
+.ubi-offer{margin:0 22px 12px;background:linear-gradient(135deg,#e8f0ff,#d8e8ff);border:1px solid #b0c8f0;border-radius:12px;padding:14px 16px}
+.uo-title{font-size:11px;font-weight:700;color:#003f7a;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.uo-text{font-size:13px;color:#003f7a;line-height:1.55}
+
+.act-row{display:flex;gap:10px;padding:0 22px 20px}
+.act-btn{flex:1;padding:14px;border-radius:12px;border:none;cursor:pointer;font-family:'Inter';font-size:14px;font-weight:700;transition:all 0.18s}
+.act-p{background:#c0003a;color:#fff}
+.act-p:hover{background:#8a0028}
+.act-s{background:#003f7a;color:#fff}
+.act-s:hover{background:#001840}
+.coup{background:linear-gradient(135deg,#6a0020,#c0003a);border:1px solid #ffb0c8;border-radius:18px;padding:26px;text-align:center;display:none}
+.coup.show{display:block;animation:pop 0.45s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes pop{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
+.coup-ico{font-size:38px;margin-bottom:10px}
+.coup-title{font-family:'Sora';font-size:22px;color:#fff;margin-bottom:6px;font-weight:800}
+.coup-sub{font-size:13px;color:rgba(255,255,255,0.45);margin-bottom:16px;line-height:1.5}
+.coup-code{background:rgba(255,255,255,0.08);border:1.5px dashed #ffb0c8;border-radius:10px;padding:12px;font-family:monospace;font-size:22px;color:#ffb0c8;letter-spacing:5px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px}
+.coup-note{font-size:11px;color:rgba(255,255,255,0.28)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Union Bank of India <span>Your Trusted Partner</span></div>
+  <div class="hpill">❤️ World Heart Day · 29 Sept</div>
+</header>
+<div class="hero">
+  <div class="hero-bg">❤️</div>
+  <div class="hero-tag">World Heart Day · 29 September 2025</div>
+  <h1>A Healthy Heart<br>Needs a <span>Healthy Wallet</span></h1>
+  <p>Financial stress is one of India's top causes of heart disease. World Heart Day, check both your heart health and your financial wellness — together they tell the real story.</p>
+</div>
+<div class="meters-wrap">
+  <div class="meter m-heart">
+    <div class="meter-top"><span class="meter-lbl">❤️ Heart Score</span><span class="meter-num" id="heartNum">0</span></div>
+    <div class="meter-bar"><div class="meter-fill" id="heartFill"></div></div>
+  </div>
+  <div class="meter m-fin">
+    <div class="meter-top"><span class="meter-lbl">💙 Finance Score</span><span class="meter-num" id="finNum">0</span></div>
+    <div class="meter-bar"><div class="meter-fill" id="finFill"></div></div>
+  </div>
+</div>
+
+<div class="flow">
+  <!-- Heart questions -->
+  <div class="section-label sl-heart"><span class="sl-ico">❤️</span><div><div class="sl-text">Heart Health Check</div><div class="sl-sub">4 questions about your physical habits</div></div></div>
+  <div id="heartWrap"></div>
+
+  <!-- Financial questions -->
+  <div class="section-label sl-fin"><span class="sl-ico">💙</span><div><div class="sl-text">Financial Wellness Check</div><div class="sl-sub">4 questions about your financial stress</div></div></div>
+  <div id="finWrap"></div>
+
+  <!-- RESULT -->
+  <div class="result-card" id="resultCard">
+    <div class="r-top">
+      <div class="r-hearts">❤️ 💙 ❤️</div>
+      <div class="r-total-lbl">Total Wellness Score</div>
+      <div><span class="r-total-num" id="rTotalNum">0</span><span class="r-total-max"> / 100</span></div>
+      <div class="r-title" id="rTitle">Balanced & Aware</div>
+      <div class="r-sub" id="rSub">Your heart and wallet are telling the same story</div>
+    </div>
+    <div class="score-breakdown">
+      <div class="sb-item"><div class="sb-score" style="color:#c0003a" id="sbHeart">0</div><div class="sb-label" style="color:#c0003a">Heart Score</div><div class="sb-sub" id="sbHeartSub">—</div></div>
+      <div class="sb-item"><div class="sb-score" style="color:#003f7a" id="sbFin">0</div><div class="sb-label" style="color:#003f7a">Finance Score</div><div class="sb-sub" id="sbFinSub">—</div></div>
+    </div>
+    <div class="tips-body">
+      <div class="tips-section">
+        <div class="ts-title heart">❤️ Heart Health Tips</div>
+        <div class="tip-list" id="heartTips"></div>
+      </div>
+      <div class="tips-section">
+        <div class="ts-title fin">💙 UBI Financial Wellness Tips</div>
+        <div class="tip-list" id="finTips"></div>
+      </div>
+    </div>
+    <div class="ubi-offer">
+      <div class="uo-title">💙 Union Bank for Your Financial Wellness</div>
+      <div class="uo-text" id="ubiOfferText">Discover UBI's zero-fee health savings accounts, auto-SIP investments, and free financial health checkups at any branch.</div>
+    </div>
+    <div class="act-row">
+      <button class="act-btn act-p" onclick="shareScore()">❤️ Share My Score</button>
+      <button class="act-btn act-s" onclick="visitUBI()">💙 UBI Financial Wellness</button>
+    </div>
+  </div>
+
+  <div class="coup" id="coup">
+    <div class="coup-ico">❤️</div>
+    <div class="coup-title">World Heart Day Special</div>
+    <div class="coup-sub">Open a UBI savings account today — zero fees for 1 year<br>+ free financial health checkup at any UBI branch</div>
+    <div class="coup-code" onclick="cc(this,'HEART29')">HEART29</div>
+    <div class="coup-note">Valid 29 Sept – 5 Oct 2025 · Tap to copy</div>
+  </div>
+</div>
+<script>
+const HEART_QS=[
+  {ico:'🏃',tag:'Activity',q:'How often do you exercise or walk?',opts:[['Rarely / never',3],['1–2 times a week',7],['3–4 times a week',12],['Daily — 30+ mins',15]],tips:{0:'Even a 10-minute daily walk reduces heart disease risk by 20%. Start today — your heart will thank you.',1:'Good start! Try to reach 30 minutes of moderate exercise 5 days a week.',2:'Excellent! Regular exercise is the single most powerful thing you can do for your heart.',3:'Outstanding! Daily exercise puts you in the healthiest 10% of Indians.'}},
+  {ico:'🥗',tag:'Diet',q:'How would you describe your diet?',opts:[['Lots of oily & processed food',3],['Mostly home food, some junk',8],['Balanced with fruits & vegetables',12],['Very conscious — minimal oil & salt',13]],tips:{0:'High-sodium, oily food is the leading cause of hypertension in India. Start with one home-cooked meal daily.',1:'Home food is a great foundation. Try replacing one snack with a fruit each day.',2:'A balanced diet is protecting your arteries. Keep going.',3:'Your dietary discipline is giving your heart years of extra life.'}},
+  {ico:'😴',tag:'Sleep',q:'How much sleep do you get nightly?',opts:[['Less than 5 hours',2],['5–6 hours',6],['7–8 hours',10],['8+ hours consistently',10]],tips:{0:'Chronic sleep deprivation raises heart attack risk by 200%. Sleep is not a luxury — it is medicine.',1:'Even 1 extra hour of sleep reduces blood pressure and inflammation.',2:'7–8 hours is exactly what your heart needs. Protect this.',3:'Excellent! Consistent deep sleep is one of the best heart protections available.'}},
+  {ico:'🚬',tag:'Stress & Habits',q:'Do you smoke or face very high daily stress?',opts:[['Smoke + high stress',2],['High daily stress only',6],['Low stress, no smoking',10],['Very calm, stress managed',12]],tips:{0:'Smoking is the single biggest preventable cause of heart disease. Please seek support to quit — it is never too late.',1:'Chronic stress raises cortisol and blood pressure. 10 minutes of daily breathing or walking can significantly help.',2:'A calm lifestyle is protecting your heart. Maintain it — stress creeps back slowly.',3:'You have mastered one of the hardest parts of heart health. Stress management is rare and powerful.'}},
+];
+const FIN_QS=[
+  {ico:'😰',tag:'Financial Stress',q:'How often do you feel stressed about money?',opts:[['Almost every day',3],['Several times a week',6],['Occasionally',10],['Rarely — I feel in control',12]],tips:{0:'Constant financial anxiety triggers chronic cortisol — directly damaging your heart. UBI\'s free financial counselling can help you make a plan.',1:'Frequent money stress is affecting your health. Even a basic monthly budget reduces anxiety significantly.',2:'Occasional stress is normal. Building a 3-month emergency fund removes most financial anxiety.',3:'Financial peace of mind is a major heart health asset. Very few people achieve this — protect it.'}},
+  {ico:'💳',tag:'Debt Burden',q:'How do you feel about your current debt?',opts:[['Heavily burdened — struggling',3],['Managing but it feels heavy',7],['Comfortable with my debt',11],['No debt or very manageable',12]],tips:{0:'Heavy debt stress is linked to hypertension and irregular heartbeat. UBI offers debt consolidation loans at lower interest rates.',1:'Debt that feels heavy creates ongoing anxiety. UBI\'s balance transfer options may reduce your monthly burden.',2:'Being comfortable with debt is a healthy position. Keep payments automated so you never miss a deadline.',3:'Low or no debt means low financial stress — and a significantly healthier heart over your lifetime.'}},
+  {ico:'🛡️',tag:'Financial Safety Net',q:'Do you have an emergency fund or insurance?',opts:[['No savings, no insurance',2],['Some savings, no insurance',6],['Insurance but no emergency fund',9],['Both emergency fund + insurance',12]],tips:{0:'A single unexpected event without savings or insurance creates severe financial shock — directly linked to cardiac events. UBI\'s savings plans start at ₹500/month.',1:'Insurance is the most urgent next step. A health + term policy costs less than you think at your age.',2:'Your insurance protects your family but your emergency fund protects your heart. Start one with ₹1,000/month.',3:'You have true financial protection. This safety net is keeping your stress — and your blood pressure — lower.'}},
+  {ico:'📈',tag:'Financial Future',q:'How confident are you about your financial future?',opts:[['Very anxious — no plan',3],['Uncertain — some plan',7],['Reasonably confident',11],['Very confident — clear plan',12]],tips:{0:'Uncertainty about the future is one of the biggest triggers of chronic stress. UBI\'s free financial planning service can help you build a clear roadmap.',1:'Having some plan is a solid start. Book a free UBI financial wellness session to sharpen it.',2:'Financial confidence is protecting your mental and heart health. Keep building your plan.',3:'A clear financial future removes one of life\'s biggest stressors. Your heart is genuinely healthier for it.'}},
+];
+
+let heartAnswers={},finAnswers={},heartScore=0,finScore=0,interacted=0,couponShown=false;
+
+function buildQs(arr,containerId,type){
+  const wrap=document.getElementById(containerId);
+  arr.forEach((q,qi)=>{
+    const card=document.createElement('div');card.className='q-card';
+    card.innerHTML=`<div class="q-tag ${type}">${type==='heart'?'❤️':'💙'} ${q.tag}</div><span class="q-ico">${q.ico}</span><div class="q-text">${q.q}</div><div class="q-opts">${q.opts.map((o,oi)=>`<div class="q-opt ${type==='fin'?'fin-opt':''}" id="${type}${qi}_${oi}" onclick="pick('${type}',${qi},${oi},${o[1]})">${o[0]}</div>`).join('')}</div>`;
+    wrap.appendChild(card);
+  });
+}
+buildQs(HEART_QS,'heartWrap','heart');
+buildQs(FIN_QS,'finWrap','fin');
+
+function pick(type,qi,oi,pts){
+  document.querySelectorAll(`[id^="${type}${qi}_"]`).forEach(x=>x.classList.remove('active'));
+  document.getElementById(`${type}${qi}_${oi}`).classList.add('active');
+  if(type==='heart'){heartAnswers[qi]={oi,pts};}
+  else{finAnswers[qi]={oi,pts};}
+  updateMeters();track();
+  if(Object.keys(heartAnswers).length===4&&Object.keys(finAnswers).length===4)setTimeout(showResult,400);
+}
+function updateMeters(){
+  heartScore=Math.min(Object.values(heartAnswers).reduce((s,a)=>s+a.pts,0),50);
+  finScore=Math.min(Object.values(finAnswers).reduce((s,a)=>s+a.pts,0),50);
+  document.getElementById('heartFill').style.width=(heartScore/50*100)+'%';
+  document.getElementById('finFill').style.width=(finScore/50*100)+'%';
+  document.getElementById('heartNum').textContent=heartScore;
+  document.getElementById('finNum').textContent=finScore;
+}
+function showResult(){
+  const total=heartScore+finScore;
+  const levels=[
+    {min:0,max:40,title:'Needs Attention',sub:'Both scores need urgent care — start with small daily steps'},
+    {min:41,max:60,title:'Building Wellness',sub:'You\'re on the path — consistent habits will transform both scores'},
+    {min:61,max:80,title:'Balanced & Aware',sub:'Solid foundation in both heart and finances — keep building'},
+    {min:81,max:100,title:'Thriving & Protected',sub:'You are in the top tier of total wellness in India'},
+  ];
+  const lv=levels.find(l=>total>=l.min&&total<=l.max)||levels[2];
+  document.getElementById('rTotalNum').textContent=total;
+  document.getElementById('rTitle').textContent=lv.title;
+  document.getElementById('rSub').textContent=lv.sub;
+  document.getElementById('sbHeart').textContent=heartScore+'/50';
+  document.getElementById('sbFin').textContent=finScore+'/50';
+  document.getElementById('sbHeartSub').textContent=heartScore>=40?'Strong heart habits':heartScore>=25?'Building heart health':'Needs heart focus';
+  document.getElementById('sbFinSub').textContent=finScore>=40?'Financially secure':finScore>=25?'Building financial wellness':'Needs financial focus';
+  const hTips=Object.entries(heartAnswers).map(([qi,{oi}])=>({ico:HEART_QS[qi].ico,tip:HEART_QS[qi].tips[oi]}));
+  const fTips=Object.entries(finAnswers).map(([qi,{oi}])=>({ico:FIN_QS[qi].ico,tip:FIN_QS[qi].tips[oi]}));
+  document.getElementById('heartTips').innerHTML=hTips.map(t=>`<div class="tip-row heart-tip"><div class="tip-ico">${t.ico}</div><div>${t.tip}</div></div>`).join('');
+  document.getElementById('finTips').innerHTML=fTips.map(t=>`<div class="tip-row fin-tip"><div class="tip-ico">${t.ico}</div><div>${t.tip}</div></div>`).join('');
+  const ubiText=finScore<25?'UBI\'s free financial counselling and zero-fee savings accounts are designed for people starting their wellness journey. Visit your nearest branch for a free consultation.':finScore<40?'UBI\'s auto-SIP and health savings plans can help you build the emergency fund and insurance cover your heart health needs.':'Excellent financial habits. UBI\'s wealth management services can help you grow your financial security even further.';
+  document.getElementById('ubiOfferText').textContent=ubiText;
+  document.getElementById('resultCard').classList.add('show');
+  document.getElementById('coup').classList.add('show');
+}
+function track(){interacted++;if(interacted>=5&&!couponShown){couponShown=true;document.getElementById('coup').classList.add('show');}}
+function cc(el,code){navigator.clipboard.writeText(code).catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+function shareScore(){const t=heartScore+finScore;alert('❤️ "My World Heart Day Wellness Score: '+t+'/100\n\nHeart: '+heartScore+'/50 · Finance: '+finScore+'/50\n\nFinancial stress IS heart stress.\nCheck yours → HEART29 for UBI free account 💙"\n\nSharing to WhatsApp...');}
+function visitUBI(){alert('💙 Opening Union Bank of India financial wellness portal...\n\nFree financial health checkup at any UBI branch.\nUse HEART29 for zero-fee savings account!\n\nTake care of your wallet. Take care of your heart. ❤️');}
+</script>
+</body>
+</html>

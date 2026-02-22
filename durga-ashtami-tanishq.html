@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Durga Ashtami — Tanishq</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0600;--surface:#130e02;--card:#1a1404;--border:#2e2408;
+  --gold:#c8961e;--light-gold:#e8b840;--pale-gold:#f5e0a0;
+  --crimson:#8a1020;--deep:#0a0600;
+  --text:#f0e0c0;--muted:rgba(240,224,192,0.45)
+}
+body{background:var(--bg);font-family:'Jost',sans-serif;color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* Grain overlay */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.5}
+
+header{position:relative;z-index:10;background:rgba(10,6,0,0.95);border-bottom:1px solid var(--border);padding:14px 36px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Cormorant Garamond';font-size:24px;font-weight:700;color:var(--light-gold);letter-spacing:3px}
+.logo-sub{font-size:10px;font-weight:300;color:var(--muted);letter-spacing:4px;text-transform:uppercase;display:block;margin-top:-2px}
+.hpill{background:rgba(200,150,30,0.1);border:1px solid rgba(200,150,30,0.35);color:var(--gold);font-size:11px;font-weight:500;padding:6px 16px;border-radius:999px;letter-spacing:1px}
+
+/* HERO */
+.hero{position:relative;z-index:2;padding:54px 24px 40px;text-align:center;overflow:hidden}
+.hero-mandala{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:500px;height:500px;border-radius:50%;background:radial-gradient(ellipse,rgba(200,150,30,0.06) 0%,transparent 65%);pointer-events:none}
+.hero-ring1{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:320px;height:320px;border-radius:50%;border:1px solid rgba(200,150,30,0.08);animation:slowSpin 40s linear infinite}
+.hero-ring2{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:220px;height:220px;border-radius:50%;border:1px solid rgba(200,150,30,0.12);animation:slowSpin 28s linear infinite reverse}
+@keyframes slowSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hero-tag{position:relative;z-index:2;font-size:10px;font-weight:500;letter-spacing:6px;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.hero h1{position:relative;z-index:2;font-family:'Cormorant Garamond';font-size:clamp(34px,6vw,68px);font-weight:700;line-height:1.05;margin-bottom:14px;color:var(--pale-gold)}
+.hero h1 em{display:block;font-style:italic;color:var(--light-gold)}
+.hero p{position:relative;z-index:2;font-size:13px;color:var(--muted);max-width:420px;margin:0 auto 28px;line-height:1.85;font-weight:300}
+
+/* Progress */
+.progress-strip{position:relative;z-index:2;display:inline-flex;align-items:center;gap:12px;background:rgba(200,150,30,0.05);border:1px solid var(--border);border-radius:999px;padding:9px 20px}
+.ps-jewels{display:flex;gap:4px}
+.pj{width:8px;height:8px;border-radius:50%;background:var(--border);transition:all 0.5s;border:1px solid transparent}
+.pj.lit{background:var(--gold);border-color:var(--light-gold);box-shadow:0 0 6px rgba(200,150,30,0.5)}
+.ps-text{font-size:11px;color:var(--muted);font-weight:400;letter-spacing:1px}
+.ps-num{font-family:'Cormorant Garamond';font-size:20px;font-weight:700;color:var(--light-gold)}
+
+/* FORMS GRID */
+.forms-section{position:relative;z-index:2;max-width:580px;margin:32px auto 0;padding:0 20px}
+.fs-label{text-align:center;font-size:10px;font-weight:500;letter-spacing:5px;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.forms-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:26px}
+.form-tile{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 8px 14px;cursor:pointer;text-align:center;transition:all 0.3s;position:relative;overflow:hidden}
+.form-tile::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(200,150,30,0),transparent);transition:opacity 0.3s;opacity:0}
+.form-tile:hover:not(.done){transform:translateY(-4px);border-color:rgba(200,150,30,0.4)}
+.form-tile:hover:not(.done)::after{opacity:1;background:radial-gradient(ellipse at 50% 0%,rgba(200,150,30,0.1),transparent)}
+.form-tile.done{border-color:var(--gold)}
+.form-tile.done::after{opacity:1;background:radial-gradient(ellipse at 50% 100%,rgba(200,150,30,0.08),transparent)}
+.ft-num{position:absolute;top:6px;left:8px;font-size:10px;font-weight:600;color:var(--border);font-family:'Cormorant Garamond';transition:color 0.3s}
+.form-tile.done .ft-num{color:var(--gold)}
+.ft-check{position:absolute;top:6px;right:8px;font-size:11px;color:var(--gold);opacity:0;transition:opacity 0.3s}
+.form-tile.done .ft-check{opacity:1}
+.ft-ico{font-size:26px;display:block;margin-bottom:6px}
+.ft-name{font-family:'Cormorant Garamond';font-size:13px;font-weight:600;color:var(--text);line-height:1.2}
+.ft-sub{font-size:9px;color:var(--muted);margin-top:3px;font-weight:300;letter-spacing:0.5px}
+
+/* REVEAL CARD */
+.reveal-wrap{position:relative;z-index:2;max-width:580px;margin:0 auto;padding:0 20px}
+.reveal-card{background:var(--card);border-radius:24px;border:1px solid var(--border);overflow:hidden;display:none}
+.reveal-card.show{display:block;animation:luxuryReveal 0.5s cubic-bezier(0.34,1.2,0.64,1)}
+@keyframes luxuryReveal{from{opacity:0;transform:translateY(20px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* Jewel header — visual centrepiece */
+.rc-jewel-header{padding:30px 24px 22px;text-align:center;border-bottom:1px solid var(--border);position:relative;overflow:hidden;background:linear-gradient(160deg,#1a1404,#0f0a02)}
+.rjh-glow{position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:200px;height:100px;background:radial-gradient(ellipse,rgba(200,150,30,0.15),transparent 70%)}
+.rjh-form-num{font-size:9px;font-weight:500;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;position:relative;z-index:2}
+.rjh-ico{font-size:56px;display:block;margin-bottom:12px;position:relative;z-index:2;animation:jewelShimmer 3s ease-in-out infinite}
+@keyframes jewelShimmer{0%,100%{filter:drop-shadow(0 4px 12px rgba(200,150,30,0.3))}50%{filter:drop-shadow(0 8px 24px rgba(200,150,30,0.6))}}
+.rjh-form-name{font-family:'Cormorant Garamond';font-size:26px;font-weight:700;color:var(--pale-gold);letter-spacing:1px;position:relative;z-index:2}
+.rjh-form-meaning{font-size:12px;color:var(--muted);margin-top:5px;font-weight:300;letter-spacing:1px;font-style:italic;position:relative;z-index:2}
+
+/* Shakti power strip */
+.shakti-strip{display:flex;align-items:center;gap:10px;padding:14px 22px;border-bottom:1px solid var(--border);background:rgba(200,150,30,0.04)}
+.ss-label{font-size:9px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+.ss-power{font-family:'Cormorant Garamond';font-size:16px;font-style:italic;color:var(--text);flex:1}
+
+/* Jewellery reveal */
+.jewel-reveal{padding:22px 24px}
+.jr-tag{font-size:9px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.jr-piece{display:flex;align-items:flex-start;gap:16px;margin-bottom:18px}
+.jr-ico{font-size:44px;flex-shrink:0;filter:drop-shadow(0 4px 12px rgba(200,150,30,0.25))}
+.jr-info{flex:1}
+.jr-name{font-family:'Cormorant Garamond';font-size:20px;font-weight:700;color:var(--pale-gold);line-height:1}
+.jr-collection{font-size:11px;color:var(--gold);margin-top:3px;letter-spacing:1px}
+.jr-desc{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.72;font-weight:300}
+.jr-price{display:inline-block;background:rgba(200,150,30,0.1);border:1px solid rgba(200,150,30,0.25);border-radius:999px;padding:4px 14px;font-size:12px;font-weight:600;color:var(--light-gold);margin-top:8px;letter-spacing:0.5px}
+
+.deity-desc{background:rgba(200,150,30,0.04);border:1px solid var(--border);border-radius:14px;padding:14px 16px;font-size:12px;color:var(--muted);line-height:1.72;font-weight:300;font-style:italic}
+.deity-desc strong{color:var(--light-gold);font-style:normal;font-weight:600}
+
+/* Nav */
+.rc-nav{display:flex;gap:10px;padding:0 24px 22px}
+.rc-btn{flex:1;padding:13px;border-radius:12px;border:none;cursor:pointer;font-family:'Jost';font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;transition:all 0.2s}
+.rc-primary{background:linear-gradient(135deg,#c8961e,#a07010);color:#0a0600}
+.rc-primary:hover{opacity:0.88}
+.rc-primary:disabled{opacity:0.3;cursor:not-allowed}
+.rc-secondary{background:rgba(240,224,192,0.05);color:var(--muted);border:1px solid var(--border)}
+
+/* COMPLETION */
+.completion{display:none;position:relative;z-index:2;max-width:580px;margin:26px auto 0;padding:0 20px 80px}
+.completion.show{display:block;animation:luxuryReveal 0.5s ease}
+.comp-card{border:1px solid rgba(200,150,30,0.4);border-radius:24px;padding:32px 24px;text-align:center;background:linear-gradient(160deg,#1a1404,#0f0a02,#130e02);margin-bottom:14px}
+.comp-crown{font-size:60px;display:block;margin-bottom:14px;animation:crownFloat 3s ease-in-out infinite}
+@keyframes crownFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.comp-title{font-family:'Cormorant Garamond';font-size:28px;font-weight:700;color:var(--light-gold);letter-spacing:2px;margin-bottom:8px}
+.comp-sub{font-size:13px;color:var(--muted);line-height:1.78;max-width:380px;margin:0 auto 22px;font-weight:300}
+.collection-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
+.cg-item{background:rgba(200,150,30,0.06);border:1px solid rgba(200,150,30,0.18);border-radius:12px;padding:10px 6px;text-align:center}
+.cg-ico{font-size:20px;display:block;margin-bottom:4px}
+.cg-lbl{font-size:9px;font-weight:500;color:var(--muted);letter-spacing:0.5px;line-height:1.3}
+
+/* COUPON */
+.coup-wrap{display:none;position:relative;z-index:2;max-width:580px;margin:0 auto;padding:0 20px 80px}
+.coup-wrap.show{display:block;animation:popShimmer 0.6s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes popShimmer{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
+.coup-inner{background:linear-gradient(160deg,#0a0600,#1a1404);border:1.5px solid var(--gold);border-radius:22px;padding:30px;text-align:center;position:relative;overflow:hidden}
+.coup-glow1{position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:260px;height:90px;background:radial-gradient(ellipse,rgba(200,150,30,0.25),transparent 70%)}
+.coup-glow2{position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);width:180px;height:60px;background:radial-gradient(ellipse,rgba(200,150,30,0.1),transparent 70%)}
+.coup-ico{font-size:44px;margin-bottom:12px;position:relative;z-index:2}
+.coup-title{font-family:'Cormorant Garamond';font-size:26px;font-weight:700;color:var(--light-gold);letter-spacing:2px;margin-bottom:8px;position:relative;z-index:2}
+.coup-sub{font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.65;font-weight:300;position:relative;z-index:2}
+.coup-divider{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 20px;position:relative;z-index:2}
+.coup-code{background:rgba(200,150,30,0.08);border:1.5px dashed var(--gold);border-radius:12px;padding:16px;font-family:monospace;font-size:26px;color:var(--light-gold);letter-spacing:8px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px;position:relative;z-index:2;transition:background 0.2s}
+.coup-code:hover{background:rgba(200,150,30,0.14)}
+.coup-note{font-size:11px;color:rgba(240,224,192,0.2);position:relative;z-index:2;letter-spacing:0.5px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">TANISHQ <span class="logo-sub">A Tata Enterprise</span></div>
+  <div class="hpill">🔱 Durga Ashtami · 19 Oct</div>
+</header>
+
+<div class="hero">
+  <div class="hero-mandala"></div>
+  <div class="hero-ring1"></div>
+  <div class="hero-ring2"></div>
+  <div class="hero-tag">Durga Ashtami · 19 October 2025</div>
+  <h1>The 8 Jewels<br><em>of Shakti.</em></h1>
+  <p>Maa Durga takes 8 divine forms — each a different power, each a different grace. Tanishq honours each form with a jewel worthy of her Shakti. Discover all 8.</p>
+  <div class="progress-strip">
+    <div class="ps-jewels" id="psJewels"></div>
+    <div class="ps-text">forms explored</div>
+    <div class="ps-num" id="psNum">0 / 8</div>
+  </div>
+</div>
+
+<div class="forms-section">
+  <div class="fs-label">Tap each form to reveal its jewel</div>
+  <div class="forms-grid" id="formsGrid"></div>
+</div>
+
+<div class="reveal-wrap">
+  <div class="reveal-card" id="revealCard">
+    <div class="rc-jewel-header">
+      <div class="rjh-glow"></div>
+      <div class="rjh-form-num" id="rjhNum">Form 1 of 8</div>
+      <span class="rjh-ico" id="rjhIco">🪷</span>
+      <div class="rjh-form-name" id="rjhName">—</div>
+      <div class="rjh-form-meaning" id="rjhMeaning">—</div>
+    </div>
+    <div class="shakti-strip">
+      <div class="ss-label">Her Shakti</div>
+      <div class="ss-power" id="ssShakti">—</div>
+    </div>
+    <div class="jewel-reveal">
+      <div class="jr-tag">🪙 Tanishq Jewel for This Form</div>
+      <div class="jr-piece">
+        <div class="jr-ico" id="jrIco">💍</div>
+        <div class="jr-info">
+          <div class="jr-name" id="jrName">—</div>
+          <div class="jr-collection" id="jrCollection">—</div>
+          <div class="jr-desc" id="jrDesc">—</div>
+          <span class="jr-price" id="jrPrice">—</span>
+        </div>
+      </div>
+      <div class="deity-desc" id="deityDesc">—</div>
+    </div>
+    <div class="rc-nav">
+      <button class="rc-btn rc-secondary" onclick="prevForm()">← Prev</button>
+      <button class="rc-btn rc-primary" id="rcNextBtn" onclick="nextForm()">Next Form →</button>
+    </div>
+  </div>
+</div>
+
+<div class="completion" id="completion">
+  <div class="comp-card">
+    <span class="comp-crown">👑</span>
+    <div class="comp-title">Complete Shakti Collection</div>
+    <div class="comp-sub">You have journeyed through all 8 divine forms of Maa Durga. 8 jewels. 8 powers. 8 expressions of the divine feminine — each one yours to carry.</div>
+    <div class="collection-grid" id="collectionGrid"></div>
+  </div>
+</div>
+
+<div class="coup-wrap" id="coup">
+  <div class="coup-inner">
+    <div class="coup-glow1"></div>
+    <div class="coup-glow2"></div>
+    <div class="coup-ico">🔱</div>
+    <div class="coup-title">Your Shakti Offer</div>
+    <div class="coup-divider"></div>
+    <div class="coup-sub">15% off the Tanishq Durga Ashtami Collection<br>+ complimentary gift box with every purchase</div>
+    <div class="coup-code" onclick="cc(this,'SHAKTI15')">SHAKTI15</div>
+    <div class="coup-note">Valid 17–21 Oct 2025 · All Tanishq stores & tanishq.com · Tap to copy</div>
+  </div>
+</div>
+
+<script>
+const FORMS = [
+  {
+    ico:'🏔️', name:'Shailaputri', meaning:'Daughter of the Mountain',
+    shakti:'Unshakeable Strength & Grounded Power',
+    jewel:'💛', jname:'Parvat Haar', collection:'Tanishq Heritage Collection',
+    jdesc:'A substantial gold choker necklace with hand-engraved mountain motifs and temple-style detailing — bold, grounded, impossibly strong.',
+    jprice:'₹48,000 – ₹1,20,000',
+    deity:'The first form of Durga. She is the daughter of Himavat, King of the Himalayas — representing the steady, immovable strength of the mountains from which she came. She teaches that true power is not force — it is rootedness.'
+  },
+  {
+    ico:'📿', name:'Brahmacharini', meaning:'The Devoted One',
+    shakti:'Devotion, Discipline & Inner Fire',
+    jewel:'🤍', jname:'Tapasya Chain', collection:'Tanishq Eternal Collection',
+    jdesc:'A delicate single-strand diamond mangalsutra with a centre pendant of intertwined devotion rings — pure, restrained, deeply meaningful.',
+    jprice:'₹32,000 – ₹85,000',
+    deity:'The second form: she walks barefoot, carries a rosary and water pot, and practises intense austerities. She represents the path of single-pointed devotion and the inner fire that burns away all impurity. Her power is discipline as love.'
+  },
+  {
+    ico:'🔔', name:'Chandraghanta', meaning:'She Who Bears the Moon Bell',
+    shakti:'Courage, Battle-Ready Grace',
+    jewel:'🌙', jname:'Soma Jhumka', collection:'Tanishq Celestial Collection',
+    jdesc:'Crescent-shaped chandelier earrings in white gold with diamonds tracing the lunar arc — celestial, fierce, and breathtakingly elegant.',
+    jprice:'₹28,000 – ₹72,000',
+    deity:'The third form: she bears a half-moon shaped like a bell on her forehead. Her roar thunders through the cosmos, spreading terror among enemies. She bestows grace and bravery — the courage of someone utterly at peace with their own power.'
+  },
+  {
+    ico:'🌞', name:'Kushmanda', meaning:'The Creator of the Universe',
+    shakti:'Creative Energy & Radiant Light',
+    jewel:'☀️', jname:'Surya Maang Tikka', collection:'Tanishq Regal Collection',
+    jdesc:'A statement maang tikka with a radiating sun motif in 22kt yellow gold, surrounded by warm citrine stones — brilliant, bold, life-giving.',
+    jprice:'₹18,000 – ₹55,000',
+    deity:'The fourth form: she created the universe with a smile, and her body shines with the luminosity of the sun. She resides in the sun\'s core and gives light to all. She represents creative energy — the divine joy of bringing something beautiful into being.'
+  },
+  {
+    ico:'🌸', name:'Skandamata', meaning:'Mother of Skanda (Kartikeya)',
+    shakti:'Nurturing Love & Fierce Protection',
+    jewel:'🌺', jname:'Lotus Bangle Set', collection:'Tanishq Pushpa Collection',
+    jdesc:'A trio of stacking bangles — one lotus-textured gold, one diamond-studded, one enamel — representing the three aspects of a mother\'s love.',
+    jprice:'₹24,000 – ₹68,000',
+    deity:'The fifth form: she holds her infant son Kartikeya on her lap while bearing four arms and riding a lion. She represents the love that is simultaneously tender and absolutely ferocious — the love that would move mountains to protect what is held dear.'
+  },
+  {
+    ico:'⚔️', name:'Katyayani', meaning:'The Warrior Goddess',
+    shakti:'Justice, Courage & Fearless Action',
+    jewel:'🔴', jname:'Yodha Haar', collection:'Tanishq Shakti Collection',
+    jdesc:'A bold ruby-studded gold necklace with warrior-inspired geometric links — deep red stones symbolising blood, bravery, and the refusal to yield.',
+    jprice:'₹55,000 – ₹1,80,000',
+    deity:'The sixth form: born from the combined energies of Brahma, Vishnu, and Shiva to destroy the demon Mahishasura. She is the goddess of righteous anger — the form that rises when patience ends and justice must be served. Fierce, direct, unstoppable.'
+  },
+  {
+    ico:'🌑', name:'Kalaratri', meaning:'The Dark Night',
+    shakti:'Fearlessness & Destruction of Ignorance',
+    jewel:'🖤', jname:'Krishna Neel Ring', collection:'Tanishq Midnight Collection',
+    jdesc:'A dramatic black diamond cocktail ring in oxidised gold — deep, complex, utterly unforgettable. For the woman who needs no approval.',
+    jprice:'₹38,000 – ₹1,10,000',
+    deity:'The seventh form: dark as night, wild hair, riding a donkey. She is terrifying — and she is the most benevolent. She destroys darkness with darkness. Her gift is fearlessness — she removes all fear from her devotees, for she herself fears nothing.'
+  },
+  {
+    ico:'🕊️', name:'Mahagauri', meaning:'The Supremely Fair One',
+    shakti:'Purity, Grace & Spiritual Liberation',
+    jewel:'✨', jname:'Shuddhi Diamond Set', collection:'Tanishq Diamond Aria Collection',
+    jdesc:'A complete solitaire set — necklace, earrings, and ring in pure white gold with flawless diamonds — serene, luminous, and perfectly pure.',
+    jprice:'₹80,000 – ₹3,50,000',
+    deity:'The eighth and most serene form: she is pure white — her complexion radiant from years of extreme austerity that cleansed all impurity. She is the promise at the end of the journey: that after all the darkness, difficulty, and battle, what remains is pure, radiant grace.'
+  },
+];
+
+let explored = new Set(), currentForm = 0;
+
+// Build progress dots
+const psJewels = document.getElementById('psJewels');
+for(let i=0;i<8;i++){const d=document.createElement('div');d.className='pj';d.id='pj'+i;psJewels.appendChild(d);}
+
+// Build grid
+const grid = document.getElementById('formsGrid');
+FORMS.forEach((form, i) => {
+  const tile = document.createElement('div'); tile.className='form-tile'; tile.id='ft'+i;
+  tile.innerHTML=`<span class="ft-num">0${i+1}</span><span class="ft-check">✦</span><span class="ft-ico">${form.ico}</span><div class="ft-name">${form.name}</div><div class="ft-sub">${form.meaning}</div>`;
+  tile.onclick = () => revealForm(i);
+  grid.appendChild(tile);
+});
+
+function revealForm(i) {
+  explored.add(i); currentForm = i;
+  const f = FORMS[i];
+  // Style tile
+  const tile = document.getElementById('ft'+i);
+  tile.classList.add('done');
+  tile.style.borderColor = 'var(--gold)';
+  tile.querySelector('.ft-ico').style.filter = 'drop-shadow(0 0 8px rgba(200,150,30,0.5))';
+  // Progress
+  const n = explored.size;
+  document.getElementById('psNum').textContent = n + ' / 8';
+  document.getElementById('pj'+(n-1)).classList.add('lit');
+  // Populate card
+  document.getElementById('rjhNum').textContent = 'Form '+(i+1)+' of 8';
+  document.getElementById('rjhIco').textContent = f.ico;
+  document.getElementById('rjhName').textContent = f.name;
+  document.getElementById('rjhMeaning').textContent = f.meaning;
+  document.getElementById('ssShakti').textContent = f.shakti;
+  document.getElementById('jrIco').textContent = f.jewel;
+  document.getElementById('jrName').textContent = f.jname;
+  document.getElementById('jrCollection').textContent = f.collection;
+  document.getElementById('jrDesc').textContent = f.jdesc;
+  document.getElementById('jrPrice').textContent = f.jprice;
+  document.getElementById('deityDesc').innerHTML = `<strong>About this form:</strong> ${f.deity}`;
+  const nb = document.getElementById('rcNextBtn');
+  if(n===8){nb.textContent='All 8 Explored ✦';nb.disabled=true;setTimeout(showCompletion,400);}
+  else{nb.disabled=false;nb.textContent='Next Form →';}
+  const card = document.getElementById('revealCard');
+  card.classList.remove('show'); void card.offsetWidth; card.classList.add('show');
+  card.scrollIntoView({behavior:'smooth', block:'nearest'});
+  // Show coupon after 3
+  if(n>=3) document.getElementById('coup').classList.add('show');
+}
+
+function nextForm(){let n=(currentForm+1)%8;while(explored.has(n)&&explored.size<8)n=(n+1)%8;if(!explored.has(n))revealForm(n);}
+function prevForm(){revealForm((currentForm-1+8)%8);}
+
+function showCompletion(){
+  const comp = document.getElementById('completion'); comp.classList.add('show');
+  document.getElementById('collectionGrid').innerHTML = FORMS.map(f =>
+    `<div class="cg-item"><span class="cg-ico">${f.jewel}</span><div class="cg-lbl">${f.name}</div></div>`
+  ).join('');
+  comp.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function cc(el,code){navigator.clipboard.writeText(code).catch(()=>{});const o=el.textContent;el.textContent='✦ Copied!';setTimeout(()=>el.textContent=o,2000);}
+setTimeout(()=>revealForm(0),500);
+</script>
+</body>
+</html>

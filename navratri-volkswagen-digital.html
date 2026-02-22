@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navratri — Volkswagen Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0510;font-family:'Inter',sans-serif;color:#fff}
+header{background:#1a0a28;border-bottom:1px solid #2a1040;padding:14px 40px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:19px;font-weight:900;color:#fff;letter-spacing:-0.5px}
+.logo span{color:rgba(255,255,255,0.4);font-size:13px;font-weight:400}
+.hpill{background:rgba(200,100,255,0.12);border:1px solid rgba(200,100,255,0.35);color:#d080ff;font-size:12px;font-weight:700;padding:6px 16px;border-radius:999px}
+.hero{background:linear-gradient(160deg,#050310,#1a0828,#050310);padding:48px 24px 40px;text-align:center;position:relative;overflow:hidden}
+.hero-glow{position:absolute;width:400px;height:300px;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(180,80,255,0.15),transparent 70%)}
+.hero-tag{color:#d080ff;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-family:'Barlow Condensed';font-size:clamp(38px,7vw,80px);color:#fff;line-height:0.95;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;font-weight:900}
+.hero h1 span{color:#d080ff}
+.hero p{color:rgba(255,255,255,0.4);font-size:14px;max-width:460px;margin:0 auto;line-height:1.65}
+.flow{max-width:640px;margin:0 auto;padding:24px 20px 80px;display:flex;flex-direction:column;gap:14px}
+
+/* 9 nights colour grid */
+.nights-card{background:#1a0a28;border-radius:18px;padding:20px 22px;border:1px solid #2a1040}
+.nc-title{font-family:'Barlow Condensed';font-size:20px;font-weight:700;color:#d080ff;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.nc-sub{font-size:12px;color:rgba(255,255,255,0.38);margin-bottom:16px}
+.night-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.night-tile{border-radius:14px;border:2px solid rgba(255,255,255,0.08);cursor:pointer;padding:14px 8px;text-align:center;transition:all 0.25s;position:relative;overflow:hidden}
+.night-tile:hover{transform:translateY(-3px);border-color:rgba(255,255,255,0.25)}
+.night-tile.active{border-color:rgba(255,255,255,0.6);transform:translateY(-3px)}
+.night-tile.active::after{content:'✓';position:absolute;top:6px;right:8px;font-size:12px;font-weight:800;color:#fff}
+.nt-num{font-family:'Barlow Condensed';font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:4px}
+.nt-ico{font-size:28px;display:block;margin-bottom:4px}
+.nt-colour{font-size:12px;font-weight:700}
+.nt-devi{font-size:10px;color:rgba(255,255,255,0.45);margin-top:2px}
+.night-tile.active .nt-num{color:#fff}
+
+/* Selected night detail */
+.night-detail{background:#1a0a28;border-radius:14px;padding:16px 18px;border:1px solid #2a1040;min-height:80px;transition:all 0.3s}
+.nd-label{font-size:10px;font-weight:700;color:#d080ff;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.nd-content{display:flex;align-items:center;gap:14px}
+.nd-ico{font-size:44px;flex-shrink:0}
+.nd-info{flex:1}
+.nd-colour{font-family:'Barlow Condensed';font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.nd-devi{font-size:13px;color:rgba(255,255,255,0.55);margin-top:2px}
+.nd-meaning{font-size:12px;color:rgba(255,255,255,0.42);margin-top:4px;line-height:1.5}
+
+/* Garba venue selector */
+.ocard{background:#1a0a28;border-radius:18px;padding:20px 22px;border:1px solid #2a1040}
+.ocard-title{font-size:14px;font-weight:700;color:#d080ff;margin-bottom:14px}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt-btn{padding:12px 10px;border-radius:12px;border:1.5px solid #2a1040;background:rgba(255,255,255,0.03);cursor:pointer;text-align:center;font-family:'Inter';font-size:12px;font-weight:600;color:rgba(255,255,255,0.65);transition:all 0.18s}
+.opt-btn:hover{border-color:#d080ff;color:#fff}
+.opt-btn.active{background:rgba(200,100,255,0.18);border-color:#d080ff;color:#fff}
+.opt-ico{font-size:24px;display:block;margin-bottom:4px}
+
+/* VW Car features result */
+.car-card{background:#1a0a28;border-radius:18px;overflow:hidden;border:1px solid #2a1040}
+.cc-stage{padding:24px;background:linear-gradient(150deg,#0a0518,#1a0828);text-align:center;position:relative;overflow:hidden}
+.cc-glow{position:absolute;width:250px;height:200px;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+.cc-night-strip{display:flex;justify-content:center;gap:5px;margin-bottom:12px;position:relative;z-index:2}
+.cc-dot{width:12px;height:12px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.15)}
+.cc-dot.filled{border-color:transparent}
+.cc-title{font-family:'Barlow Condensed';font-size:26px;font-weight:900;letter-spacing:1px;text-transform:uppercase;position:relative;z-index:2}
+.cc-sub{font-size:12px;color:rgba(255,255,255,0.42);margin-top:4px;position:relative;z-index:2}
+
+/* Feature grid */
+.feature-row{display:flex;gap:0;border-top:1px solid #2a1040}
+.feat{flex:1;text-align:center;padding:13px 8px;border-right:1px solid #2a1040}
+.feat:last-child{border-right:none}
+.feat-ico{font-size:22px;display:block;margin-bottom:4px}
+.feat-val{font-size:12px;font-weight:700;color:#d080ff}
+.feat-lbl{font-size:10px;color:rgba(255,255,255,0.35);margin-top:2px;text-transform:uppercase;letter-spacing:0.5px}
+
+/* Summary */
+.sum-box{margin:12px 20px;padding:14px 16px;background:rgba(200,100,255,0.06);border:1px solid rgba(200,100,255,0.2);border-radius:12px}
+.sum-hd{font-size:11px;font-weight:700;color:#d080ff;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.si{background:rgba(255,255,255,0.04);border-radius:8px;padding:9px 12px;border:1px solid #2a1040}
+.si-lbl{font-size:10px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;font-weight:600}
+.si-val{font-size:13px;font-weight:700}
+.si-nights{grid-column:1/-1;background:rgba(200,100,255,0.12);border:1px solid rgba(200,100,255,0.3);border-radius:8px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+.si-nights .si-lbl{color:rgba(200,100,255,0.6)}
+.si-nights .si-val{color:#d080ff;font-family:'Barlow Condensed';font-size:17px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.colour-strip{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.cs-dot{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,0.15)}
+
+.act-row{display:flex;gap:10px;padding:0 20px 20px}
+.act-btn{flex:1;padding:14px;border-radius:12px;border:none;cursor:pointer;font-family:'Inter';font-size:14px;font-weight:800;transition:all 0.18s}
+.act-p{background:linear-gradient(135deg,#8020d0,#d080ff);color:#fff}
+.act-p:hover{opacity:0.88}
+.act-s{background:rgba(255,255,255,0.06);color:#fff;border:1px solid #2a1040}
+.coup{background:linear-gradient(135deg,#050310,#1a0828);border:1px solid #d080ff;border-radius:18px;padding:26px;text-align:center;display:none}
+.coup.show{display:block;animation:pop 0.45s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes pop{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
+.coup-ico{font-size:38px;margin-bottom:10px}
+.coup-title{font-family:'Barlow Condensed';font-size:28px;color:#fff;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.coup-sub{font-size:13px;color:rgba(255,255,255,0.42);margin-bottom:16px;line-height:1.5}
+.coup-code{background:rgba(255,255,255,0.06);border:1.5px dashed #d080ff;border-radius:10px;padding:12px;font-family:monospace;font-size:22px;color:#d080ff;letter-spacing:5px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px}
+.coup-note{font-size:11px;color:rgba(255,255,255,0.25)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Volkswagen <span>Digital</span></div>
+  <div class="hpill">🕺 Navratri · 30 Sept</div>
+</header>
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-tag">Navratri Begins · 30 September 2025</div>
+  <h1>DRIVE THE<br><span>9 NIGHTS</span></h1>
+  <p>9 nights, 9 colours, 9 garba destinations. Build your Navratri night-by-night — pick each colour, plan your garba venue drive, and discover the VW Digital features built for the festival season.</p>
+</div>
+<div class="flow">
+  <!-- 9 nights colour picker -->
+  <div class="nights-card">
+    <div class="nc-title">Pick Your 9 Navratri Colours</div>
+    <div class="nc-sub">Tap each night — select the colour you'll wear</div>
+    <div class="night-grid" id="nightGrid"></div>
+  </div>
+
+  <!-- Selected night detail -->
+  <div class="night-detail" id="nightDetail">
+    <div class="nd-label">Tonight's Colour Story</div>
+    <div class="nd-content">
+      <div class="nd-ico">🎨</div>
+      <div class="nd-info"><div class="nd-colour" style="color:#d080ff">Tap a night above</div><div class="nd-devi">to see its story</div></div>
+    </div>
+  </div>
+
+  <!-- Garba style -->
+  <div class="ocard">
+    <div class="ocard-title">What kind of garba are you going to?</div>
+    <div class="opt-grid" id="garbaGrid"></div>
+  </div>
+
+  <!-- City -->
+  <div class="ocard">
+    <div class="ocard-title">Which city?</div>
+    <div class="opt-grid" id="cityGrid"></div>
+  </div>
+
+  <!-- Drive time -->
+  <div class="ocard">
+    <div class="ocard-title">When do you drive there?</div>
+    <div class="opt-grid" id="driveGrid"></div>
+  </div>
+
+  <!-- VW FEATURES CARD -->
+  <div class="car-card">
+    <div class="cc-stage" id="ccStage">
+      <div class="cc-glow" id="ccGlow"></div>
+      <div class="cc-night-strip" id="ccStrip"></div>
+      <div class="cc-title" id="ccTitle">Your Navratri Drive Setup</div>
+      <div class="cc-sub" id="ccSub">VW Digital features matched to your festival drive</div>
+    </div>
+    <div class="feature-row" id="featureRow"></div>
+    <div class="sum-box">
+      <div class="sum-hd">🕺 Your Navratri Plan</div>
+      <div class="sum-grid">
+        <div class="si"><div class="si-lbl">Garba Style</div><div class="si-val" id="sumGarba">—</div></div>
+        <div class="si"><div class="si-lbl">City</div><div class="si-val" id="sumCity">—</div></div>
+        <div class="si"><div class="si-lbl">Drive Time</div><div class="si-val" id="sumDrive">—</div></div>
+        <div class="si"><div class="si-lbl">Nights Planned</div><div class="si-val" id="sumNights">0 of 9</div></div>
+        <div class="si-nights">
+          <div><div class="si-lbl">Your 9-Night Colour Journey</div><div class="colour-strip" id="colourStrip"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="act-row">
+      <button class="act-btn act-p" onclick="testDriveVW()">🚗 Book Test Drive</button>
+      <button class="act-btn act-s" onclick="shareNights()">✨ Share My 9 Nights</button>
+    </div>
+  </div>
+
+  <div class="coup" id="coup">
+    <div class="coup-ico">🕺</div>
+    <div class="coup-title">Navratri Drive Offer!</div>
+    <div class="coup-sub">Book a VW test drive this Navratri — free connected car demo<br>+ exclusive festival accessories bundle worth ₹15,000</div>
+    <div class="coup-code" onclick="cc(this,'NAVRATRI9')">NAVRATRI9</div>
+    <div class="coup-note">Valid 30 Sept – 8 Oct 2025 · Tap to copy</div>
+  </div>
+</div>
+<script>
+const NIGHTS=[
+  {n:1,ico:'🟠',colour:'Royal Orange',devi:'Shailputri',meaning:'Strength of the mountains. Wear orange to channel courage and new beginnings.',bg:'#c84400',glow:'rgba(200,100,0,0.3)'},
+  {n:2,ico:'⚪',colour:'Pure White',devi:'Brahmacharini',meaning:'Peace and purity. White invites stillness — the eye of the festive storm.',bg:'#505070',glow:'rgba(200,200,255,0.2)'},
+  {n:3,ico:'🔴',colour:'Vibrant Red',devi:'Chandraghanta',meaning:'Power and passion. Red on night three channels the fierce energy of Chandraghanta.',bg:'#8a0020',glow:'rgba(200,0,50,0.3)'},
+  {n:4,ico:'🔵',colour:'Royal Blue',devi:'Kushmanda',meaning:'Vast like the cosmos. Blue represents the universe Kushmanda created with her smile.',bg:'#002880',glow:'rgba(50,100,255,0.25)'},
+  {n:5,ico:'🟡',colour:'Sunshine Yellow',devi:'Skandamata',meaning:'Joy and brightness. Yellow on the fifth night radiates the warmth of a mother\'s love.',bg:'#808000',glow:'rgba(220,180,0,0.25)'},
+  {n:6,ico:'🟢',colour:'Forest Green',devi:'Katyayani',meaning:'Nature and growth. Green honours Katyayani — born of the mountains and forests.',bg:'#0a5a00',glow:'rgba(50,180,50,0.25)'},
+  {n:7,ico:'⚫',colour:'Steel Grey',devi:'Kalaratri',meaning:'The colour of the cosmos at night. Grey marks the most powerful night of Navratri.',bg:'#202030',glow:'rgba(100,100,180,0.2)'},
+  {n:8,ico:'🩷',colour:'Rose Pink',devi:'Mahagauri',meaning:'Gentleness and grace. Pink on the eighth night honours Mahagauri\'s pure and gentle nature.',bg:'#8a2060',glow:'rgba(220,80,180,0.25)'},
+  {n:9,ico:'🟣',colour:'Royal Purple',devi:'Siddhidatri',meaning:'Mastery and completion. Purple on the final night marks the fulfilment of all nine blessings.',bg:'#4a0080',glow:'rgba(180,80,255,0.3)'},
+];
+const GARBAS=[{id:'traditional',ico:'🪘',l:'Traditional community garba'},{id:'bollywood',ico:'🎵',l:'Bollywood garba night'},{id:'premium',ico:'✨',l:'Premium club garba'},{id:'home',ico:'🏠',l:'Home garba with family'}];
+const CITIES=[{id:'ahmedabad',ico:'🏛️',l:'Ahmedabad'},{id:'vadodara',ico:'🎭',l:'Vadodara'},{id:'surat',ico:'💎',l:'Surat'},{id:'other',ico:'🌆',l:'Other city'}];
+const DRIVES=[{id:'evening',ico:'🌅',l:'Early evening (7–9 PM)'},{id:'night',ico:'🌙',l:'Late night (9 PM–12 AM)'},{id:'midnight',ico:'⭐',l:'Midnight drive (post-garba)'},{id:'day',ico:'☀️',l:'Daytime prep & travel'}];
+
+const VW_FEATURES={
+  traditional:{feats:[{ico:'🎵',val:'Garba Mode',lbl:'Music'},{ico:'📍',val:'Nearby Venues',lbl:'Navigation'},{ico:'🌙',val:'Night Drive',lbl:'Lighting'},{ico:'👥',val:'5-Seater',lbl:'Capacity'}],title:'Community Garba Drive Setup',sub:'Comfortable, connected, community-ready'},
+  bollywood:{feats:[{ico:'🔊',val:'Harman Sound',lbl:'Audio'},{ico:'🎶',val:'Auto-Play',lbl:'Spotify Link'},{ico:'🌆',val:'City Route',lbl:'Navigation'},{ico:'💡',val:'Ambient RGB',lbl:'Interior'}],title:'Bollywood Night Drive Mode',sub:'Sound system built for the night'},
+  premium:{feats:[{ico:'✨',val:'Luxury Mode',lbl:'Drive Feel'},{ico:'🅿️',val:'Smart Park',lbl:'Parking Assist'},{ico:'🌐',val:'Live Traffic',lbl:'Navigation'},{ico:'📱',val:'Car-Net App',lbl:'Connected'}],title:'Premium Garba Night Setup',sub:'VW Digital — dressed for the occasion'},
+  home:{feats:[{ico:'🏠',val:'Home Route',lbl:'Navigation'},{ico:'🔒',val:'Safe Drive',lbl:'ADAS Safety'},{ico:'🎵',val:'Family Playlist',lbl:'Audio'},{ico:'🌡️',val:'Climate Zone',lbl:'Comfort'}],title:'Family Garba Drive Setup',sub:'Safe, warm, together'},
+};
+let selectedNights=new Set(),lastTappedNight=null,selGarba=GARBAS[0],selCity=CITIES[0],selDrive=DRIVES[0],interacted=0,couponShown=false;
+
+const ng=document.getElementById('nightGrid');
+NIGHTS.forEach(night=>{
+  const el=document.createElement('div');el.className='night-tile';
+  el.style.background=`linear-gradient(135deg,${night.bg}80,${night.bg}40)`;
+  el.innerHTML=`<div class="nt-num">Night ${night.n}</div><span class="nt-ico">${night.ico}</span><div class="nt-colour" style="color:#fff">${night.colour}</div><div class="nt-devi">${night.devi}</div>`;
+  el.onclick=()=>{
+    if(selectedNights.has(night.n)){selectedNights.delete(night.n);el.classList.remove('active');}
+    else{selectedNights.add(night.n);el.classList.add('active');}
+    lastTappedNight=night;showNightDetail(night);updateResult();track();
+  };ng.appendChild(el);
+});
+function showNightDetail(night){
+  document.getElementById('nightDetail').innerHTML=`<div class="nd-label">Night ${night.n} Colour Story</div><div class="nd-content"><div class="nd-ico">${night.ico}</div><div class="nd-info"><div class="nd-colour" style="color:#fff;background:${night.bg};padding:4px 12px;border-radius:999px;display:inline-block;font-size:16px;margin-bottom:4px">${night.colour}</div><div class="nd-devi">Devi: ${night.devi}</div><div class="nd-meaning">${night.meaning}</div></div></div>`;
+  document.getElementById('nightDetail').style.borderColor=night.bg;
+}
+function buildGrid(id,arr,onSel,ai=0){const g=document.getElementById(id);arr.forEach((x,i)=>{const b=document.createElement('div');b.className='opt-btn'+(i===ai?' active':'');b.innerHTML=`<span class="opt-ico">${x.ico}</span>${x.l}`;b.onclick=()=>{document.querySelectorAll('#'+id+' .opt-btn').forEach(e=>e.classList.remove('active'));b.classList.add('active');onSel(x);updateResult();track();};g.appendChild(b);});}
+buildGrid('garbaGrid',GARBAS,x=>selGarba=x);
+buildGrid('cityGrid',CITIES,x=>selCity=x);
+buildGrid('driveGrid',DRIVES,x=>selDrive=x);
+function updateResult(){
+  const vw=VW_FEATURES[selGarba.id];
+  const selArr=Array.from(selectedNights).sort();
+  document.getElementById('ccTitle').textContent=vw.title;
+  document.getElementById('ccSub').textContent=vw.sub+' · '+selCity.l+' · '+selGarba.l;
+  // night dot strip
+  document.getElementById('ccStrip').innerHTML=NIGHTS.map(n=>`<div class="cc-dot${selectedNights.has(n.n)?' filled':''}" style="${selectedNights.has(n.n)?`background:${n.bg};border-color:transparent`:''}"></div>`).join('');
+  // glow
+  const lastN=lastTappedNight||NIGHTS[0];
+  document.getElementById('ccGlow').style.background=`radial-gradient(ellipse,${lastN.glow},transparent 70%)`;
+  // features
+  document.getElementById('featureRow').innerHTML=vw.feats.map(f=>`<div class="feat"><span class="feat-ico">${f.ico}</span><div class="feat-val">${f.val}</div><div class="feat-lbl">${f.lbl}</div></div>`).join('');
+  document.getElementById('sumGarba').textContent=selGarba.l;
+  document.getElementById('sumCity').textContent=selCity.l;
+  document.getElementById('sumDrive').textContent=selDrive.l;
+  document.getElementById('sumNights').textContent=selectedNights.size+' of 9 nights';
+  document.getElementById('colourStrip').innerHTML=selArr.map(n=>{const night=NIGHTS[n-1];return `<div class="cs-dot" style="background:${night.bg};border-color:transparent" title="${night.colour}"></div>`;}).join('');
+}
+function track(){interacted++;if(interacted>=5&&!couponShown&&selectedNights.size>=3){couponShown=true;document.getElementById('coup').classList.add('show');}}
+function cc(el,code){navigator.clipboard.writeText(code).catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+function testDriveVW(){alert('🚗 Booking VW Digital test drive!\n\nCity: '+selCity.l+'\nGarba style: '+selGarba.l+'\n\n🏷️ Apply NAVRATRI9 for festival accessories bundle!\n\nBook at volkswagen.co.in 🎉');}
+function shareNights(){const n=selectedNights.size;const colours=Array.from(selectedNights).sort().map(i=>NIGHTS[i-1].colour);alert('✨ "Driving my Navratri in '+n+' colours with Volkswagen Digital!\n\n'+colours.join(' · ')+'\n\n🚗 VW — the perfect festive drive partner.\nUse NAVRATRI9 for exclusive festival offer! 🕺 #Navratri"\n\nSharing to Instagram...');}
+updateResult();
+</script>
+</body>
+</html>

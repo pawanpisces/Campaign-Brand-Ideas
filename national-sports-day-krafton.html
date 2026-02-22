@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>National Sports Day — Krafton BGMI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0c10;font-family:'Inter',sans-serif;color:#fff}
+header{background:#111318;border-bottom:1px solid #1e2228;padding:14px 40px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px}
+.bgmi-badge{background:linear-gradient(135deg,#f5a623,#e8820a);color:#fff;font-weight:900;font-size:13px;padding:4px 12px;border-radius:6px;letter-spacing:1px}
+.logo-txt{font-size:15px;font-weight:700;color:rgba(255,255,255,0.5)}
+.hpill{background:rgba(245,166,35,0.12);border:1px solid rgba(245,166,35,0.35);color:#f5a623;font-size:12px;font-weight:700;padding:6px 16px;border-radius:999px}
+.hero{background:linear-gradient(160deg,#05080d,#0a1020,#050810);padding:48px 24px 40px;text-align:center;position:relative;overflow:hidden}
+.hero-glow{position:absolute;width:400px;height:300px;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(245,166,35,0.1),transparent 70%)}
+.hero-tag{color:#f5a623;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-family:'Barlow Condensed';font-size:clamp(40px,7.5vw,86px);color:#fff;line-height:0.92;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;font-weight:900}
+.hero h1 span{color:#f5a623}
+.hero p{color:rgba(255,255,255,0.4);font-size:14px;max-width:440px;margin:0 auto;line-height:1.65}
+.flow{max-width:620px;margin:0 auto;padding:24px 20px 80px;display:flex;flex-direction:column;gap:14px}
+.ocard{background:#111318;border-radius:18px;padding:20px 22px;border:1px solid #1e2228}
+.ocard-title{font-size:14px;font-weight:700;margin-bottom:14px;color:#f5a623}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt-btn{padding:13px 10px;border-radius:12px;border:1.5px solid #1e2228;background:rgba(255,255,255,0.03);cursor:pointer;text-align:center;font-family:'Inter';font-size:12px;font-weight:600;color:rgba(255,255,255,0.65);transition:all 0.18s}
+.opt-btn:hover{border-color:#f5a623;color:#fff}
+.opt-btn.active{background:rgba(245,166,35,0.15);border-color:#f5a623;color:#fff}
+.opt-ico{font-size:24px;display:block;margin-bottom:4px}
+
+/* Player type card */
+.player-card{background:#111318;border-radius:18px;overflow:hidden;border:1px solid #1e2228}
+.pc-stage{padding:28px 24px;text-align:center;position:relative;overflow:hidden;min-height:220px;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:background 0.4s ease}
+.pc-glow{position:absolute;width:250px;height:200px;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+.player-rank-badge{padding:5px 16px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;display:inline-block;position:relative;z-index:2}
+.player-ico{font-size:68px;filter:drop-shadow(0 6px 24px rgba(0,0,0,0.5));position:relative;z-index:2;margin-bottom:10px;display:block}
+.player-type{font-family:'Barlow Condensed';font-size:28px;font-weight:900;letter-spacing:1px;text-transform:uppercase;position:relative;z-index:2}
+.player-tagline{font-size:13px;color:rgba(255,255,255,0.45);margin-top:4px;position:relative;z-index:2}
+
+/* Stats */
+.stats-row{display:flex;gap:0;border-top:1px solid #1e2228}
+.stat{flex:1;text-align:center;padding:12px 8px;border-right:1px solid #1e2228}
+.stat:last-child{border-right:none}
+.stat-val{font-family:'Barlow Condensed';font-size:22px;font-weight:700;letter-spacing:0.5px}
+.stat-lbl{font-size:10px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+
+/* Role card */
+.role-box{margin:14px 20px 0;background:rgba(255,255,255,0.03);border:1px solid #1e2228;border-radius:12px;padding:14px 16px}
+.rb-title{font-size:11px;font-weight:700;color:#f5a623;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.role-list{display:flex;flex-direction:column;gap:8px}
+.role-item{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,0.75)}
+.ri-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+
+/* Game mode recommendation */
+.mode-box{margin:10px 20px 14px;background:rgba(245,166,35,0.06);border:1px solid rgba(245,166,35,0.2);border-radius:12px;padding:14px 16px}
+.mb-title{font-size:11px;font-weight:700;color:#f5a623;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mode-item{background:rgba(255,255,255,0.04);border-radius:8px;padding:10px 12px;border:1px solid #1e2228;text-align:center}
+.mode-ico{font-size:22px;display:block;margin-bottom:3px}
+.mode-name{font-size:12px;font-weight:700}
+.mode-desc{font-size:10px;color:rgba(255,255,255,0.4);margin-top:2px}
+.mode-item.rec{border-color:rgba(245,166,35,0.4);background:rgba(245,166,35,0.08)}
+.mode-item.rec .mode-name{color:#f5a623}
+
+/* Summary */
+.sum-box{margin:0 20px 14px;padding:14px 16px;background:rgba(245,166,35,0.06);border:1px solid rgba(245,166,35,0.2);border-radius:12px}
+.sum-hd{font-size:11px;font-weight:700;color:#f5a623;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.si{background:rgba(255,255,255,0.04);border-radius:8px;padding:9px 12px;border:1px solid #1e2228}
+.si-lbl{font-size:10px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;font-weight:600}
+.si-val{font-size:13px;font-weight:700}
+.si-role{grid-column:1/-1;background:rgba(245,166,35,0.12);border:1px solid rgba(245,166,35,0.3);border-radius:8px;padding:12px 16px;text-align:center}
+.si-role .si-lbl{color:rgba(245,166,35,0.6);text-align:center}
+.si-role .si-val{color:#f5a623;font-family:'Barlow Condensed';font-size:20px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.act-row{display:flex;gap:10px;padding:0 20px 20px}
+.act-btn{flex:1;padding:14px;border-radius:12px;border:none;cursor:pointer;font-family:'Inter';font-size:14px;font-weight:800;transition:all 0.18s}
+.act-p{background:linear-gradient(135deg,#f5a623,#e8820a);color:#fff}
+.act-p:hover{opacity:0.88}
+.act-s{background:rgba(255,255,255,0.06);color:#fff;border:1px solid #1e2228}
+.coup{background:linear-gradient(135deg,#05080d,#0a1020);border:1px solid #f5a623;border-radius:18px;padding:26px;text-align:center;display:none}
+.coup.show{display:block;animation:pop 0.45s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes pop{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
+.coup-ico{font-size:38px;margin-bottom:10px}
+.coup-title{font-family:'Barlow Condensed';font-size:28px;color:#fff;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.coup-sub{font-size:13px;color:rgba(255,255,255,0.45);margin-bottom:16px;line-height:1.5}
+.coup-code{background:rgba(255,255,255,0.06);border:1.5px dashed #f5a623;border-radius:10px;padding:12px;font-family:monospace;font-size:22px;color:#f5a623;letter-spacing:5px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px}
+.coup-note{font-size:11px;color:rgba(255,255,255,0.25)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><div class="bgmi-badge">BGMI</div><div class="logo-txt">by Krafton</div></div>
+  <div class="hpill">🏆 National Sports Day · 29 Aug</div>
+</header>
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-tag">National Sports Day · 29 August 2025</div>
+  <h1>EVERY PLAYER<br>IS AN <span>ATHLETE</span></h1>
+  <p>Esports is a sport. On Major Dhyan Chand's birthday, find out what kind of athlete you are in the battleground — your squad role, play style, and best game mode.</p>
+</div>
+<div class="flow">
+  <div class="ocard">
+    <div class="ocard-title">How do you play in the squad?</div>
+    <div class="opt-grid" id="playGrid"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">Your biggest strength as a player</div>
+    <div class="opt-grid" id="strengthGrid"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">What motivates you most in a game?</div>
+    <div class="opt-grid" id="motiveGrid"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">Your experience level</div>
+    <div class="opt-grid" id="levelGrid"></div>
+  </div>
+
+  <!-- PLAYER TYPE CARD -->
+  <div class="player-card">
+    <div class="pc-stage" id="pcStage">
+      <div class="pc-glow" id="pcGlow"></div>
+      <div class="player-rank-badge" id="playerBadge">SQUAD LEADER</div>
+      <span class="player-ico" id="playerIco">🎯</span>
+      <div class="player-type" id="playerType">The Fragger</div>
+      <div class="player-tagline" id="playerTagline">Born to eliminate. Feared in every match.</div>
+    </div>
+    <div class="stats-row" id="statsRow"></div>
+    <div class="role-box">
+      <div class="rb-title">Your Squad Roles</div>
+      <div class="role-list" id="roleList"></div>
+    </div>
+    <div class="mode-box">
+      <div class="mb-title">Best Game Modes for You</div>
+      <div class="mode-grid" id="modeGrid"></div>
+    </div>
+    <div class="sum-box">
+      <div class="sum-hd">🎮 Your Player Summary</div>
+      <div class="sum-grid">
+        <div class="si"><div class="si-lbl">Play Style</div><div class="si-val" id="sumPlay">—</div></div>
+        <div class="si"><div class="si-lbl">Strength</div><div class="si-val" id="sumStrength">—</div></div>
+        <div class="si"><div class="si-lbl">Motivation</div><div class="si-val" id="sumMotive">—</div></div>
+        <div class="si"><div class="si-lbl">Level</div><div class="si-val" id="sumLevel">—</div></div>
+        <div class="si-role">
+          <div class="si-lbl">Your BGMI Player Type</div>
+          <div class="si-val" id="sumType">—</div>
+        </div>
+      </div>
+    </div>
+    <div class="act-row">
+      <button class="act-btn act-p" onclick="downloadBGMI()">🎮 Play BGMI Now</button>
+      <button class="act-btn act-s" onclick="shareType()">📤 Share My Type</button>
+    </div>
+  </div>
+
+  <div class="coup" id="coup">
+    <div class="coup-ico">🏆</div>
+    <div class="coup-title">Sports Day Unlock!</div>
+    <div class="coup-sub">Exclusive BGMI in-game items + UC rewards<br>— celebrate National Sports Day in the battleground</div>
+    <div class="coup-code" onclick="cc(this,'SPORTS29')">SPORTS29</div>
+    <div class="coup-note">Valid 29 Aug 2025 · In-game code · Tap to copy</div>
+  </div>
+</div>
+<script>
+const PLAYS=[{id:'rush',ico:'⚡',l:'Rush & Aggressive'},{id:'support',ico:'🛡️',l:'Support & Cover'},{id:'snipe',ico:'🎯',l:'Snipe & Recon'},{id:'flex',ico:'🔄',l:'Flexible & Adapt'}];
+const STRENGTHS=[{id:'aim',ico:'🎯',l:'Precise Aim'},{id:'iq',ico:'🧠',l:'Game IQ & Strategy'},{id:'comm',ico:'📢',l:'Team Communication'},{id:'survive',ico:'🏃',l:'Survival & Positioning'}];
+const MOTIVES=[{id:'kills',ico:'💀',l:'Maximum Kills'},{id:'win',ico:'🏆',l:'Chicken Dinner'},{id:'team',ico:'🤝',l:'Team Victory'},{id:'rank',ico:'📈',l:'Rank Climbing'}];
+const LEVELS=[{id:'bronze',ico:'🥉',l:'Bronze / Silver'},{id:'gold',ico:'🥇',l:'Gold / Platinum'},{id:'diamond',ico:'💎',l:'Diamond / Crown'},{id:'ace',ico:'👑',l:'Ace / Conqueror'}];
+
+const PLAYER_TYPES={
+  'rush-aim':{type:'The Entry Fragger',ico:'🔥',tagline:'First in, last standing. You carry the squad.',badge:'ENTRY FRAGGER',color:'#ff4422',bg:'linear-gradient(150deg,#1a0808,#3a1000)',glow:'rgba(255,68,34,0.2)',stats:[{v:'94',l:'Aggression'},{v:'87',l:'Aim Rating'},{v:'78',l:'Reflex'},{v:'65',l:'IQ'}],roles:['First to breach buildings and compounds','Sets up kills for teammates','Creates pressure so squad advances','High kill output per match'],modes:['Team Deathmatch','Ranked Classic','Payload Mode','Domination'],rec:[0,3]},
+  'support-comm':{type:'The Squad Leader',ico:'🛡️',tagline:'Your call saves lives. Squads trust you.',badge:'SQUAD LEADER',color:'#3399ff',bg:'linear-gradient(150deg,#081830,#0a2a50)',glow:'rgba(51,153,255,0.2)',stats:[{v:'91',l:'Leadership'},{v:'88',l:'Game IQ'},{v:'82',l:'Callouts'},{v:'75',l:'Support'}],roles:['Makes real-time strategy calls','Manages zone rotations for the team','Coordinates pushes and retreats','Revives and provides cover to teammates'],modes:['Ranked Classic','Custom Rooms','War Mode','Mission Ignition'],rec:[0,2]},
+  'snipe-iq':{type:'The Ghost Sniper',ico:'👻',tagline:'They never see you. Until it\'s too late.',badge:'GHOST SNIPER',color:'#44cc88',bg:'linear-gradient(150deg,#081a10,#0a3020)',glow:'rgba(68,204,136,0.2)',stats:[{v:'96',l:'Precision'},{v:'90',l:'Patience'},{v:'85',l:'Positioning'},{v:'70',l:'Movement'}],roles:['Holds long-range angles and ridgelines','Provides intel and cover for squad pushes','Eliminates priority targets from distance','Guards the zone edge during rotations'],modes:['Classic Ranked','Sniper Training','Payload Mode','Mission Ignition'],rec:[0,3]},
+  'flex-survive':{type:'The Lone Survivor',ico:'🏹',tagline:'Last zone, full health. You live when others don\'t.',badge:'SURVIVOR',color:'#ddaa22',bg:'linear-gradient(150deg,#1a1400,#302800)',glow:'rgba(221,170,34,0.2)',stats:[{v:'93',l:'Survival'},{v:'89',l:'Positioning'},{v:'85',l:'Decision'},{v:'78',l:'Adaptability'}],roles:['Reads the zone and rotates early','Avoids unnecessary fights before top 10','Clutch player in final circles','Adapts strategy to any squad composition'],modes:['Ranked Classic','Arena Training','Solo vs Squad','TDM Quick Match'],rec:[0,2]},
+  default:{type:'The All-Rounder',ico:'⭐',tagline:'No weakness. Every role. Full squad value.',badge:'ALL-ROUNDER',color:'#f5a623',bg:'linear-gradient(150deg,#1a1000,#302000)',glow:'rgba(245,166,35,0.2)',stats:[{v:'88',l:'Versatility'},{v:'85',l:'Team Value'},{v:'83',l:'Consistency'},{v:'80',l:'Adaptability'}],roles:['Can fill any squad role as needed','Consistent performer across all game modes','Strong in both early and late game','High utility in every team composition'],modes:['Classic Ranked','Team Deathmatch','Arena Training','Custom Rooms'],rec:[0,1]},
+};
+let selPlay=PLAYS[0],selStrength=STRENGTHS[0],selMotive=MOTIVES[0],selLevel=LEVELS[1],interacted=0,couponShown=false;
+function buildGrid(id,arr,onSel,ai=0){const g=document.getElementById(id);arr.forEach((x,i)=>{const b=document.createElement('div');b.className='opt-btn'+(i===ai?' active':'');b.innerHTML=`<span class="opt-ico">${x.ico}</span>${x.l}`;b.onclick=()=>{document.querySelectorAll('#'+id+' .opt-btn').forEach(e=>e.classList.remove('active'));b.classList.add('active');onSel(x);updateResult();track();};g.appendChild(b);});}
+buildGrid('playGrid',PLAYS,x=>selPlay=x);
+buildGrid('strengthGrid',STRENGTHS,x=>selStrength=x);
+buildGrid('motiveGrid',MOTIVES,x=>selMotive=x);
+buildGrid('levelGrid',LEVELS,x=>selLevel=x,1);
+function getPlayerType(){
+  const key=selPlay.id+'-'+selStrength.id;
+  return PLAYER_TYPES[key]||PLAYER_TYPES['default'];
+}
+function updateResult(){
+  const pt=getPlayerType();
+  document.getElementById('pcStage').style.background=pt.bg;
+  document.getElementById('pcGlow').style.background=`radial-gradient(ellipse,${pt.glow},transparent 70%)`;
+  document.getElementById('playerBadge').textContent=pt.badge;
+  document.getElementById('playerBadge').style.cssText=`background:${pt.color}20;border:1px solid ${pt.color}60;color:${pt.color};padding:5px 16px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;display:inline-block;position:relative;z-index:2`;
+  document.getElementById('playerIco').textContent=pt.ico;
+  document.getElementById('playerType').textContent=pt.type;
+  document.getElementById('playerType').style.color=pt.color;
+  document.getElementById('playerTagline').textContent=pt.tagline;
+  document.getElementById('statsRow').innerHTML=pt.stats.map(s=>`<div class="stat"><div class="stat-val" style="color:${pt.color}">${s.v}</div><div class="stat-lbl">${s.l}</div></div>`).join('');
+  document.getElementById('roleList').innerHTML=pt.roles.map(r=>`<div class="role-item"><div class="ri-dot" style="background:${pt.color}"></div>${r}</div>`).join('');
+  const MODES_DATA=[
+    {ico:'🏆',name:'Classic Ranked',desc:'100 players, battle to top'},
+    {ico:'⚡',name:'Team Deathmatch',desc:'Fast kills, team score'},
+    {ico:'🎯',name:'Payload Mode',desc:'Vehicles & heavy weapons'},
+    {ico:'🧩',name:'Mission Ignition',desc:'Futuristic city map'},
+  ];
+  document.getElementById('modeGrid').innerHTML=MODES_DATA.map((m,i)=>`<div class="mode-item${pt.rec.includes(i)?' rec':''}"><span class="mode-ico">${m.ico}</span><div class="mode-name">${m.name}</div><div class="mode-desc">${m.desc}${pt.rec.includes(i)?' ⭐':''}</div></div>`).join('');
+  document.getElementById('sumPlay').textContent=selPlay.l;
+  document.getElementById('sumStrength').textContent=selStrength.l;
+  document.getElementById('sumMotive').textContent=selMotive.l;
+  document.getElementById('sumLevel').textContent=selLevel.l;
+  document.getElementById('sumType').textContent=pt.type;
+}
+function track(){interacted++;if(interacted>=5&&!couponShown){couponShown=true;document.getElementById('coup').classList.add('show');}}
+function cc(el,code){navigator.clipboard.writeText(code).catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+function downloadBGMI(){const pt=getPlayerType();alert('🎮 Opening BGMI!\n\nYour type: '+pt.type+'\nYour badge: '+pt.badge+'\n🏷️ Use SPORTS29 for exclusive in-game rewards!\n\nHappy National Sports Day! 🏆');}
+function shareType(){const pt=getPlayerType();alert('📤 "I just found my BGMI player type — '+pt.type+'!\n\n'+pt.tagline+'\n\nEsports is a sport. What\'s your type?\n→ SPORTS29 for in-game rewards 🏆 #NationalSportsDay"\n\nSharing to Instagram...');}
+updateResult();
+</script>
+</body>
+</html>

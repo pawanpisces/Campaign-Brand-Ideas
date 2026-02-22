@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friendship Day — Flipkart</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#fff8f0;font-family:'Inter',sans-serif;color:#1a0a00}
+header{background:#F7941D;padding:14px 40px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:22px;font-weight:900;color:#fff;letter-spacing:-1px}
+.logo span{color:#fff3}
+.hpill{background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);color:#fff;font-size:12px;font-weight:700;padding:6px 16px;border-radius:999px}
+.hero{background:linear-gradient(150deg,#c45a00,#F7941D,#c45a00);padding:48px 24px 40px;text-align:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;font-size:180px;opacity:0.05;top:50%;left:50%;transform:translate(-50%,-50%)}
+.hero-tag{color:#fff3d0;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-size:clamp(30px,5.5vw,58px);font-weight:900;color:#fff;line-height:1.05;margin-bottom:12px;letter-spacing:-1px}
+.hero h1 span{color:#fff3d0}
+.hero p{color:rgba(255,255,255,0.6);font-size:14px;max-width:440px;margin:0 auto;line-height:1.7}
+.flow{max-width:620px;margin:0 auto;padding:24px 20px 80px;display:flex;flex-direction:column;gap:14px}
+.ocard{background:#fff;border-radius:18px;padding:20px 22px;box-shadow:0 4px 18px rgba(0,0,0,0.08)}
+.ocard-title{font-size:15px;font-weight:700;margin-bottom:14px;color:#1a0a00}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt-btn{padding:13px 10px;border-radius:12px;border:1.5px solid #ffe0c0;background:#fff8f0;cursor:pointer;text-align:center;font-family:'Inter';font-size:12px;font-weight:600;color:#1a0a00;transition:all 0.18s}
+.opt-btn:hover{border-color:#F7941D}
+.opt-btn.active{background:#F7941D;border-color:#F7941D;color:#fff}
+.opt-ico{font-size:26px;display:block;margin-bottom:4px}
+.budget-row{display:flex;gap:8px;flex-wrap:wrap}
+.bud-btn{flex:1;padding:11px 8px;border-radius:11px;border:1.5px solid #ffe0c0;background:#fff8f0;cursor:pointer;font-size:12px;font-weight:700;text-align:center;font-family:'Inter';transition:all 0.18s;min-width:80px}
+.bud-btn:hover{border-color:#F7941D}
+.bud-btn.active{background:#F7941D;border-color:#F7941D;color:#fff}
+
+/* Gift cards */
+.gift-stage{background:linear-gradient(135deg,#c45a00,#F7941D);border-radius:16px;padding:22px 20px;margin-bottom:12px;position:relative;overflow:hidden}
+.gs-bg{position:absolute;font-size:90px;opacity:0.07;right:-10px;bottom:-15px}
+.gs-label{font-size:11px;font-weight:700;color:rgba(255,255,255,0.6);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.gs-title{font-size:20px;font-weight:900;color:#fff;position:relative;z-index:2}
+.gs-sub{font-size:13px;color:rgba(255,255,255,0.6);margin-top:3px;position:relative;z-index:2}
+
+.gift-list{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.gift-item{display:flex;align-items:center;gap:14px;padding:13px 14px;border-radius:12px;background:#fff8f0;border:1.5px solid #ffe0c0;cursor:pointer;transition:all 0.18s}
+.gift-item:hover{border-color:#F7941D;transform:translateX(4px)}
+.gift-item.selected{border-color:#F7941D;background:#fff0e0}
+.gi-ico{font-size:32px;flex-shrink:0}
+.gi-info{flex:1}
+.gi-name{font-size:14px;font-weight:700}
+.gi-desc{font-size:12px;color:#8a6a5a;margin-top:2px}
+.gi-price{font-size:14px;font-weight:800;color:#F7941D;flex-shrink:0}
+.gi-check{font-size:16px;color:#F7941D;flex-shrink:0;opacity:0;transition:0.2s}
+.gift-item.selected .gi-check{opacity:1}
+
+.sum-box{padding:14px 16px;background:linear-gradient(135deg,#fff5e8,#fff0d8);border:1px solid #ffd090;border-radius:14px;margin-bottom:12px}
+.sum-hd{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#c45a00;margin-bottom:10px}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.si{background:#fff;border-radius:8px;padding:9px 12px}
+.si-lbl{font-size:10px;color:#8a6a5a;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;font-weight:600}
+.si-val{font-size:13px;font-weight:700}
+.si-pick{grid-column:1/-1;background:#F7941D;border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.si-pick .si-lbl{color:rgba(255,255,255,0.6)}
+.si-pick .si-val{color:#fff;font-size:16px;font-weight:900}
+.act-row{display:flex;gap:10px}
+.act-btn{flex:1;padding:14px;border-radius:12px;border:none;cursor:pointer;font-family:'Inter';font-size:14px;font-weight:700;transition:all 0.18s}
+.act-p{background:#F7941D;color:#fff}
+.act-p:hover{background:#c45a00}
+.act-s{background:#fff8f0;color:#1a0a00;border:1.5px solid #ffe0c0}
+.coup{background:linear-gradient(135deg,#c45a00,#F7941D);border:1px solid #fff3d0;border-radius:18px;padding:26px;text-align:center;display:none}
+.coup.show{display:block;animation:pop 0.45s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes pop{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
+.coup-ico{font-size:38px;margin-bottom:10px}
+.coup-title{font-size:22px;font-weight:900;color:#fff;margin-bottom:6px}
+.coup-sub{font-size:13px;color:rgba(255,255,255,0.6);margin-bottom:16px;line-height:1.5}
+.coup-code{background:rgba(255,255,255,0.15);border:1.5px dashed rgba(255,255,255,0.6);border-radius:10px;padding:12px;font-family:monospace;font-size:22px;color:#fff;letter-spacing:5px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px}
+.coup-note{font-size:11px;color:rgba(255,255,255,0.4)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">flip<span>kart</span></div>
+  <div class="hpill">🤝 Friendship Day · 2 Aug</div>
+</header>
+<div class="hero">
+  <div class="hero-bg">🎁</div>
+  <div class="hero-tag">Friendship Day · 2 August 2025</div>
+  <h1>Gift Your Friend<br><span>Something Perfect</span></h1>
+  <p>No more last-minute panic. Tell us about your friend and we'll find the gift that actually fits — fast delivered by Flipkart.</p>
+</div>
+<div class="flow">
+  <div class="ocard">
+    <div class="ocard-title">What kind of friend are they?</div>
+    <div class="opt-grid" id="friendGrid"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">What do they love most?</div>
+    <div class="opt-grid" id="loveGrid"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">How long have you been friends?</div>
+    <div class="opt-grid" id="yearsGrid"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">Your budget</div>
+    <div class="budget-row" id="budRow"></div>
+  </div>
+
+  <div style="background:#fff;border-radius:18px;padding:20px 22px;box-shadow:0 4px 18px rgba(0,0,0,0.08)">
+    <div class="gift-stage">
+      <div class="gs-bg" id="gsBg">🎁</div>
+      <div class="gs-label">Top Picks for Your Friend</div>
+      <div class="gs-title" id="gsTitle">The Adventure Buddy Pack</div>
+      <div class="gs-sub" id="gsSub">3 curated gifts · Free delivery in 2 days</div>
+    </div>
+    <div class="gift-list" id="giftList"></div>
+    <div class="sum-box">
+      <div class="sum-hd">🎁 Your Gift Summary</div>
+      <div class="sum-grid">
+        <div class="si"><div class="si-lbl">Friend Type</div><div class="si-val" id="sumFriend">—</div></div>
+        <div class="si"><div class="si-lbl">Their Love</div><div class="si-val" id="sumLove">—</div></div>
+        <div class="si"><div class="si-lbl">Friendship</div><div class="si-val" id="sumYears">—</div></div>
+        <div class="si"><div class="si-lbl">Budget</div><div class="si-val" id="sumBudget">—</div></div>
+        <div class="si-pick">
+          <div><div class="si-lbl">Selected Gift</div><div class="si-val" id="sumGift">Browse and pick above</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="act-row">
+      <button class="act-btn act-p" onclick="buyGift()">🛒 Buy on Flipkart</button>
+      <button class="act-btn act-s" onclick="shareList()">📤 Share Gift List</button>
+    </div>
+  </div>
+
+  <div class="coup" id="coup">
+    <div class="coup-ico">🤝</div>
+    <div class="coup-title">Friendship Day Deal!</div>
+    <div class="coup-sub">Extra 20% off + free gift wrapping on all orders<br>— because real friends deserve real gifts</div>
+    <div class="coup-code" onclick="cc(this,'FRIEND20')">FRIEND20</div>
+    <div class="coup-note">Valid 1–3 Aug 2025 · Tap to copy</div>
+  </div>
+</div>
+<script>
+const FRIENDS=[{id:'adventure',ico:'🏕️',l:'Adventure Buddy'},{id:'creative',ico:'🎨',l:'The Creative One'},{id:'foodie',ico:'🍕',l:'The Foodie'},{id:'homebody',ico:'🛋️',l:'The Homebody'},{id:'fitness',ico:'💪',l:'Gym Partner'},{id:'techie',ico:'💻',l:'The Techie'}];
+const LOVES=[{id:'travel',ico:'✈️',l:'Travel & Explore'},{id:'music',ico:'🎵',l:'Music & Arts'},{id:'food',ico:'🍳',l:'Food & Cooking'},{id:'fitness',ico:'🏃',l:'Fitness & Wellness'},{id:'gaming',ico:'🎮',l:'Gaming & Tech'},{id:'reading',ico:'📚',l:'Books & Learning'}];
+const YEARS=[{id:'new',ico:'✨',l:'Less than 1 year'},{id:'few',ico:'🌱',l:'2–5 years'},{id:'long',ico:'🌳',l:'5–10 years'},{id:'forever',ico:'❤️',l:'Childhood Friends'}];
+const BUDGETS=['Under ₹500','₹500–1500','₹1500–3000','₹3000+'];
+
+const GIFTS={
+  'adventure-travel':[{ico:'🎒',name:'Wildcraft Backpack',desc:'30L adventure backpack, waterproof',price:'₹1,499'},{ico:'🏕️',name:'Travel Accessories Kit',desc:'Neck pillow, eye mask, packing cubes',price:'₹799'},{ico:'📸',name:'Instant Photo Printer',desc:'Bluetooth, prints memories on the go',price:'₹2,199'}],
+  'creative-music':[{ico:'🎧',name:'boAt Wireless Headphones',desc:'40hr battery, deep bass, foldable',price:'₹1,299'},{ico:'🎨',name:'Premium Sketch Kit',desc:'24 Faber-Castell pencils + sketchbook',price:'₹649'},{ico:'📷',name:'Instax Mini Camera',desc:'Instant prints, pastel colours',price:'₹3,499'}],
+  'foodie-food':[{ico:'🍫',name:'Artisan Chocolate Box',desc:'Belgian assortment, gift wrapped',price:'₹899'},{ico:'🥗',name:'Premium Salad Bowl Set',desc:'Bamboo, 4-piece serving set',price:'₹1,199'},{ico:'☕',name:'Coffee Subscription Box',desc:'3 single-origin coffees + French press',price:'₹1,899'}],
+  'homebody-reading':[{ico:'📚',name:'Bestseller Book Bundle',desc:'3 curated books based on their genre',price:'₹1,299'},{ico:'🕯️',name:'Scented Candle Set',desc:'Soy wax, 3 seasonal fragrances',price:'₹799'},{ico:'🧸',name:'Cosy Night-in Kit',desc:'Blanket + mug + hot cocoa set',price:'₹1,599'}],
+  'fitness-fitness':[{ico:'💪',name:'Resistance Band Set',desc:'5 levels, carry bag included',price:'₹599'},{ico:'🧴',name:'Sports Nutrition Bundle',desc:'Protein bars + electrolyte mix',price:'₹1,299'},{ico:'⌚',name:'Fitness Tracker Band',desc:'Heart rate, sleep, steps tracker',price:'₹2,499'}],
+  'techie-gaming':[{ico:'🎮',name:'Gaming Controller',desc:'Bluetooth, compatible with mobile & PC',price:'₹1,799'},{ico:'🔌',name:'65W GaN Charger',desc:'Fast charge 3 devices simultaneously',price:'₹1,299'},{ico:'🖱️',name:'RGB Gaming Mouse',desc:'16000 DPI, 7 programmable buttons',price:'₹999'}],
+  default:[{ico:'🎁',name:'Flipkart Gift Card',desc:'Let them choose what they love most',price:'₹500–5000'},{ico:'🌸',name:'Premium Gift Hamper',desc:'Curated lifestyle products, gift wrapped',price:'₹1,499'},{ico:'✨',name:'Personalised Photo Frame',desc:'Custom message + 6x8 premium print',price:'₹799'}],
+};
+
+let selFriend=FRIENDS[0],selLove=LOVES[0],selYears=YEARS[1],selBudget=BUDGETS[1],selGift=null,interacted=0,couponShown=false;
+
+function buildGrid(id,arr,onSel,ai=0){const g=document.getElementById(id);arr.forEach((x,i)=>{const b=document.createElement('div');b.className='opt-btn'+(i===ai?' active':'');b.innerHTML=`<span class="opt-ico">${x.ico}</span>${x.l}`;b.onclick=()=>{document.querySelectorAll('#'+id+' .opt-btn').forEach(e=>e.classList.remove('active'));b.classList.add('active');onSel(x);updateResult();track();};g.appendChild(b);});}
+buildGrid('friendGrid',FRIENDS,x=>selFriend=x);
+buildGrid('loveGrid',LOVES,x=>selLove=x);
+buildGrid('yearsGrid',YEARS,x=>selYears=x,1);
+const br=document.getElementById('budRow');
+BUDGETS.forEach((b,i)=>{const btn=document.createElement('div');btn.className='bud-btn'+(i===1?' active':'');btn.textContent=b;btn.onclick=()=>{document.querySelectorAll('.bud-btn').forEach(x=>x.classList.remove('active'));btn.classList.add('active');selBudget=b;updateResult();track();};br.appendChild(btn);});
+
+function getGifts(){const key=selFriend.id+'-'+selLove.id;return GIFTS[key]||GIFTS['default'];}
+function updateResult(){
+  const gifts=getGifts();
+  document.getElementById('gsBg').textContent=selFriend.ico;
+  document.getElementById('gsTitle').textContent='Perfect Picks for Your '+selFriend.l;
+  document.getElementById('gsSub').textContent=gifts.length+' curated gifts · Free delivery · '+selBudget+' range';
+  document.getElementById('giftList').innerHTML=gifts.map((g,i)=>`<div class="gift-item" id="gi${i}" onclick="selectGift(${i})"><div class="gi-ico">${g.ico}</div><div class="gi-info"><div class="gi-name">${g.name}</div><div class="gi-desc">${g.desc}</div></div><div class="gi-price">${g.price}</div><div class="gi-check">✓</div></div>`).join('');
+  document.getElementById('sumFriend').textContent=selFriend.l;
+  document.getElementById('sumLove').textContent=selLove.l;
+  document.getElementById('sumYears').textContent=selYears.l;
+  document.getElementById('sumBudget').textContent=selBudget;
+  selGift=null;document.getElementById('sumGift').textContent='Pick a gift above ↑';
+}
+function selectGift(i){document.querySelectorAll('.gift-item').forEach(x=>x.classList.remove('selected'));document.getElementById('gi'+i).classList.add('selected');selGift=getGifts()[i];document.getElementById('sumGift').textContent=selGift.name+' · '+selGift.price;track();}
+function track(){interacted++;if(interacted>=5&&!couponShown){couponShown=true;document.getElementById('coup').classList.add('show');}}
+function cc(el,code){navigator.clipboard.writeText(code).catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+function buyGift(){alert('🛒 Opening Flipkart!\n\n'+(selGift?'Gift: '+selGift.name+'\nPrice: '+selGift.price:'Your curated gift list is ready!')+'\n🏷️ Apply FRIEND20 for extra 20% off!\n\nHappy Friendship Day! 🤝');}
+function shareList(){alert('📤 Sharing your Friendship Day gift list!\n\nBest picks for '+selFriend.l+' who loves '+selLove.l+'.\n\nSending via WhatsApp...');}
+updateResult();
+</script>
+</body>
+</html>

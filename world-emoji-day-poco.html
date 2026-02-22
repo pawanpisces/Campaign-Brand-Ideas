@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Emoji Day — POCO</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0f0f0f;font-family:'Inter',sans-serif;color:#fff}
+header{background:#1a1a1a;border-bottom:1px solid #2a2a2a;padding:14px 40px;display:flex;align-items:center;justify-content:space-between}
+.poco-badge{background:#f5c518;color:#000;font-weight:900;font-size:16px;padding:4px 12px;border-radius:6px;letter-spacing:-0.5px}
+.hpill{background:rgba(245,197,24,0.12);border:1px solid rgba(245,197,24,0.3);color:#f5c518;font-size:12px;font-weight:700;padding:6px 16px;border-radius:999px}
+.hero{background:linear-gradient(160deg,#0a0a0a,#1a0a2a,#0a0a0a);padding:46px 24px 36px;text-align:center;position:relative;overflow:hidden}
+.hero-glow{position:absolute;width:400px;height:300px;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(245,197,24,0.1),transparent 70%)}
+.hero-tag{color:#f5c518;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px}
+.hero h1{font-size:clamp(36px,7vw,76px);font-weight:900;line-height:0.95;letter-spacing:-2px;margin-bottom:12px}
+.hero h1 span{color:#f5c518}
+.hero p{color:rgba(255,255,255,0.45);font-size:14px;max-width:440px;margin:0 auto;line-height:1.65}
+
+.flow{max-width:620px;margin:0 auto;padding:24px 20px 80px;display:flex;flex-direction:column;gap:14px}
+
+.ecard{background:#1a1a1a;border-radius:18px;padding:20px 22px;border:1px solid #2a2a2a}
+.ecard-title{font-size:15px;font-weight:700;margin-bottom:6px;color:#f5c518}
+.ecard-sub{font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:14px}
+
+/* Emoji grid */
+.emoji-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.emoji-chip{padding:12px 6px;border-radius:12px;border:1.5px solid #2a2a2a;background:rgba(255,255,255,0.03);cursor:pointer;text-align:center;transition:all 0.2s;position:relative}
+.emoji-chip:hover{border-color:#f5c518;background:rgba(245,197,24,0.08)}
+.emoji-chip.picked{border-color:#f5c518;background:rgba(245,197,24,0.15)}
+.emoji-chip.picked::after{content:'✓';position:absolute;top:4px;right:5px;font-size:9px;font-weight:800;color:#f5c518}
+.e-ico{font-size:26px;display:block;margin-bottom:3px}
+.e-lbl{font-size:9px;font-weight:700;color:rgba(255,255,255,0.5)}
+.emoji-chip.picked .e-lbl{color:#f5c518}
+.e-count{font-size:12px;color:rgba(255,255,255,0.4);margin-top:10px;text-align:right}
+
+/* Option grids */
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt-btn{padding:13px 10px;border-radius:12px;border:1.5px solid #2a2a2a;background:rgba(255,255,255,0.03);cursor:pointer;text-align:center;font-family:'Inter';font-size:12px;font-weight:600;color:rgba(255,255,255,0.7);transition:all 0.18s}
+.opt-btn:hover{border-color:#f5c518;color:#fff}
+.opt-btn.active{background:rgba(245,197,24,0.15);border-color:#f5c518;color:#fff}
+.opt-ico{font-size:24px;display:block;margin-bottom:4px}
+
+/* Budget row */
+.bud-row{display:flex;gap:8px;flex-wrap:wrap}
+.bud-btn{padding:10px 16px;border-radius:10px;border:1.5px solid #2a2a2a;background:rgba(255,255,255,0.03);cursor:pointer;font-size:12px;font-weight:700;color:rgba(255,255,255,0.6);font-family:'Inter';transition:all 0.18s;flex:1;text-align:center}
+.bud-btn:hover{border-color:#f5c518;color:#fff}
+.bud-btn.active{background:rgba(245,197,24,0.15);border-color:#f5c518;color:#fff}
+
+/* RESULT CARD */
+.result-card{background:#1a1a1a;border-radius:18px;overflow:hidden;border:1px solid #2a2a2a}
+.phone-stage{padding:28px 24px;text-align:center;position:relative;overflow:hidden;min-height:220px;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:background 0.4s ease}
+.phone-glow{position:absolute;width:250px;height:200px;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(245,197,24,0.15),transparent 70%)}
+.phone-emoji-display{font-size:24px;margin-bottom:8px;letter-spacing:4px;position:relative;z-index:2;transition:all 0.3s}
+.phone-name{font-size:26px;font-weight:900;letter-spacing:-0.5px;position:relative;z-index:2;transition:all 0.3s}
+.phone-tagline{font-size:13px;color:rgba(255,255,255,0.45);margin-top:4px;position:relative;z-index:2;transition:all 0.3s}
+.phone-price-badge{color:#000;font-weight:900;font-size:18px;padding:6px 20px;border-radius:999px;margin-top:12px;display:inline-block;position:relative;z-index:2;transition:all 0.3s}
+
+/* Spec bar */
+.spec-row{display:flex;gap:0;border-top:1px solid #2a2a2a}
+.spec-item{flex:1;text-align:center;padding:12px 8px;border-right:1px solid #2a2a2a}
+.spec-item:last-child{border-right:none}
+.spec-ico{font-size:18px;display:block;margin-bottom:3px}
+.spec-val{font-size:12px;font-weight:800;color:#f5c518}
+.spec-lbl{font-size:10px;color:rgba(255,255,255,0.4);margin-top:1px}
+
+/* Tags */
+.tag-row{display:flex;gap:8px;flex-wrap:wrap;padding:14px 20px}
+.tag{background:rgba(245,197,24,0.15);border:1px solid rgba(245,197,24,0.3);color:#f5c518;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700}
+.tag.dark{background:rgba(255,255,255,0.05);border:1px solid #2a2a2a;color:rgba(255,255,255,0.5)}
+
+/* Summary */
+.sum-box{margin:0 20px 14px;padding:14px 16px;background:rgba(245,197,24,0.06);border:1px solid rgba(245,197,24,0.2);border-radius:12px}
+.sum-hd{font-size:11px;font-weight:700;color:#f5c518;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.si{background:rgba(255,255,255,0.04);border-radius:8px;padding:9px 12px;border:1px solid #2a2a2a}
+.si-lbl{font-size:10px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;font-weight:600}
+.si-val{font-size:13px;font-weight:700}
+.si-ph{grid-column:1/-1;background:rgba(245,197,24,0.12);border:1px solid rgba(245,197,24,0.3);border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.si-ph .si-lbl{color:rgba(245,197,24,0.6)}
+.si-ph .si-val{color:#f5c518;font-size:16px;font-weight:900}
+
+.act-row{display:flex;gap:10px;padding:0 20px 20px}
+.act-btn{flex:1;padding:14px;border-radius:12px;border:none;cursor:pointer;font-family:'Inter';font-size:14px;font-weight:800;transition:all 0.18s}
+.act-p{background:#f5c518;color:#000}
+.act-p:hover{background:#d4a000}
+.act-s{background:rgba(255,255,255,0.06);color:#fff;border:1px solid #2a2a2a}
+
+/* Coupon */
+.coup{background:linear-gradient(135deg,#0a0a0a,#1a0a2a);border:1px solid #f5c518;border-radius:18px;padding:26px;text-align:center;display:none}
+.coup.show{display:block;animation:pop 0.45s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes pop{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
+.coup-ico{font-size:38px;margin-bottom:10px}
+.coup-title{font-size:22px;font-weight:900;color:#fff;margin-bottom:6px;letter-spacing:-0.5px}
+.coup-sub{font-size:13px;color:rgba(255,255,255,0.45);margin-bottom:16px;line-height:1.5}
+.coup-code{background:rgba(255,255,255,0.06);border:1.5px dashed #f5c518;border-radius:10px;padding:12px;font-family:monospace;font-size:22px;color:#f5c518;letter-spacing:5px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px}
+.coup-note{font-size:11px;color:rgba(255,255,255,0.25)}
+</style>
+</head>
+<body>
+<header>
+  <div class="poco-badge">POCO</div>
+  <div class="hpill">😂 World Emoji Day · 17 Jul</div>
+</header>
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-tag">World Emoji Day · 17 July 2025</div>
+  <h1>YOUR EMOJI<br><span>YOUR POCO</span></h1>
+  <p>Pick the emojis that are totally you — we'll match you to the POCO phone built for your vibe. No boring spec sheet, just you being you. 😎</p>
+</div>
+
+<div class="flow">
+  <!-- Emoji picker -->
+  <div class="ecard">
+    <div class="ecard-title">Pick up to 3 emojis that are SO you 👇</div>
+    <div class="ecard-sub">The ones you send most</div>
+    <div class="emoji-grid" id="emojiGrid"></div>
+    <div class="e-count" id="eCount">0 / 3 selected</div>
+  </div>
+
+  <!-- Use case -->
+  <div class="ecard">
+    <div class="ecard-title">What do you use your phone for most?</div>
+    <div class="opt-grid" id="useGrid"></div>
+  </div>
+
+  <!-- Daily usage -->
+  <div class="ecard">
+    <div class="ecard-title">Daily screen time?</div>
+    <div class="bud-row" id="hoursRow"></div>
+  </div>
+
+  <!-- Budget -->
+  <div class="ecard">
+    <div class="ecard-title">Your budget</div>
+    <div class="bud-row" id="budRow"></div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="result-card">
+    <div class="phone-stage" id="phoneStage">
+      <div class="phone-glow"></div>
+      <div class="phone-emoji-display" id="phoneEmojis">😎🔥⚡</div>
+      <div class="phone-name" id="phoneName">POCO X7 Pro</div>
+      <div class="phone-tagline" id="phoneTagline">Insanely fast. Totally you.</div>
+      <div class="phone-price-badge" id="phonePriceBadge" style="background:#f5c518">₹22,999</div>
+    </div>
+    <div class="spec-row" id="specRow"></div>
+    <div class="tag-row" id="tagRow"></div>
+    <div class="sum-box">
+      <div class="sum-hd">📱 Your Match Summary</div>
+      <div class="sum-grid">
+        <div class="si"><div class="si-lbl">Your Emojis</div><div class="si-val" id="sumEmojis">—</div></div>
+        <div class="si"><div class="si-lbl">Main Use</div><div class="si-val" id="sumUse">—</div></div>
+        <div class="si"><div class="si-lbl">Screen Time</div><div class="si-val" id="sumHours">—</div></div>
+        <div class="si"><div class="si-lbl">Budget</div><div class="si-val" id="sumBudget">—</div></div>
+        <div class="si-ph">
+          <div><div class="si-lbl">Your POCO Match</div><div class="si-val" id="sumPhone">—</div></div>
+          <div style="font-size:12px;color:rgba(245,197,24,0.5)">Best value 🔥</div>
+        </div>
+      </div>
+    </div>
+    <div class="act-row">
+      <button class="act-btn act-p" onclick="buyNow()">⚡ Buy on Flipkart</button>
+      <button class="act-btn act-s" onclick="sharePhone()">😂 Share My Pick</button>
+    </div>
+  </div>
+
+  <div class="coup" id="coup">
+    <div class="coup-ico">😎</div>
+    <div class="coup-title">Emoji Day Deal!</div>
+    <div class="coup-sub">₹2,000 instant discount + free POCO accessories<br>— grab your matched phone today only 🔥</div>
+    <div class="coup-code" onclick="cc(this,'EMOJI2K')">EMOJI2K</div>
+    <div class="coup-note">Valid 17 Jul 2025 only · Tap to copy</div>
+  </div>
+</div>
+
+<script>
+const EMOJIS=[
+  {id:'fire',ico:'🔥',lbl:'Lit',vibe:'performance',weight:3},
+  {id:'camera',ico:'📸',lbl:'Photographer',vibe:'camera',weight:3},
+  {id:'game',ico:'🎮',lbl:'Gamer',vibe:'gaming',weight:3},
+  {id:'music',ico:'🎧',lbl:'Music Head',vibe:'media',weight:2},
+  {id:'hustle',ico:'💼',lbl:'Hustler',vibe:'work',weight:2},
+  {id:'travel',ico:'✈️',lbl:'Traveller',vibe:'camera',weight:2},
+  {id:'lol',ico:'😂',lbl:'Always Laughing',vibe:'social',weight:2},
+  {id:'flex',ico:'💪',lbl:'Flex Mode',vibe:'performance',weight:3},
+  {id:'nerd',ico:'🤓',lbl:'Tech Nerd',vibe:'performance',weight:2},
+  {id:'night',ico:'🌙',lbl:'Night Owl',vibe:'media',weight:2},
+  {id:'food',ico:'🍕',lbl:'Foodie',vibe:'camera',weight:1},
+  {id:'chill',ico:'😌',lbl:'Chill Vibes',vibe:'social',weight:1},
+  {id:'beast',ico:'⚡',lbl:'Beast Mode',vibe:'gaming',weight:3},
+  {id:'heart',ico:'💖',lbl:'Emotional',vibe:'social',weight:1},
+  {id:'art',ico:'🎨',lbl:'Creative',vibe:'camera',weight:2},
+];
+
+const USES=[
+  {id:'gaming',ico:'🎮',l:'Gaming & Video'},
+  {id:'camera',ico:'📸',l:'Camera & Reels'},
+  {id:'work',ico:'💼',l:'Work & Apps'},
+  {id:'social',ico:'📱',l:'Social & Chat'},
+];
+const HOURS=['Under 3hrs','3–5 hrs','5–8 hrs','8+ hrs'];
+const BUDGETS=['Under ₹15K','₹15K–20K','₹20K–30K','₹30K+'];
+
+// ─── PHONE DATABASE — each phone has budget tiers ───────────────────────────
+// Key: vibe-budget  (budget index: 0=<15K, 1=15-20K, 2=20-30K, 3=30K+)
+const PHONES = {
+  // GAMING
+  'gaming-0': {name:'POCO M7 Pro',tagline:'Entry-Level Gaming 🎮',price:'₹13,999',emojis:'🎮⚡😎',bg:'linear-gradient(135deg,#1a0a2a,#2a1040)',color:'#a070ff',specs:[{ico:'⚡',val:'MediaTek G100',lbl:'Processor'},{ico:'🔋',val:'5000mAh',lbl:'Battery'},{ico:'💧',val:'90Hz AMOLED',lbl:'Display'},{ico:'📸',val:'50MP',lbl:'Camera'}],tags:['🎮 Game Turbo','⚡ Fast Charge','😎 AMOLED Display']},
+  'gaming-1': {name:'POCO X7',tagline:'Mid-Range Gamer 🎮',price:'₹19,999',emojis:'🎮🔥📱',bg:'linear-gradient(135deg,#1a0a2a,#3a1050)',color:'#c090ff',specs:[{ico:'⚡',val:'Dimensity 8300',lbl:'Processor'},{ico:'🔋',val:'5110mAh',lbl:'Battery'},{ico:'💧',val:'120Hz AMOLED',lbl:'Display'},{ico:'📸',val:'50MP OIS',lbl:'Camera'}],tags:['🎮 120Hz Screen','🔥 Mid-Range King','⚡ 90W Charge']},
+  'gaming-2': {name:'POCO X7 Pro',tagline:'The Gaming Beast 🎮',price:'₹22,999',emojis:'🎮⚡🔥',bg:'linear-gradient(135deg,#200a3a,#401060)',color:'#d0a0ff',specs:[{ico:'⚡',val:'Snapdragon 8s G3',lbl:'Processor'},{ico:'🔋',val:'6000mAh',lbl:'Battery'},{ico:'💧',val:'120Hz AMOLED',lbl:'Display'},{ico:'📸',val:'50MP',lbl:'Camera'}],tags:['🎮 Gaming Optimised','⚡ Ultra Fast','🔥 Game Turbo Mode']},
+  'gaming-3': {name:'POCO F7 Ultra',tagline:'Flagship Gaming 🏆',price:'₹34,999',emojis:'🎮🏆⚡',bg:'linear-gradient(135deg,#0a0a1a,#1a1040)',color:'#f5c518',specs:[{ico:'⚡',val:'Snapdragon 8 Gen 3',lbl:'Processor'},{ico:'🔋',val:'5300mAh',lbl:'Battery'},{ico:'💧',val:'144Hz AMOLED',lbl:'Display'},{ico:'📸',val:'50MP',lbl:'Camera'}],tags:['🏆 Flagship Chip','🎮 144Hz Screen','⚡ 120W Flash']},
+
+  // CAMERA
+  'camera-0': {name:'POCO M7 Pro',tagline:'Snap Everything 📸',price:'₹13,999',emojis:'📸🎨✨',bg:'linear-gradient(135deg,#0a1a1a,#103030)',color:'#70d0d0',specs:[{ico:'📸',val:'50MP',lbl:'Camera'},{ico:'🌙',val:'Night Mode',lbl:'Low Light'},{ico:'💧',val:'6.67" AMOLED',lbl:'Display'},{ico:'🔋',val:'5000mAh',lbl:'Battery'}],tags:['📸 50MP Camera','🌙 Night Mode','🎨 AI Colour']},
+  'camera-1': {name:'POCO X7',tagline:'Shoot Everything 📸',price:'₹19,999',emojis:'📸🎨🌙',bg:'linear-gradient(135deg,#0a1a2a,#103040)',color:'#70c0ff',specs:[{ico:'📸',val:'50MP OIS',lbl:'Camera'},{ico:'🌙',val:'Night Mode',lbl:'Low Light'},{ico:'💧',val:'6.67" AMOLED',lbl:'Display'},{ico:'🔋',val:'5110mAh',lbl:'Battery'}],tags:['📸 OIS Camera','🌙 Night Photography','🎨 AI Portrait']},
+  'camera-2': {name:'POCO X7 Pro',tagline:'Pro Shots Every Time 📸',price:'₹22,999',emojis:'📸✨🎨',bg:'linear-gradient(135deg,#0a1530,#1a3050)',color:'#90d0ff',specs:[{ico:'📸',val:'50MP OIS',lbl:'Camera'},{ico:'🌙',val:'Ultra Night',lbl:'Low Light'},{ico:'💧',val:'120Hz AMOLED',lbl:'Display'},{ico:'🔋',val:'6000mAh',lbl:'Battery'}],tags:['📸 Pro OIS','✨ AI Scene','🌙 Ultra Night Mode']},
+  'camera-3': {name:'POCO F7 Ultra',tagline:'Flagship Photography 🏆',price:'₹34,999',emojis:'📸🏆✨',bg:'linear-gradient(135deg,#0a0a1a,#0a1540)',color:'#f5c518',specs:[{ico:'📸',val:'50MP Leica',lbl:'Camera'},{ico:'🌙',val:'Night Portrait',lbl:'Low Light'},{ico:'💧',val:'144Hz AMOLED',lbl:'Display'},{ico:'🔋',val:'5300mAh',lbl:'Battery'}],tags:['🏆 Flagship Camera','📸 Leica Optics','🌙 Night Portrait']},
+
+  // PERFORMANCE / DEFAULT
+  'performance-0': {name:'POCO C75',tagline:'Smart & Speedy 💡',price:'₹9,499',emojis:'⚡💡😎',bg:'linear-gradient(135deg,#1a1a0a,#303010)',color:'#d0d070',specs:[{ico:'⚡',val:'Helio G91',lbl:'Processor'},{ico:'🔋',val:'5000mAh',lbl:'Battery'},{ico:'💧',val:'90Hz',lbl:'Display'},{ico:'📸',val:'50MP',lbl:'Camera'}],tags:['⚡ Fast for Budget','💡 Smart Performance','😎 Slim Design']},
+  'performance-1': {name:'POCO X7',tagline:'Speed Meets Style ⚡',price:'₹19,999',emojis:'⚡🔥💪',bg:'linear-gradient(135deg,#1a1a0a,#302010)',color:'#f0b040',specs:[{ico:'⚡',val:'Dimensity 8300',lbl:'Processor'},{ico:'🔋',val:'5110mAh',lbl:'Battery'},{ico:'💧',val:'120Hz AMOLED',lbl:'Display'},{ico:'📸',val:'50MP OIS',lbl:'Camera'}],tags:['⚡ 120Hz AMOLED','🔥 90W Charging','💪 All-round Beast']},
+  'performance-2': {name:'POCO X7 Pro',tagline:'Pure Power ⚡',price:'₹22,999',emojis:'🔥⚡💪',bg:'linear-gradient(135deg,#1a0a00,#302010)',color:'#f5c518',specs:[{ico:'⚡',val:'Snapdragon 8s G3',lbl:'Processor'},{ico:'💨',val:'UFS 3.1',lbl:'Storage'},{ico:'💧',val:'120Hz AMOLED',lbl:'Display'},{ico:'🔋',val:'6000mAh',lbl:'Battery'}],tags:['🔥 Flagship Chip','💥 120Hz Screen','⚡ 90W Charging']},
+  'performance-3': {name:'POCO F7 Ultra',tagline:'No Compromises 🏆',price:'₹34,999',emojis:'🔥🏆⚡',bg:'linear-gradient(135deg,#0a0a0a,#1a1000)',color:'#f5c518',specs:[{ico:'⚡',val:'Snapdragon 8 Gen 3',lbl:'Processor'},{ico:'💨',val:'UFS 4.0',lbl:'Storage'},{ico:'💧',val:'144Hz AMOLED',lbl:'Display'},{ico:'🔋',val:'5300mAh',lbl:'Battery'}],tags:['🔥 Snapdragon 8 Gen 3','🏆 144Hz Flagship','⚡ 120W Flash Charge']},
+
+  // SOCIAL / WORK
+  'social-0': {name:'POCO M7 Pro',tagline:'Smooth & Social 😎',price:'₹13,999',emojis:'😂💖📱',bg:'linear-gradient(135deg,#0a1a0a,#103010)',color:'#70d070',specs:[{ico:'📸',val:'50MP',lbl:'Camera'},{ico:'💧',val:'AMOLED 90Hz',lbl:'Display'},{ico:'🔋',val:'5000mAh',lbl:'Battery'},{ico:'😎',val:'Slim Build',lbl:'Design'}],tags:['😎 Super Slim','💖 AMOLED Colours','📱 Social Ready']},
+  'social-1': {name:'POCO X7',tagline:'Social King 😎',price:'₹19,999',emojis:'😂💖✨',bg:'linear-gradient(135deg,#0a1a10,#103020)',color:'#80e080',specs:[{ico:'📸',val:'50MP OIS',lbl:'Selfie & Camera'},{ico:'💧',val:'120Hz AMOLED',lbl:'Display'},{ico:'🔋',val:'5110mAh',lbl:'Battery'},{ico:'😎',val:'Slim 7.9mm',lbl:'Design'}],tags:['😎 Ultra Slim','💖 120Hz AMOLED','📱 All-Day Social']},
+  'social-2': {name:'POCO X7 Pro',tagline:'Content Creator Ready 📱',price:'₹22,999',emojis:'😂🔥📸',bg:'linear-gradient(135deg,#0a1a10,#103028)',color:'#90f0a0',specs:[{ico:'📸',val:'50MP OIS',lbl:'Camera'},{ico:'💧',val:'120Hz AMOLED',lbl:'Display'},{ico:'🔋',val:'6000mAh',lbl:'Battery'},{ico:'⚡',val:'90W Fast',lbl:'Charging'}],tags:['📱 Creator Mode','😂 16GB RAM Option','🔥 Smooth Scrolling']},
+  'social-3': {name:'POCO F7 Ultra',tagline:'Flagship Social 🏆',price:'₹34,999',emojis:'🏆😎🔥',bg:'linear-gradient(135deg,#0a0a1a,#0a1020)',color:'#f5c518',specs:[{ico:'📸',val:'50MP Leica',lbl:'Camera'},{ico:'💧',val:'144Hz AMOLED',lbl:'Display'},{ico:'🔋',val:'5300mAh',lbl:'Battery'},{ico:'⚡',val:'120W',lbl:'Charging'}],tags:['🏆 Flagship All-rounder','😎 144Hz Ultra','📸 Leica Portrait']},
+
+  // WORK
+  'work-0': {name:'POCO M7 Pro',tagline:'Work Essentials 💼',price:'₹13,999',emojis:'💼🤓📱',bg:'linear-gradient(135deg,#0a0a1a,#101a2a)',color:'#8090d0',specs:[{ico:'⚡',val:'Helio G99 Ultra',lbl:'Processor'},{ico:'🔒',val:'Side Fingerprint',lbl:'Security'},{ico:'💧',val:'90Hz AMOLED',lbl:'Display'},{ico:'🔋',val:'5000mAh',lbl:'Battery'}],tags:['💼 All-Day Battery','🔒 Fast Unlock','📱 Clean UI']},
+  'work-1': {name:'POCO X7',tagline:'Work Smarter 💼',price:'₹19,999',emojis:'💼🤓⚡',bg:'linear-gradient(135deg,#0a0a1a,#101a30)',color:'#9090e0',specs:[{ico:'⚡',val:'Dimensity 8300',lbl:'Processor'},{ico:'🔒',val:'Face + Fingerprint',lbl:'Security'},{ico:'💧',val:'120Hz AMOLED',lbl:'Display'},{ico:'🔋',val:'5110mAh',lbl:'Battery'}],tags:['💼 Multi-App Speed','🔒 Dual Unlock','🤓 HyperOS Smart']},
+  'work-2': {name:'POCO X7 Pro',tagline:'Power User Pro 💼',price:'₹22,999',emojis:'💼⚡🤓',bg:'linear-gradient(135deg,#0a0a2a,#101a40)',color:'#a0a0f0',specs:[{ico:'⚡',val:'Snapdragon 8s G3',lbl:'Processor'},{ico:'🔒',val:'Face + Fingerprint',lbl:'Security'},{ico:'💧',val:'120Hz AMOLED',lbl:'Display'},{ico:'🔋',val:'6000mAh',lbl:'Battery'}],tags:['💼 Flagship Speed','🔒 Secure','⚡ All-day Power']},
+  'work-3': {name:'POCO F7 Ultra',tagline:'No Limits. Work Hard. 🏆',price:'₹34,999',emojis:'🏆💼⚡',bg:'linear-gradient(135deg,#0a0a0a,#0a0a20)',color:'#f5c518',specs:[{ico:'⚡',val:'Snapdragon 8 Gen 3',lbl:'Processor'},{ico:'🔒',val:'Under-display FP',lbl:'Security'},{ico:'💧',val:'144Hz AMOLED',lbl:'Display'},{ico:'🔋',val:'5300mAh',lbl:'Battery'}],tags:['🏆 Flagship Power','💼 Maximum Performance','🔒 Premium Security']},
+
+  // MEDIA
+  'media-0': {name:'POCO M7 Pro',tagline:'Watch Everything 🎧',price:'₹13,999',emojis:'🎧🌙😌',bg:'linear-gradient(135deg,#1a0a1a,#200a20)',color:'#d070d0',specs:[{ico:'🎧',val:'Hi-Res Audio',lbl:'Audio'},{ico:'💧',val:'AMOLED 90Hz',lbl:'Display'},{ico:'🔋',val:'5000mAh',lbl:'Battery'},{ico:'📸',val:'50MP',lbl:'Camera'}],tags:['🎧 Hi-Res Audio','🌙 AMOLED Colours','😌 All-Day Battery']},
+  'media-1': {name:'POCO X7',tagline:'Your Entertainment Hub 🎧',price:'₹19,999',emojis:'🎧🌙😌',bg:'linear-gradient(135deg,#1a0a2a,#200a30)',color:'#e090e0',specs:[{ico:'🎧',val:'Dolby Atmos',lbl:'Audio'},{ico:'💧',val:'6.67" AMOLED',lbl:'Display'},{ico:'🔋',val:'5110mAh',lbl:'Battery'},{ico:'📸',val:'50MP',lbl:'Camera'}],tags:['🎧 Dolby Atmos','🌙 Night Mode','😌 All-Day Battery']},
+  'media-2': {name:'POCO X7 Pro',tagline:'Cinema in Your Pocket 🎬',price:'₹22,999',emojis:'🎧🎬🌙',bg:'linear-gradient(135deg,#1a0a2a,#300a40)',color:'#f0a0f0',specs:[{ico:'🎧',val:'Dolby Atmos+',lbl:'Audio'},{ico:'💧',val:'120Hz AMOLED',lbl:'Display'},{ico:'🔋',val:'6000mAh',lbl:'Battery'},{ico:'📸',val:'50MP',lbl:'Camera'}],tags:['🎬 120Hz Cinema','🎧 Dolby Atmos+','🌙 Night Binge Mode']},
+  'media-3': {name:'POCO F7 Ultra',tagline:'Flagship Entertainment 🏆',price:'₹34,999',emojis:'🏆🎧🎬',bg:'linear-gradient(135deg,#0a0a0a,#1a001a)',color:'#f5c518',specs:[{ico:'🎧',val:'Dolby Vision Audio',lbl:'Audio'},{ico:'💧',val:'144Hz AMOLED',lbl:'Display'},{ico:'🔋',val:'5300mAh',lbl:'Battery'},{ico:'📸',val:'50MP',lbl:'Camera'}],tags:['🏆 144Hz Flagship','🎧 Dolby Vision','🎬 Max Brightness']},
+};
+
+// ─── STATE ──────────────────────────────────────────────────────────────────
+let pickedEmojis = new Set();
+let selUse = 'gaming';
+let selBudgetIdx = 1;  // default ₹15K–20K
+let couponShown = false;
+let interacted = 0;
+
+// ─── BUILD EMOJI GRID ────────────────────────────────────────────────────────
+const eg = document.getElementById('emojiGrid');
+EMOJIS.forEach(e => {
+  const chip = document.createElement('div');
+  chip.className = 'emoji-chip';
+  chip.innerHTML = `<span class="e-ico">${e.ico}</span><span class="e-lbl">${e.lbl}</span>`;
+  chip.onclick = () => {
+    if (pickedEmojis.has(e.id)) {
+      pickedEmojis.delete(e.id);
+      chip.classList.remove('picked');
+    } else if (pickedEmojis.size < 3) {
+      pickedEmojis.add(e.id);
+      chip.classList.add('picked');
+    }
+    document.getElementById('eCount').textContent = pickedEmojis.size + ' / 3 selected';
+    updateResult(); track();
+  };
+  eg.appendChild(chip);
+});
+
+// ─── BUILD USE GRID ──────────────────────────────────────────────────────────
+const ug = document.getElementById('useGrid');
+USES.forEach((u, i) => {
+  const b = document.createElement('div');
+  b.className = 'opt-btn' + (i === 0 ? ' active' : '');
+  b.innerHTML = `<span class="opt-ico">${u.ico}</span>${u.l}`;
+  b.onclick = () => {
+    document.querySelectorAll('#useGrid .opt-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    selUse = u.id;
+    updateResult(); track();
+  };
+  ug.appendChild(b);
+});
+
+// ─── BUILD HOURS ROW ─────────────────────────────────────────────────────────
+const hr = document.getElementById('hoursRow');
+HOURS.forEach((h, i) => {
+  const b = document.createElement('div');
+  b.className = 'bud-btn' + (i === 2 ? ' active' : '');
+  b.textContent = h;
+  b.onclick = () => {
+    document.querySelectorAll('#hoursRow .bud-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    updateResult(); track();
+  };
+  hr.appendChild(b);
+});
+
+// ─── BUILD BUDGET ROW ────────────────────────────────────────────────────────
+const br = document.getElementById('budRow');
+BUDGETS.forEach((bud, i) => {
+  const b = document.createElement('div');
+  b.className = 'bud-btn' + (i === 1 ? ' active' : '');
+  b.textContent = bud;
+  b.onclick = () => {
+    document.querySelectorAll('#budRow .bud-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    selBudgetIdx = i;
+    updateResult(); track();
+  };
+  br.appendChild(b);
+});
+
+// ─── GET VIBE FROM EMOJIS ─────────────────────────────────────────────────────
+function getEmojiVibe() {
+  const scores = {};
+  pickedEmojis.forEach(id => {
+    const e = EMOJIS.find(x => x.id === id);
+    if (e) scores[e.vibe] = (scores[e.vibe] || 0) + e.weight;
+  });
+  if (!Object.keys(scores).length) return null;
+  return Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+}
+
+// ─── RESOLVE FINAL VIBE ───────────────────────────────────────────────────────
+// Emoji vibe takes precedence if picked, otherwise use selected use-case
+function resolveVibe() {
+  const emojiVibe = getEmojiVibe();
+  // Map emoji vibes to phone keys
+  const vibeMap = { performance: 'performance', camera: 'camera', gaming: 'gaming', media: 'media', social: 'social', work: 'work' };
+  return vibeMap[emojiVibe] || selUse;
+}
+
+// ─── MAIN UPDATE FUNCTION ─────────────────────────────────────────────────────
+function updateResult() {
+  const vibe = resolveVibe();
+  const key = vibe + '-' + selBudgetIdx;
+  const ph = PHONES[key] || PHONES['performance-' + selBudgetIdx] || PHONES['gaming-' + selBudgetIdx];
+
+  // Animate price badge color per budget tier
+  const colors = ['#a0f070', '#f5c518', '#ff9a00', '#ff4400'];
+  document.getElementById('phonePriceBadge').style.background = colors[selBudgetIdx];
+  document.getElementById('phonePriceBadge').style.color = selBudgetIdx >= 2 ? '#fff' : '#000';
+
+  // Stage bg
+  document.getElementById('phoneStage').style.background = ph.bg;
+
+  // Phone display
+  const pickedArr = Array.from(pickedEmojis).map(id => EMOJIS.find(x => x.id === id));
+  document.getElementById('phoneEmojis').textContent = pickedArr.length ? pickedArr.map(e => e.ico).join('') : ph.emojis;
+  document.getElementById('phoneName').textContent = ph.name;
+  document.getElementById('phoneTagline').textContent = ph.tagline;
+  document.getElementById('phonePriceBadge').textContent = ph.price;
+
+  // Specs
+  document.getElementById('specRow').innerHTML = ph.specs.map(s =>
+    `<div class="spec-item"><span class="spec-ico">${s.ico}</span><div class="spec-val" style="color:${ph.color}">${s.val}</div><div class="spec-lbl">${s.lbl}</div></div>`
+  ).join('');
+
+  // Tags
+  document.getElementById('tagRow').innerHTML =
+    ph.tags.map(t => `<div class="tag" style="color:${ph.color};border-color:${ph.color}33;background:${ph.color}15">${t}</div>`).join('') +
+    '<div class="tag dark">World Emoji Day Pick</div>';
+
+  // Summary
+  document.getElementById('sumEmojis').textContent = pickedArr.length ? pickedArr.map(e => e.ico).join(' ') : '(pick above)';
+  document.getElementById('sumUse').textContent = USES.find(u => u.id === selUse)?.l || '—';
+  document.getElementById('sumHours').textContent = HOURS[document.querySelectorAll('#hoursRow .bud-btn').length ? [...document.querySelectorAll('#hoursRow .bud-btn')].findIndex(b => b.classList.contains('active')) : 2] || '5–8 hrs';
+  document.getElementById('sumBudget').textContent = BUDGETS[selBudgetIdx];
+  document.getElementById('sumPhone').textContent = ph.name + ' · ' + ph.price;
+}
+
+function track() {
+  interacted++;
+  if (interacted >= 3 && !couponShown) {
+    couponShown = true;
+    document.getElementById('coup').classList.add('show');
+  }
+}
+
+function cc(el, code) {
+  navigator.clipboard.writeText(code).catch(() => {});
+  const o = el.textContent;
+  el.textContent = '✓ Copied!';
+  setTimeout(() => el.textContent = o, 2000);
+}
+
+function buyNow() {
+  const vibe = resolveVibe();
+  const ph = PHONES[vibe + '-' + selBudgetIdx] || PHONES['performance-' + selBudgetIdx];
+  alert('⚡ Opening Flipkart for ' + ph.name + '!\n\n💰 ' + ph.price + '\n🏷️ Apply EMOJI2K for ₹2,000 off!\n\nHappy World Emoji Day! 😎🔥');
+}
+
+function sharePhone() {
+  const vibe = resolveVibe();
+  const ph = PHONES[vibe + '-' + selBudgetIdx] || PHONES['performance-' + selBudgetIdx];
+  alert('😂 "My emoji personality matched me to the ' + ph.name + '!\n' + ph.emojis + ' That\'s literally me.\n\nFind your POCO match → EMOJI2K for ₹2,000 off! 🔥"\n\nSharing to Instagram Stories...');
+}
+
+// Init
+updateResult();
+</script>
+</body>
+</html>

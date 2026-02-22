@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onam — TTK Prestige</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#f5fef0;font-family:'Inter',sans-serif;color:#0a1a00}
+header{background:#1a5a00;padding:14px 40px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:20px;font-weight:800;color:#fff;letter-spacing:-0.5px}
+.logo span{color:#ffe070;font-weight:400}
+.hpill{background:rgba(255,224,112,0.2);border:1px solid rgba(255,224,112,0.5);color:#ffe070;font-size:12px;font-weight:700;padding:6px 16px;border-radius:999px}
+.hero{background:linear-gradient(150deg,#0a2a00,#1a5a00,#0a2a00);padding:48px 24px 40px;text-align:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;font-size:180px;opacity:0.05;top:50%;left:50%;transform:translate(-50%,-50%)}
+.hero-tag{color:#ffe070;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-family:'Playfair Display';font-size:clamp(30px,5.5vw,58px);color:#fff;line-height:1.1;margin-bottom:12px;font-weight:700}
+.hero h1 em{color:#ffe070;font-style:italic}
+.hero p{color:rgba(255,255,255,0.5);font-size:14px;max-width:460px;margin:0 auto;line-height:1.7}
+.flow{max-width:620px;margin:0 auto;padding:24px 20px 80px;display:flex;flex-direction:column;gap:14px}
+.ocard{background:#fff;border-radius:18px;padding:20px 22px;box-shadow:0 4px 18px rgba(0,0,0,0.08)}
+.ocard-title{font-size:15px;font-weight:700;margin-bottom:14px}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt-btn{padding:13px 10px;border-radius:12px;border:1.5px solid #d0ecc0;background:#f5fef0;cursor:pointer;text-align:center;font-family:'Inter';font-size:12px;font-weight:600;color:#0a1a00;transition:all 0.18s}
+.opt-btn:hover{border-color:#1a5a00}
+.opt-btn.active{background:#1a5a00;border-color:#1a5a00;color:#fff}
+.opt-ico{font-size:24px;display:block;margin-bottom:4px}
+
+/* Sadya banana leaf builder */
+.leaf-card{background:#fff;border-radius:18px;padding:20px 22px;box-shadow:0 4px 18px rgba(0,0,0,0.08)}
+.leaf-title{font-size:15px;font-weight:700;margin-bottom:4px}
+.leaf-sub{font-size:12px;color:#5a7a5a;margin-bottom:16px}
+.dish-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dish-chip{border-radius:12px;border:1.5px solid #d0ecc0;background:#f5fef0;cursor:pointer;text-align:center;padding:12px 8px;transition:all 0.2s;position:relative}
+.dish-chip:hover{border-color:#1a5a00;transform:translateY(-2px)}
+.dish-chip.on{border-color:#1a5a00;background:#1a5a00}
+.dish-chip.on .d-lbl{color:#ffe070}
+.dish-chip::after{content:'';position:absolute;top:5px;right:6px;font-size:10px;font-weight:800;color:#1a5a00}
+.dish-chip.on::after{content:'✓';color:#ffe070}
+.d-ico{font-size:24px;display:block;margin-bottom:4px}
+.d-lbl{font-size:10px;font-weight:700;color:#1a3a00}
+.leaf-note{font-size:12px;color:#5a7a5a;margin-top:10px;text-align:center}
+
+/* Product list */
+.result-card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 36px rgba(0,0,0,0.1)}
+.r-banner{background:linear-gradient(135deg,#0a2a00,#1a5a00);padding:24px;position:relative;overflow:hidden}
+.rb-bg{position:absolute;font-size:90px;opacity:0.07;right:-10px;bottom:-15px}
+.rb-title{font-size:20px;font-weight:800;color:#ffe070;position:relative;z-index:2}
+.rb-sub{font-size:13px;color:rgba(255,255,255,0.5);margin-top:4px;position:relative;z-index:2}
+.r-body{padding:16px 22px 0}
+.prod-list{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.prod-item{display:flex;align-items:center;gap:14px;padding:13px 14px;border-radius:12px;background:#f5fef0;border:1.5px solid #d0ecc0}
+.pi-ico{font-size:30px;flex-shrink:0}
+.pi-info{flex:1}
+.pi-name{font-size:14px;font-weight:700}
+.pi-for{font-size:11px;color:#5a7a5a;margin-top:2px}
+.pi-price{font-size:14px;font-weight:800;color:#1a5a00;flex-shrink:0}
+
+.sum-box{margin:0 22px 12px;padding:14px 16px;background:linear-gradient(135deg,#edfce0,#e0f8d0);border:1px solid #a0d880;border-radius:14px}
+.sum-hd{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#1a5a00;margin-bottom:10px}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.si{background:#fff;border-radius:8px;padding:9px 12px}
+.si-lbl{font-size:10px;color:#5a7a5a;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;font-weight:600}
+.si-val{font-size:13px;font-weight:700}
+.si-total{grid-column:1/-1;background:#1a5a00;border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.si-total .si-lbl{color:rgba(255,224,112,0.6)}
+.si-total .si-val{color:#ffe070;font-size:18px;font-weight:800}
+.act-row{display:flex;gap:10px;padding:0 22px 20px}
+.act-btn{flex:1;padding:14px;border-radius:12px;border:none;cursor:pointer;font-family:'Inter';font-size:14px;font-weight:700;transition:all 0.18s}
+.act-p{background:#1a5a00;color:#ffe070}
+.act-p:hover{background:#0a3000}
+.act-s{background:#f5fef0;color:#0a1a00;border:1.5px solid #d0ecc0}
+.coup{background:linear-gradient(135deg,#0a2a00,#1a5a00);border:1px solid #ffe070;border-radius:18px;padding:26px;text-align:center;display:none}
+.coup.show{display:block;animation:pop 0.45s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes pop{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
+.coup-ico{font-size:38px;margin-bottom:10px}
+.coup-title{font-size:22px;font-weight:800;color:#ffe070;margin-bottom:6px}
+.coup-sub{font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:16px;line-height:1.5}
+.coup-code{background:rgba(255,255,255,0.08);border:1.5px dashed #ffe070;border-radius:10px;padding:12px;font-family:monospace;font-size:22px;color:#ffe070;letter-spacing:5px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px}
+.coup-note{font-size:11px;color:rgba(255,255,255,0.3)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">TTK <span>Prestige</span></div>
+  <div class="hpill">🌸 Onam · 26 Aug</div>
+</header>
+<div class="hero">
+  <div class="hero-bg">🌸</div>
+  <div class="hero-tag">Onam · Thiruvonam · 26 August 2025</div>
+  <h1>Cook the Perfect<br><em>Onam Sadya</em></h1>
+  <p>A Sadya is 26 dishes of love served on a banana leaf. Tell us what you are cooking and we'll match the right TTK Prestige cookware for every dish on your leaf.</p>
+</div>
+<div class="flow">
+  <!-- Sadya dish selector -->
+  <div class="leaf-card">
+    <div class="leaf-title">🍌 Build Your Sadya Menu</div>
+    <div class="leaf-sub">Tap each dish you are making for Onam</div>
+    <div class="dish-grid" id="dishGrid"></div>
+    <div class="leaf-note" id="leafNote">Select your dishes to get matched cookware</div>
+  </div>
+
+  <!-- Servings -->
+  <div class="ocard">
+    <div class="ocard-title">How many people are you cooking for?</div>
+    <div class="opt-grid" id="servingGrid"></div>
+  </div>
+
+  <!-- Cooking style -->
+  <div class="ocard">
+    <div class="ocard-title">Your cooking style</div>
+    <div class="opt-grid" id="styleGrid"></div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="result-card" id="resultCard">
+    <div class="r-banner">
+      <div class="rb-bg">🌸</div>
+      <div class="rb-title" id="rTitle">Your Onam Kitchen Kit</div>
+      <div class="rb-sub" id="rSub">TTK Prestige products matched to your Sadya</div>
+    </div>
+    <div class="r-body">
+      <div class="prod-list" id="prodList">
+        <div style="padding:20px;text-align:center;color:#5a7a5a;font-size:13px">Select your Sadya dishes above to see matched products</div>
+      </div>
+    </div>
+    <div class="sum-box">
+      <div class="sum-hd">🍌 Your Sadya Summary</div>
+      <div class="sum-grid">
+        <div class="si"><div class="si-lbl">Dishes Selected</div><div class="si-val" id="sumDishes">—</div></div>
+        <div class="si"><div class="si-lbl">Cooking For</div><div class="si-val" id="sumServings">—</div></div>
+        <div class="si"><div class="si-lbl">Cooking Style</div><div class="si-val" id="sumStyle">—</div></div>
+        <div class="si"><div class="si-lbl">Products</div><div class="si-val" id="sumProds">—</div></div>
+        <div class="si-total">
+          <div><div class="si-lbl">Bundle Price</div><div class="si-val" id="sumPrice">—</div></div>
+          <div style="font-size:12px;color:rgba(255,224,112,0.5)">Free delivery</div>
+        </div>
+      </div>
+    </div>
+    <div class="act-row">
+      <button class="act-btn act-p" onclick="shopKit()">🛒 Shop Kitchen Kit</button>
+      <button class="act-btn act-s" onclick="viewRecipes()">📖 Sadya Recipes</button>
+    </div>
+  </div>
+
+  <div class="coup" id="coup">
+    <div class="coup-ico">🌸</div>
+    <div class="coup-title">Onam Special!</div>
+    <div class="coup-sub">Flat 25% off your TTK Prestige Onam Kitchen Bundle<br>— cook the most loved Sadya of your life</div>
+    <div class="coup-code" onclick="cc(this,'ONAM25')">ONAM25</div>
+    <div class="coup-note">Valid 24–28 Aug 2025 · Tap to copy</div>
+  </div>
+</div>
+<script>
+const DISHES=[
+  {id:'sambar',ico:'🥣',lbl:'Sambar',prod:{ico:'🔴',name:'Prestige Pressure Cooker 5L',for:'Sambar — fast cooking, perfect lentils',price:'₹1,899'}},
+  {id:'aviyal',ico:'🥗',lbl:'Aviyal',prod:{ico:'🟡',name:'Prestige Hard Anodised Kadai',for:'Aviyal — mixed vegetables, no stick',price:'₹1,299'}},
+  {id:'papad',ico:'🫓',lbl:'Papadom',prod:{ico:'🍳',name:'Prestige Cast Iron Tawa',for:'Papadom — even heat, perfect roast',price:'₹999'}},
+  {id:'payasam',ico:'🍮',lbl:'Payasam',prod:{ico:'🫕',name:'Prestige Stainless Steel Pot 3L',for:'Payasam — slow cooking, milk-based dishes',price:'₹1,099'}},
+  {id:'rasam',ico:'🥛',lbl:'Rasam',prod:{ico:'🔵',name:'Prestige Casserole Set',for:'Rasam — keep hot, serve warm',price:'₹799'}},
+  {id:'thoran',ico:'🌿',lbl:'Thoran',prod:{ico:'🟢',name:'Prestige Non-Stick Fry Pan',for:'Thoran — stir fry, minimal oil',price:'₹699'}},
+  {id:'olan',ico:'🎃',lbl:'Olan',prod:{ico:'🟠',name:'Prestige Induction Base Vessel',for:'Olan — ash gourd curry, gentle simmer',price:'₹849'}},
+  {id:'rice',ico:'🍚',lbl:'Matta Rice',prod:{ico:'⚡',name:'Prestige Electric Rice Cooker',for:'Matta Rice — perfect every time',price:'₹1,499'}},
+  {id:'pickle',ico:'🫙',lbl:'Inji Curry',prod:{ico:'🏺',name:'Prestige Glass Storage Set',for:'Pickles & chutneys — airtight freshness',price:'₹599'}},
+];
+const SERVINGS=[{id:'s4',ico:'👨‍👩‍👧',l:'4–6 people'},{id:'s10',ico:'👨‍👩‍👧‍👦',l:'7–12 people'},{id:'s20',ico:'👪',l:'15–25 people'},{id:'s50',ico:'🏘️',l:'Community feast 50+'}];
+const STYLES=[{id:'trad',ico:'🔥',l:'Traditional Flame'},{id:'induction',ico:'⚡',l:'Induction Cooker'},{id:'mix',ico:'🍳',l:'Both Flame & Induction'},{id:'outdoor',ico:'🏕️',l:'Outdoor Cooking'}];
+const BUNDLE_PRICES={1:699,2:1299,3:1899,4:2499,5:3199,6:3799,7:4499,8:5199,9:5899};
+let selDishes=new Set(),selServing=SERVINGS[0],selStyle=STYLES[0],interacted=0,couponShown=false;
+
+const dg=document.getElementById('dishGrid');
+DISHES.forEach(d=>{
+  const el=document.createElement('div');el.className='dish-chip';
+  el.innerHTML=`<span class="d-ico">${d.ico}</span><div class="d-lbl">${d.lbl}</div>`;
+  el.onclick=()=>{
+    if(selDishes.has(d.id)){selDishes.delete(d.id);el.classList.remove('on');}
+    else{selDishes.add(d.id);el.classList.add('on');}
+    const n=selDishes.size;
+    document.getElementById('leafNote').textContent=n===0?'Select your dishes to get matched cookware':n+' dish'+(n!==1?'es':'')+' selected';
+    updateResult();track();
+  };dg.appendChild(el);
+});
+function buildGrid(id,arr,onSel,ai=0){const g=document.getElementById(id);arr.forEach((x,i)=>{const b=document.createElement('div');b.className='opt-btn'+(i===ai?' active':'');b.innerHTML=`<span class="opt-ico">${x.ico}</span>${x.l}`;b.onclick=()=>{document.querySelectorAll('#'+id+' .opt-btn').forEach(e=>e.classList.remove('active'));b.classList.add('active');onSel(x);updateResult();track();};g.appendChild(b);});}
+buildGrid('servingGrid',SERVINGS,x=>selServing=x);
+buildGrid('styleGrid',STYLES,x=>selStyle=x);
+
+function updateResult(){
+  const sel=DISHES.filter(d=>selDishes.has(d.id));
+  if(sel.length===0){document.getElementById('prodList').innerHTML='<div style="padding:20px;text-align:center;color:#5a7a5a;font-size:13px">Select your Sadya dishes above to see matched products</div>';document.getElementById('sumDishes').textContent='—';document.getElementById('sumPrice').textContent='—';return;}
+  document.getElementById('rTitle').textContent='Your '+sel.length+' Dish Sadya Kitchen Kit';
+  document.getElementById('rSub').textContent=sel.map(d=>d.lbl).join(', ');
+  document.getElementById('prodList').innerHTML=sel.map(d=>`<div class="prod-item"><div class="pi-ico">${d.prod.ico}</div><div class="pi-info"><div class="pi-name">${d.prod.name}</div><div class="pi-for">${d.prod.for}</div></div><div class="pi-price">${d.prod.price}</div></div>`).join('');
+  document.getElementById('sumDishes').textContent=sel.length+' dishes';
+  document.getElementById('sumServings').textContent=selServing.l;
+  document.getElementById('sumStyle').textContent=selStyle.l;
+  document.getElementById('sumProds').textContent=sel.length+' products';
+  document.getElementById('sumPrice').textContent='₹'+(BUNDLE_PRICES[Math.min(sel.length,9)]||5899)+' bundle';
+}
+function track(){interacted++;if(interacted>=5&&!couponShown&&selDishes.size>0){couponShown=true;document.getElementById('coup').classList.add('show');}}
+function cc(el,code){navigator.clipboard.writeText(code).catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+function shopKit(){const n=selDishes.size;alert('🛒 Opening TTK Prestige store!\n\n'+n+' product Sadya kit\n🏷️ Apply ONAM25 for 25% off!\n\nThrissur Pooram Onam Ashamsakal! 🌸');}
+function viewRecipes(){alert('📖 Opening Onam Sadya recipe guide...\n\nAll '+selDishes.size+' selected dishes with authentic Kerala recipes!\n\nVisiting TTK Prestige recipe page...');}
+updateResult();
+</script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guru Purnima — Royal Canin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#fdf8f5;font-family:'Inter',sans-serif;color:#1a0a00}
+header{background:#8b1a00;padding:14px 40px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Cormorant Garamond';font-size:22px;font-weight:700;color:#fff;letter-spacing:1px}
+.logo span{color:#ffc870;font-weight:400}
+.hpill{background:rgba(255,200,112,0.2);border:1px solid rgba(255,200,112,0.5);color:#ffc870;font-size:12px;font-weight:700;padding:6px 16px;border-radius:999px}
+.hero{background:linear-gradient(150deg,#3a0800,#8b1a00,#3a0800);padding:48px 24px 40px;text-align:center;position:relative;overflow:hidden}
+.hero-moon{position:absolute;font-size:200px;opacity:0.05;top:50%;left:50%;transform:translate(-50%,-50%)}
+.hero-tag{color:#ffc870;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-family:'Cormorant Garamond';font-size:clamp(32px,5.5vw,62px);color:#fff;line-height:1.1;margin-bottom:12px;font-weight:700}
+.hero h1 em{color:#ffc870;font-style:italic}
+.hero p{color:rgba(255,255,255,0.5);font-size:14px;max-width:460px;margin:0 auto;line-height:1.7}
+
+.flow{max-width:620px;margin:0 auto;padding:24px 20px 80px;display:flex;flex-direction:column;gap:16px}
+
+/* Pet type */
+.ocard{background:#fff;border-radius:18px;padding:22px 24px;box-shadow:0 4px 18px rgba(0,0,0,0.07)}
+.ocard-title{font-family:'Cormorant Garamond';font-size:18px;font-weight:700;margin-bottom:14px}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt-btn{padding:13px 10px;border-radius:12px;border:1.5px solid #f0d8b8;background:#fef9f0;cursor:pointer;text-align:center;font-family:'Inter';font-size:12px;font-weight:600;color:#1a0a00;transition:all 0.18s}
+.opt-btn:hover{border-color:#8b1a00}
+.opt-btn.active{background:#8b1a00;border-color:#8b1a00;color:#fff}
+.opt-ico{font-size:28px;display:block;margin-bottom:5px}
+.opt-3{grid-template-columns:1fr 1fr 1fr}
+
+/* Life lessons — what your pet taught you */
+.lesson-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lesson-card{padding:14px 12px;border-radius:14px;border:1.5px solid #f0d8b8;background:#fef9f0;cursor:pointer;text-align:center;transition:all 0.2s;position:relative}
+.lesson-card:hover{border-color:#8b1a00;transform:translateY(-2px)}
+.lesson-card.picked{background:#8b1a00;border-color:#8b1a00}
+.lesson-card.picked .lc-ico,.lesson-card.picked .lc-text{color:#fff}
+.lesson-card.picked .lc-sub{color:rgba(255,200,112,0.8)}
+.lesson-card.picked::after{content:'✓';position:absolute;top:7px;right:9px;font-size:12px;font-weight:800;color:#ffc870}
+.lc-ico{font-size:26px;display:block;margin-bottom:5px}
+.lc-text{font-size:12px;font-weight:700;color:#1a0a00}
+.lc-sub{font-size:10px;color:#8a6a5a;margin-top:2px}
+.lesson-note{font-size:12px;color:#8a6a5a;margin-top:10px;text-align:center}
+
+/* PET GURU CARD */
+.guru-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 36px rgba(0,0,0,0.12)}
+.gc-top{background:linear-gradient(150deg,#3a0800,#8b1a00);padding:28px 24px;text-align:center;position:relative;overflow:hidden}
+.gc-moon-bg{position:absolute;font-size:120px;opacity:0.06;right:-10px;top:-20px}
+.gc-label{font-size:11px;font-weight:700;color:#ffc870;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;position:relative;z-index:2}
+.gc-pet-ico{font-size:80px;filter:drop-shadow(0 8px 24px rgba(0,0,0,0.3));position:relative;z-index:2;margin-bottom:10px;display:block}
+.gc-guru-name{font-family:'Cormorant Garamond';font-size:28px;font-weight:700;color:#ffc870;position:relative;z-index:2}
+.gc-guru-sub{font-size:13px;color:rgba(255,255,255,0.5);margin-top:3px;position:relative;z-index:2}
+
+/* Lessons revealed */
+.gc-lessons{padding:18px 24px 0}
+.gl-title{font-size:11px;font-weight:700;color:#8b1a00;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.gl-list{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.gl-item{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:12px;background:#fef9f0;border:1px solid #f0d8b8}
+.gl-ico{font-size:24px;flex-shrink:0}
+.gl-content{flex:1}
+.gl-lesson{font-size:13px;font-weight:700;color:#1a0a00}
+.gl-wisdom{font-family:'Cormorant Garamond';font-size:14px;font-style:italic;color:#8a6a5a;margin-top:3px;line-height:1.5}
+
+/* Food match */
+.food-match{margin:0 24px 14px;background:linear-gradient(135deg,#fff5e8,#fef0d8);border:1px solid #f0c870;border-radius:14px;overflow:hidden}
+.fm-top{background:linear-gradient(135deg,#8b1a00,#5a1000);padding:12px 18px;display:flex;justify-content:space-between;align-items:center}
+.fm-title{font-size:13px;font-weight:700;color:#ffc870}
+.fm-badge{background:rgba(255,200,112,0.2);border:1px solid rgba(255,200,112,0.4);color:#ffc870;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px}
+.fm-body{padding:14px 18px;display:flex;align-items:center;gap:14px}
+.fm-ico{font-size:40px;flex-shrink:0}
+.fm-info{flex:1}
+.fm-name{font-size:15px;font-weight:800}
+.fm-desc{font-size:12px;color:#8a6a5a;margin-top:3px;line-height:1.5}
+.fm-price{font-size:18px;font-weight:800;color:#8b1a00}
+
+/* Share card */
+.share-preview{margin:0 24px 14px;background:linear-gradient(150deg,#3a0800,#8b1a00);border-radius:14px;padding:18px;position:relative;overflow:hidden}
+.sp-bg{position:absolute;font-size:80px;opacity:0.06;right:-5px;bottom:-10px}
+.sp-tag{font-size:10px;font-weight:700;color:rgba(255,200,112,0.6);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.sp-title{font-family:'Cormorant Garamond';font-size:20px;font-weight:700;color:#ffc870;position:relative;z-index:2}
+.sp-text{font-size:13px;color:rgba(255,255,255,0.6);margin-top:6px;line-height:1.55;position:relative;z-index:2;font-style:italic}
+
+.act-row{display:flex;gap:10px;padding:0 24px 22px}
+.act-btn{flex:1;padding:14px;border-radius:12px;border:none;cursor:pointer;font-family:'Inter';font-size:14px;font-weight:700;transition:all 0.18s}
+.act-p{background:#8b1a00;color:#ffc870}
+.act-p:hover{background:#5a1000}
+.act-s{background:#fef9f0;color:#1a0a00;border:1.5px solid #f0d8b8}
+.coup{background:linear-gradient(135deg,#3a0800,#8b1a00);border:1px solid #ffc870;border-radius:18px;padding:26px;text-align:center;display:none}
+.coup.show{display:block;animation:pop 0.45s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes pop{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
+.coup-ico{font-size:38px;margin-bottom:10px}
+.coup-title{font-family:'Cormorant Garamond';font-size:24px;color:#ffc870;margin-bottom:6px;font-weight:700}
+.coup-sub{font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:16px;line-height:1.5}
+.coup-code{background:rgba(255,255,255,0.08);border:1.5px dashed #ffc870;border-radius:10px;padding:12px;font-family:monospace;font-size:22px;color:#ffc870;letter-spacing:5px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px}
+.coup-note{font-size:11px;color:rgba(255,255,255,0.3)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Royal Canin <span>India</span></div>
+  <div class="hpill">🌕 Guru Purnima · 29 Jul</div>
+</header>
+<div class="hero">
+  <div class="hero-moon">🌕</div>
+  <div class="hero-tag">Guru Purnima · 29 July 2025</div>
+  <h1>Your Pet Is<br>Your Greatest <em>Guru</em></h1>
+  <p>On Guru Purnima we honour those who guide us. Your pet teaches you more than any book ever could — unconditional love, living in the moment, joy in simple things. Create their Guru profile today.</p>
+</div>
+<div class="flow">
+  <!-- Pet type -->
+  <div class="ocard">
+    <div class="ocard-title">What is your pet?</div>
+    <div class="opt-grid opt-3" id="petGrid"></div>
+  </div>
+
+  <!-- Pet personality -->
+  <div class="ocard">
+    <div class="ocard-title">Your pet's personality</div>
+    <div class="opt-grid" id="personalityGrid"></div>
+  </div>
+
+  <!-- Life lessons — pick what your pet taught you -->
+  <div class="ocard">
+    <div class="ocard-title">What has your pet taught you? (pick any)</div>
+    <div class="lesson-grid" id="lessonGrid"></div>
+    <div class="lesson-note" id="lessonNote">Pick the wisdom your Guru gave you</div>
+  </div>
+
+  <!-- Pet age -->
+  <div class="ocard">
+    <div class="ocard-title">Your pet's age</div>
+    <div class="opt-grid" id="ageGrid"></div>
+  </div>
+
+  <!-- PET GURU CARD -->
+  <div class="guru-card">
+    <div class="gc-top">
+      <div class="gc-moon-bg">🌕</div>
+      <div class="gc-label">🌕 Guru Purnima · My Pet Guru</div>
+      <span class="gc-pet-ico" id="gcPetIco">🐕</span>
+      <div class="gc-guru-name" id="gcName">The Dog</div>
+      <div class="gc-guru-sub" id="gcSub">Teacher of Unconditional Love</div>
+    </div>
+    <div class="gc-lessons">
+      <div class="gl-title">Lessons from My Guru</div>
+      <div class="gl-list" id="glList"></div>
+    </div>
+    <div class="food-match">
+      <div class="fm-top">
+        <div class="fm-title">🍖 Royal Canin Recommended for Your Guru</div>
+        <div class="fm-badge" id="fmBadge">Adult</div>
+      </div>
+      <div class="fm-body">
+        <div class="fm-ico" id="fmIco">🐕</div>
+        <div class="fm-info">
+          <div class="fm-name" id="fmName">Royal Canin Adult Dog Food</div>
+          <div class="fm-desc" id="fmDesc">Scientifically formulated nutrition for healthy adults. Supports immunity, coat shine, and daily vitality.</div>
+        </div>
+        <div class="fm-price" id="fmPrice">₹1,299</div>
+      </div>
+    </div>
+    <div class="share-preview">
+      <div class="sp-bg">🌕</div>
+      <div class="sp-tag">Shareable Card Preview</div>
+      <div class="sp-title" id="spTitle">"My Dog Is My Guru"</div>
+      <div class="sp-text" id="spText">On Guru Purnima, I honour my greatest teacher. My pet taught me to love without condition, to find joy in small moments, and to always come back home. 🌕 #MyPetMyGuru #GuruPurnima</div>
+    </div>
+    <div class="act-row">
+      <button class="act-btn act-p" onclick="shareCard()">🌕 Share My Pet Guru</button>
+      <button class="act-btn act-s" onclick="shopFood()">🍖 Shop Royal Canin</button>
+    </div>
+  </div>
+
+  <div class="coup" id="coup">
+    <div class="coup-ico">🌕</div>
+    <div class="coup-title">Guru Purnima Offer!</div>
+    <div class="coup-sub">Your Guru deserves the best nutrition.<br>15% off Royal Canin this Guru Purnima week.</div>
+    <div class="coup-code" onclick="cc(this,'GURU15')">GURU15</div>
+    <div class="coup-note">Valid 27–31 Jul 2025 · Tap to copy</div>
+  </div>
+</div>
+<script>
+const PETS=[
+  {id:'dog',ico:'🐕',l:'Dog',food:{ico:'🐕',name:'Royal Canin Adult Dog',desc:'Optimal digestibility, immune system support, and healthy coat formula for your adult dog.',price:'₹1,299',badge:'Adult'},share:'Dog'},
+  {id:'cat',ico:'🐈',l:'Cat',food:{ico:'🐈',name:'Royal Canin Adult Cat',desc:'Hairball control, kidney support, and precise nutrition for your cat\'s unique lifestyle.',price:'₹1,099',badge:'Adult'},share:'Cat'},
+  {id:'puppy',ico:'🐶',l:'Puppy',food:{ico:'🐶',name:'Royal Canin Puppy',desc:'DHA for brain development, immune support, and precise protein for growing puppies.',price:'₹1,199',badge:'Puppy'},share:'Puppy'},
+  {id:'kitten',ico:'🐱',l:'Kitten',food:{ico:'🐱',name:'Royal Canin Kitten',desc:'Highly digestible proteins and antioxidant complex to support growing kittens\' immune system.',price:'₹999',badge:'Kitten'},share:'Kitten'},
+  {id:'rabbit',ico:'🐇',l:'Rabbit',food:{ico:'🐇',name:'Royal Canin Rabbit',desc:'High-fibre formula for optimal digestive health and dental wear for pet rabbits.',price:'₹799',badge:'Small Pet'},share:'Rabbit'},
+  {id:'bird',ico:'🐦',l:'Bird',food:{ico:'🐦',name:'Royal Canin Bird Support',desc:'Balanced nutrition supporting feather quality, energy, and longevity for your pet bird.',price:'₹699',badge:'Bird'},share:'Bird'},
+];
+const PERSONALITIES=[
+  {id:'playful',ico:'🎾',l:'Playful & Energetic'},{id:'calm',ico:'😌',l:'Calm & Wise'},
+  {id:'loyal',ico:'💕',l:'Fiercely Loyal'},{id:'curious',ico:'🔍',l:'Curious Explorer'},
+];
+const LESSONS=[
+  {id:'love',ico:'💗',text:'Unconditional Love',sub:'Love without reason',wisdom:'Your pet loves you on your worst days. No questions, no conditions. They taught you what love truly means.'},
+  {id:'moment',ico:'🌅',text:'Live in the Moment',sub:'No past, no future',wisdom:'Your pet never worries about yesterday or tomorrow. They find complete joy in right now. The greatest mindfulness teacher.'},
+  {id:'joy',ico:'🎉',text:'Joy in Small Things',sub:'A walk = pure happiness',wisdom:'A walk, a treat, a belly rub — your pet taught you that the greatest joys in life are the simplest ones.'},
+  {id:'loyalty',ico:'🫂',text:'True Loyalty',sub:'Always by your side',wisdom:'Through stress, heartbreak, and your worst nights, they stayed. Your pet defined what loyalty really looks like.'},
+  {id:'forgive',ico:'🕊️',text:'Instant Forgiveness',sub:'No grudges, ever',wisdom:'Even after a long day away, they greet you like you\'ve been missed forever. Your pet showed you what forgiveness feels like.'},
+  {id:'health',ico:'🏃',text:'Stay Active & Healthy',sub:'Daily walks, daily joy',wisdom:'Your pet reminds you every day that movement is medicine. Their energy inspired your own healthier habits.'},
+];
+const AGES=[{id:'baby',ico:'🍼',l:'Under 1 year'},{id:'young',ico:'⚡',l:'1–3 years'},{id:'adult',ico:'🌟',l:'3–7 years'},{id:'senior',ico:'👑',l:'7+ years (Senior)'}];
+let selPet=PETS[0],selPersonality=PERSONALITIES[0],pickedLessons=new Set(),selAge=AGES[2],couponShown=false,interacted=0;
+
+function buildGrid(id,arr,onSel,ai=0){const g=document.getElementById(id);arr.forEach((x,i)=>{const b=document.createElement('div');b.className='opt-btn'+(i===ai?' active':'');b.innerHTML=`<span class="opt-ico">${x.ico}</span>${x.l}`;b.onclick=()=>{document.querySelectorAll('#'+id+' .opt-btn').forEach(e=>e.classList.remove('active'));b.classList.add('active');onSel(x);updateCard();track();};g.appendChild(b);});}
+buildGrid('petGrid',PETS,x=>selPet=x);
+buildGrid('personalityGrid',PERSONALITIES,x=>selPersonality=x);
+buildGrid('ageGrid',AGES,x=>selAge=x,2);
+
+// Lessons
+const lg=document.getElementById('lessonGrid');
+LESSONS.forEach(l=>{
+  const el=document.createElement('div');el.className='lesson-card';
+  el.innerHTML=`<span class="lc-ico">${l.ico}</span><div class="lc-text">${l.text}</div><div class="lc-sub">${l.sub}</div>`;
+  el.onclick=()=>{
+    if(pickedLessons.has(l.id)){pickedLessons.delete(l.id);el.classList.remove('picked');}
+    else{pickedLessons.add(l.id);el.classList.add('picked');}
+    const n=pickedLessons.size;
+    document.getElementById('lessonNote').textContent=n===0?'Pick the wisdom your Guru gave you':n+' lesson'+(n!==1?'s':'')+' selected';
+    updateCard();track();
+  };lg.appendChild(el);
+});
+
+function updateCard(){
+  document.getElementById('gcPetIco').textContent=selPet.ico;
+  document.getElementById('gcName').textContent='The '+selPet.share;
+  document.getElementById('gcSub').textContent=selPersonality.l+' · '+selAge.l;
+  // Lessons
+  const picked=LESSONS.filter(l=>pickedLessons.has(l.id));
+  const display=picked.length?picked:LESSONS.slice(0,2);
+  document.getElementById('glList').innerHTML=display.map(l=>`<div class="gl-item"><div class="gl-ico">${l.ico}</div><div class="gl-content"><div class="gl-lesson">${l.text}</div><div class="gl-wisdom">"${l.wisdom}"</div></div></div>`).join('');
+  // Food
+  const f=selPet.food;
+  document.getElementById('fmBadge').textContent=f.badge;
+  document.getElementById('fmIco').textContent=selPet.ico;
+  document.getElementById('fmName').textContent=f.name;
+  document.getElementById('fmDesc').textContent=f.desc;
+  document.getElementById('fmPrice').textContent=f.price;
+  // Share
+  const lessons=display.map(l=>l.text).join(', ');
+  document.getElementById('spTitle').textContent='"My '+selPet.share+' Is My Guru"';
+  document.getElementById('spText').textContent='On Guru Purnima, I honour my greatest teacher — my '+selPet.share.toLowerCase()+'. They taught me: '+lessons+'. No textbook could ever teach what they did. 🌕 #MyPetMyGuru #GuruPurnima #RoyalCanin';
+}
+function track(){interacted++;if(interacted>=3&&!couponShown){couponShown=true;document.getElementById('coup').classList.add('show');}}
+function cc(el,code){navigator.clipboard.writeText(code).catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+function shareCard(){const picked=LESSONS.filter(l=>pickedLessons.has(l.id));const lessons=(picked.length?picked:LESSONS.slice(0,2)).map(l=>l.text).join(', ');alert('🌕 Sharing your Pet Guru card!\n\n"My '+selPet.share+' taught me: '+lessons+'."\n\n#MyPetMyGuru #GuruPurnima\n\nSharing to Instagram, WhatsApp & Facebook...');}
+function shopFood(){alert('🍖 Opening Royal Canin store!\n\nRecommended: '+selPet.food.name+'\n💰 '+selPet.food.price+'\n🏷️ Apply GURU15 for 15% off!\n\nYour Guru deserves the best. 🌕');}
+updateCard();
+</script>
+</body>
+</html>

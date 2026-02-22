@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karva Chauth — MakeMyTrip</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#f7f0e8;--surface:#fff;--border:#ead5c0;--maroon:#7a1428;--rose:#b83050;--gold:#b87820;--moon:#e8c060;--text:#180808;--muted:#8a6050}
+body{background:var(--bg);font-family:'Poppins',sans-serif;color:var(--text);min-height:100vh}
+header{background:linear-gradient(135deg,#7a1428,#580a18);padding:13px 36px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Poppins';font-size:17px;font-weight:700;color:#fff}
+.logo-tag{font-size:11px;color:rgba(255,220,140,0.6);font-weight:400;display:block;letter-spacing:2px}
+.hpill{background:rgba(232,192,96,0.18);border:1px solid rgba(232,192,96,0.4);color:var(--moon);font-size:11px;font-weight:600;padding:6px 14px;border-radius:999px}
+
+/* HERO — dark night sky */
+.hero{background:linear-gradient(160deg,#0e0620,#18082a,#060310);padding:52px 24px 40px;text-align:center;position:relative;overflow:hidden}
+.hero-stars{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(232,192,96,0.7) 1px,transparent 1px);background-size:28px 28px;opacity:0.25;animation:drift 50s linear infinite}
+@keyframes drift{0%{background-position:0 0}100%{background-position:28px 28px}}
+.hero-bigmoon{position:absolute;top:16px;right:32px;font-size:90px;opacity:0.09;animation:moonbob 9s ease-in-out infinite}
+@keyframes moonbob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+.hero-tag{position:relative;z-index:2;font-size:10px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:var(--moon);margin-bottom:16px}
+.hero h1{position:relative;z-index:2;font-family:'Playfair Display';font-size:clamp(28px,5.5vw,52px);color:#fff;line-height:1.12;margin-bottom:12px}
+.hero h1 em{color:var(--moon);font-style:italic}
+.hero p{position:relative;z-index:2;font-size:13px;color:rgba(255,255,255,0.45);max-width:400px;margin:0 auto;line-height:1.82}
+
+/* Moon stepper */
+.moon-stepper{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:24px;position:relative;z-index:2}
+.ms{font-size:24px;transition:all 0.5s;opacity:0.22}
+.ms.done{opacity:0.55}
+.ms.active{opacity:1;transform:scale(1.35);filter:drop-shadow(0 0 10px rgba(232,192,96,0.8))}
+.moon-lbl{text-align:center;font-size:10px;font-weight:600;color:rgba(255,255,255,0.28);letter-spacing:3px;text-transform:uppercase;margin-top:8px;position:relative;z-index:2}
+
+/* FLOW */
+.flow{max-width:500px;margin:0 auto;padding:26px 20px 80px}
+
+/* Step cards */
+.step-card{background:var(--surface);border-radius:24px;padding:30px 22px;border:1px solid var(--border);display:none;margin-bottom:16px;box-shadow:0 4px 24px rgba(120,20,40,0.06)}
+.step-card.active{display:block;animation:slideUp 0.4s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.sc-step{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.sc-ico{font-size:46px;display:block;text-align:center;margin-bottom:14px}
+.sc-title{font-family:'Playfair Display';font-size:19px;color:var(--maroon);text-align:center;margin-bottom:6px}
+.sc-sub{font-size:12px;color:var(--muted);text-align:center;line-height:1.75;margin-bottom:20px}
+
+/* Choice tiles */
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.ct{padding:16px 12px;border-radius:16px;border:1.5px solid var(--border);background:var(--bg);cursor:pointer;text-align:center;transition:all 0.22s}
+.ct:hover{border-color:var(--rose);background:#fff}
+.ct.sel{border-color:var(--maroon);background:rgba(122,20,40,0.06)}
+.ct-ico{font-size:26px;display:block;margin-bottom:6px}
+.ct-lbl{font-size:13px;font-weight:600;color:var(--text)}
+.ct-sub{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.4}
+.ct.sel .ct-lbl{color:var(--maroon)}
+
+.nav-row{display:flex;gap:10px}
+.nav-btn{flex:1;padding:14px;border-radius:14px;border:none;cursor:pointer;font-family:'Poppins';font-size:13px;font-weight:700;transition:all 0.2s}
+.nb-next{background:var(--maroon);color:#fff}
+.nb-next:hover{background:#5a0e1e}
+.nb-next:disabled{background:var(--border);color:var(--muted);cursor:not-allowed}
+.nb-back{background:var(--bg);color:var(--muted);border:1px solid var(--border)}
+
+/* PROMISE CARD — the centrepiece */
+.promise-card{display:none;border-radius:24px;overflow:hidden;margin-bottom:14px;box-shadow:0 12px 48px rgba(122,20,40,0.2)}
+.promise-card.show{display:block;animation:slideUp 0.5s ease}
+.pc-night{background:linear-gradient(160deg,#0e0620,#18082a,#060310);padding:28px 24px 20px;text-align:center;position:relative;overflow:hidden}
+.pc-starfield{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(232,192,96,0.6) 1px,transparent 1px);background-size:20px 20px;opacity:0.2}
+.pc-moon-big{font-size:48px;display:block;margin-bottom:10px;position:relative;z-index:2;filter:drop-shadow(0 0 16px rgba(232,192,96,0.7))}
+.pc-label{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(232,192,96,0.65);margin-bottom:6px;position:relative;z-index:2}
+.pc-for{font-family:'Playfair Display';font-size:18px;color:#fff;position:relative;z-index:2;margin-bottom:3px}
+.pc-years{font-size:12px;color:rgba(255,255,255,0.32);position:relative;z-index:2}
+.pc-body{background:#fff;padding:20px 24px}
+.pc-promises-lbl{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.promise-line{display:flex;align-items:flex-start;gap:11px;margin-bottom:11px;font-family:'Playfair Display';font-size:14px;color:rgba(24,8,8,0.75);line-height:1.65;font-style:italic}
+.pl-ico{font-size:14px;flex-shrink:0;margin-top:2px}
+.pc-love-msg{padding:14px 16px;background:rgba(122,20,40,0.05);border:1px solid rgba(122,20,40,0.1);border-radius:12px;margin-top:4px;font-family:'Playfair Display';font-size:15px;font-style:italic;color:var(--maroon);text-align:center;line-height:1.72}
+
+/* Getaway card */
+.getaway-card{background:var(--surface);border-radius:22px;border:1px solid var(--border);overflow:hidden;display:none;margin-bottom:12px;box-shadow:0 4px 20px rgba(120,20,40,0.08)}
+.getaway-card.show{display:block}
+.gk-top{background:linear-gradient(135deg,var(--maroon),#5a0e1e);padding:18px 22px}
+.gk-tag{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(232,192,96,0.65);margin-bottom:9px}
+.gk-row{display:flex;align-items:center;gap:14px}
+.gk-ico{font-size:40px}
+.gk-name{font-family:'Playfair Display';font-size:18px;font-weight:700;color:#fff}
+.gk-loc{font-size:11px;color:rgba(255,255,255,0.42);margin-top:3px}
+.gk-price{font-size:15px;font-weight:700;color:var(--moon);margin-top:5px}
+.gk-pills{display:flex;gap:7px;flex-wrap:wrap;padding:12px 22px;border-bottom:1px solid var(--border)}
+.pill{background:rgba(122,20,40,0.07);border:1px solid rgba(122,20,40,0.15);color:var(--maroon);border-radius:999px;padding:4px 12px;font-size:11px;font-weight:600}
+.gk-why{padding:14px 22px;font-size:13px;color:var(--muted);line-height:1.72;font-style:italic}
+.gk-why em{color:var(--maroon);font-style:normal;font-weight:600}
+
+.act-row{display:flex;gap:10px;margin-bottom:12px}
+.act-btn{flex:1;padding:14px;border-radius:14px;border:none;cursor:pointer;font-family:'Poppins';font-size:13px;font-weight:700;transition:all 0.2s}
+.act-p{background:linear-gradient(135deg,var(--maroon),#5a0e1e);color:#fff}
+.act-p:hover{opacity:0.88}
+.act-s{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+.rebuild-btn{width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'Poppins';font-size:13px;cursor:pointer;margin-bottom:14px;display:none}
+
+/* Coupon */
+.coup-wrap{display:none;margin-bottom:80px}
+.coup-wrap.show{display:block;animation:popBoom 0.5s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes popBoom{from{transform:scale(0.82);opacity:0}to{transform:scale(1);opacity:1}}
+.coup-inner{background:linear-gradient(160deg,#0e0620,#18082a);border:1.5px solid var(--gold);border-radius:22px;padding:28px;text-align:center;position:relative;overflow:hidden}
+.coup-stars{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(232,192,96,0.5) 1px,transparent 1px);background-size:18px 18px;opacity:0.15}
+.coup-glow{position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:200px;height:80px;background:radial-gradient(ellipse,rgba(184,120,32,0.35),transparent)}
+.coup-ico{font-size:40px;margin-bottom:10px;position:relative;z-index:2}
+.coup-title{font-family:'Playfair Display';font-size:22px;color:var(--moon);margin-bottom:6px;position:relative;z-index:2}
+.coup-sub{font-size:13px;color:rgba(255,255,255,0.42);margin-bottom:18px;line-height:1.65;position:relative;z-index:2}
+.coup-code{background:rgba(184,120,32,0.1);border:1.5px dashed var(--gold);border-radius:12px;padding:14px;font-family:monospace;font-size:24px;color:var(--moon);letter-spacing:6px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px;position:relative;z-index:2}
+.coup-note{font-size:11px;color:rgba(255,255,255,0.2);position:relative;z-index:2}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">MakeMyTrip<span class="logo-tag">Plan · Book · Experience</span></div>
+  <div class="hpill">🌕 Karva Chauth · 29 Oct</div>
+</header>
+
+<div class="hero">
+  <div class="hero-stars"></div>
+  <div class="hero-bigmoon">🌕</div>
+  <div class="hero-tag">Karva Chauth · 29 October 2025</div>
+  <h1>Build a Promise<br>as Timeless as<br><em>the Moon.</em></h1>
+  <p>A fast kept. A prayer offered at moonrise. A night too beautiful for an ordinary room — MakeMyTrip finds the perfect place to celebrate your love.</p>
+  <div class="moon-stepper">
+    <div class="ms active" id="ms0">🌑</div>
+    <div class="ms" id="ms1">🌒</div>
+    <div class="ms" id="ms2">🌓</div>
+    <div class="ms" id="ms3">🌔</div>
+    <div class="ms" id="ms4">🌕</div>
+  </div>
+  <div class="moon-lbl" id="moonLbl">Begin building your promise</div>
+</div>
+
+<div class="flow">
+
+  <!-- Step 0 -->
+  <div class="step-card active" id="s0">
+    <div class="sc-step">Step 1 of 4 · The Promise Is For</div>
+    <span class="sc-ico">🌕</span>
+    <div class="sc-title">Who do you celebrate tonight?</div>
+    <div class="sc-sub">Karva Chauth is a vow of love — a fast held from sunrise to moonrise. Who is this promise for?</div>
+    <div class="choice-grid" id="forGrid"></div>
+    <div class="nav-row" style="justify-content:flex-end">
+      <button class="nav-btn nb-next" id="s0n" onclick="go(1)" disabled style="flex:none;padding:14px 30px">Continue →</button>
+    </div>
+  </div>
+
+  <!-- Step 1 -->
+  <div class="step-card" id="s1">
+    <div class="sc-step">Step 2 of 4 · Your Love Story</div>
+    <span class="sc-ico">💫</span>
+    <div class="sc-title">How long have you shared this love?</div>
+    <div class="sc-sub">Every year the fast is kept, the bond deepens. How many moons have you shared?</div>
+    <div class="choice-grid" id="yearsGrid"></div>
+    <div class="nav-row">
+      <button class="nav-btn nb-back" onclick="go(0)">← Back</button>
+      <button class="nav-btn nb-next" id="s1n" onclick="go(2)" disabled>Continue →</button>
+    </div>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="step-card" id="s2">
+    <div class="sc-step">Step 3 of 4 · Your Promise Tonight</div>
+    <span class="sc-ico">🌙</span>
+    <div class="sc-title">What does your heart promise?</div>
+    <div class="sc-sub">Under the moon, every promise becomes sacred. Tap the one your heart is making tonight.</div>
+    <div class="choice-grid" id="promiseGrid"></div>
+    <div class="nav-row">
+      <button class="nav-btn nb-back" onclick="go(1)">← Back</button>
+      <button class="nav-btn nb-next" id="s2n" onclick="go(3)" disabled>Continue →</button>
+    </div>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="step-card" id="s3">
+    <div class="sc-step">Step 4 of 4 · Tonight's Celebration</div>
+    <span class="sc-ico">✨</span>
+    <div class="sc-title">How do you celebrate tonight?</div>
+    <div class="sc-sub">The moon rises. The fast breaks. The love continues. What does your evening feel like?</div>
+    <div class="choice-grid" id="moodGrid"></div>
+    <div class="nav-row">
+      <button class="nav-btn nb-back" onclick="go(2)">← Back</button>
+      <button class="nav-btn nb-next" id="s3n" onclick="buildPromise()" disabled>Build My Promise →</button>
+    </div>
+  </div>
+
+  <!-- Result -->
+  <div class="promise-card" id="promiseCard">
+    <div class="pc-night">
+      <div class="pc-starfield"></div>
+      <span class="pc-moon-big">🌕</span>
+      <div class="pc-label">Karva Chauth 2025</div>
+      <div class="pc-for" id="pcFor">A promise made under the moon</div>
+      <div class="pc-years" id="pcYears">—</div>
+    </div>
+    <div class="pc-body">
+      <div class="pc-promises-lbl">🌙 My promises tonight</div>
+      <div id="pcLines"></div>
+      <div class="pc-love-msg" id="pcMsg">—</div>
+    </div>
+  </div>
+
+  <div class="getaway-card" id="getawayCard">
+    <div class="gk-top">
+      <div class="gk-tag">🌕 MakeMyTrip Recommends · Your Karva Chauth Getaway</div>
+      <div class="gk-row">
+        <div class="gk-ico" id="gkIco">🏨</div>
+        <div>
+          <div class="gk-name" id="gkName">—</div>
+          <div class="gk-loc" id="gkLoc">—</div>
+          <div class="gk-price" id="gkPrice">—</div>
+        </div>
+      </div>
+    </div>
+    <div class="gk-pills" id="gkPills"></div>
+    <div class="gk-why" id="gkWhy">—</div>
+  </div>
+
+  <div class="act-row" id="actRow" style="display:none">
+    <button class="act-btn act-p" onclick="bookNow()">🌕 Book This Getaway</button>
+    <button class="act-btn act-s" onclick="shareCard()">✨ Share My Promise</button>
+  </div>
+  <button class="rebuild-btn" id="rebuildBtn" onclick="location.reload()">✎ Build a new promise</button>
+
+  <div class="coup-wrap" id="coup">
+    <div class="coup-inner">
+      <div class="coup-stars"></div>
+      <div class="coup-glow"></div>
+      <div class="coup-ico">🌕</div>
+      <div class="coup-title">Karva Chauth Special</div>
+      <div class="coup-sub">20% off your romantic Karva Chauth getaway on MakeMyTrip<br>— the most beautiful nights deserve the finest stays</div>
+      <div class="coup-code" onclick="cc(this,'MOON20')">MOON20</div>
+      <div class="coup-note">Valid 27–31 Oct 2025 · Partner hotels across India · Tap to copy</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const FOR_D=[
+  {id:'wife',ico:'👩',l:'My wife fasts for me',sub:'She keeps the karva for my long life'},
+  {id:'husband',ico:'👨',l:'I fast for my husband',sub:'I keep the karva for his long life'},
+  {id:'together',ico:'💑',l:'We celebrate together',sub:'Our love, our way'},
+  {id:'honour',ico:'💫',l:'Honouring our bond',sub:'A tradition we have made our own'},
+];
+const YEARS_D=[
+  {id:'new',ico:'🌱',l:'Less than 1 year',sub:'Every moon is still new for us'},
+  {id:'few',ico:'🌿',l:'2–5 years',sub:'Still discovering each other\'s seasons'},
+  {id:'decade',ico:'🌳',l:'6–15 years',sub:'The roots run beautifully deep'},
+  {id:'forever',ico:'🌲',l:'16+ years',sub:'We have seen so many moons together'},
+];
+const PROMISE_D=[
+  {
+    id:'presence',ico:'🤲',l:'To be more present',sub:'Put the phone down. Truly listen.',
+    lines:['I will put the phone away when you speak','I will listen fully — not just wait for my turn','I will be here, not merely near'],
+    stay:{ico:'🕯️',name:'Taj Mahal Palace',loc:'Mumbai · Iconic Waterfront Heritage Hotel',price:'From ₹22,000/night',pills:['Private Bay View Suite','Dedicated Butler','Eid Room Decoration'],why:'For the couple who wants total immersion — <em>no distractions, only each other</em>. Taj Mahal Palace creates a world where the entire city fades away.'},
+  },
+  {
+    id:'adventure',ico:'✈️',l:'To create more memories',sub:'Stop planning. Start living.',
+    lines:['I will book that trip we always talk about','I will say yes before I say maybe','Every month — one new memory, just for us'],
+    stay:{ico:'🏔️',name:'Wildflower Hall, Shimla',loc:'Shimla · Himalayan Mountain Retreat',price:'From ₹18,000/night',pills:['Mountain View Suite','Star-Gazing Deck','Private Forest Trail'],why:'Wake up to Himalayan peaks, stargaze under <em>the same moon that watched your promise</em>, and plan your next adventure together.'},
+  },
+  {
+    id:'small',ico:'☕',l:'To love in small ways',sub:'The daily gestures that mean everything.',
+    lines:['Your chai before mine, always','I will notice the small things you do','I will say thank you for ordinary moments'],
+    stay:{ico:'🌊',name:'Taj Beachfront Goa',loc:'Goa · Beachside Serenity',price:'From ₹12,000/night',pills:['Beach Cottage Room','Sunset Couples Dinner','Morning Walk Together'],why:'For the couple who finds joy in simple pleasures — <em>morning walks on the sand, quiet sunsets watching the waves</em>, and slow evenings that feel like home.'},
+  },
+  {
+    id:'honest',ico:'💬',l:'To communicate better',sub:'Say the hard things with love.',
+    lines:['I will tell you when I am struggling','I will ask before I assume','Our hardest conversations will not be avoided'],
+    stay:{ico:'🌿',name:'Ananda in the Himalayas',loc:'Rishikesh · Wellness & Renewal Retreat',price:'From ₹20,000/night',pills:['Couples Spa Ritual','River Valley View','Mindfulness Sessions'],why:'Ananda creates the space to slow down, speak honestly, and <em>reconnect at the deepest level</em> — in the most serene setting in India.'},
+  },
+];
+const MOOD_D=[
+  {id:'candles',ico:'🕯️',l:'Candles & puja at home',sub:'Quiet, intimate, sacred'},
+  {id:'rooftop',ico:'🌆',l:'Rooftop under the stars',sub:'Watching the moon rise together'},
+  {id:'dinner',ico:'🍽️',l:'A special dinner out',sub:'Dressed up, indulged, celebrated'},
+  {id:'family',ico:'👨‍👩‍👧‍👦',l:'With family around us',sub:'The full Karva Chauth tradition'},
+];
+const MOOD_MSGS={
+  candles:'"In the quiet glow of home, you are still the most beautiful thing I see."',
+  rooftop:'"Under the open sky, I remembered why I chose you — and why I always will."',
+  dinner:'"Tonight is not just a fast broken. It is a year of us, celebrated."',
+  family:'"Surrounded by everyone we love, I still only have eyes for you."',
+};
+const MOON_LBLS=['Begin building your promise','Your love story','Your promise tonight','Tonight\'s celebration','Your promise is complete 🌕'];
+
+let step=0,selFor=null,selYears=null,selPromise=null,selMood=null;
+
+function buildGrid(id,data,key,nextId){
+  const g=document.getElementById(id);
+  data.forEach(item=>{
+    const el=document.createElement('div');el.className='ct';
+    el.innerHTML=`<span class="ct-ico">${item.ico}</span><div class="ct-lbl">${item.l}</div><div class="ct-sub">${item.sub}</div>`;
+    el.onclick=()=>{
+      g.querySelectorAll('.ct').forEach(c=>c.classList.remove('sel'));
+      el.classList.add('sel');
+      if(key==='for')selFor=item;else if(key==='years')selYears=item;else if(key==='promise')selPromise=item;else selMood=item;
+      if(nextId)document.getElementById(nextId).disabled=false;
+    };
+    g.appendChild(el);
+  });
+}
+buildGrid('forGrid',FOR_D,'for','s0n');
+buildGrid('yearsGrid',YEARS_D,'years','s1n');
+buildGrid('promiseGrid',PROMISE_D,'promise','s2n');
+buildGrid('moodGrid',MOOD_D,'mood','s3n');
+
+function updateMoon(n){
+  for(let i=0;i<5;i++){
+    const m=document.getElementById('ms'+i);
+    m.className='ms';
+    if(i<n)m.classList.add('done');
+    else if(i===n)m.classList.add('active');
+  }
+  document.getElementById('moonLbl').textContent=MOON_LBLS[Math.min(n,4)];
+}
+function go(n){
+  document.getElementById('s'+step).classList.remove('active');
+  step=n;
+  document.getElementById('s'+n).classList.add('active');
+  updateMoon(n);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function buildPromise(){
+  document.getElementById('s3').classList.remove('active');
+  updateMoon(4);
+  const p=selPromise||PROMISE_D[0];
+  const f=selFor||FOR_D[0];
+  const y=selYears||YEARS_D[1];
+  const m=selMood||MOOD_D[0];
+  document.getElementById('pcFor').textContent=f.l;
+  document.getElementById('pcYears').textContent=y.l+' of love — and still counting';
+  document.getElementById('pcLines').innerHTML=p.lines.map(ln=>`<div class="promise-line"><span class="pl-ico">🌙</span>${ln}</div>`).join('');
+  document.getElementById('pcMsg').textContent=MOOD_MSGS[m.id]||MOOD_MSGS.candles;
+  const s=p.stay;
+  document.getElementById('gkIco').textContent=s.ico;
+  document.getElementById('gkName').textContent=s.name;
+  document.getElementById('gkLoc').textContent=s.loc;
+  document.getElementById('gkPrice').textContent=s.price;
+  document.getElementById('gkPills').innerHTML=s.pills.map(pill=>`<div class="pill">${pill}</div>`).join('');
+  document.getElementById('gkWhy').innerHTML=s.why;
+  document.getElementById('promiseCard').classList.add('show');
+  document.getElementById('getawayCard').classList.add('show');
+  document.getElementById('actRow').style.display='flex';
+  document.getElementById('rebuildBtn').style.display='block';
+  setTimeout(()=>document.getElementById('coup').classList.add('show'),600);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function cc(el,code){navigator.clipboard.writeText(code).catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+function bookNow(){const s=(selPromise||PROMISE_D[0]).stay;alert('🌕 Opening MakeMyTrip for '+s.name+'...\n\n🏷️ Apply MOON20 for 20% off!\n\nKarva Chauth Mubarak! ✨');}
+function shareCard(){const p=selPromise||PROMISE_D[0];alert('✨ "This Karva Chauth I promised:\n\n'+p.lines[0]+'\n\n🌕 Book your romantic getaway → Use MOON20 for 20% off on MakeMyTrip\n\n#KarvaChauth #MakeMyTrip"');}
+</script>
+</body>
+</html>

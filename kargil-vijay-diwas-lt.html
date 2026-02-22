@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kargil Vijay Diwas — L&T</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#f8f5f0;font-family:'Inter',sans-serif;color:#0a0a0a}
+header{background:#1a1a1a;padding:14px 40px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px}
+.lt-badge{background:#ff6b00;color:#fff;font-weight:900;font-size:15px;padding:4px 12px;border-radius:6px;letter-spacing:1px}
+.logo-txt{font-size:16px;font-weight:700;color:rgba(255,255,255,0.7)}
+.hpill{background:rgba(255,107,0,0.15);border:1px solid rgba(255,107,0,0.4);color:#ff6b00;font-size:12px;font-weight:700;padding:6px 16px;border-radius:999px}
+.hero{background:linear-gradient(160deg,#0a0a0a,#1a0808,#0a0a0a);padding:48px 24px 40px;text-align:center;position:relative;overflow:hidden}
+.hero-flag{position:absolute;font-size:200px;opacity:0.04;top:50%;left:50%;transform:translate(-50%,-50%)}
+.hero-tag{color:#ff9a50;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-family:'Teko';font-size:clamp(42px,8vw,88px);color:#fff;line-height:0.95;letter-spacing:1px;margin-bottom:14px;text-transform:uppercase}
+.hero h1 span{color:#ff9a50}
+.hero p{color:rgba(255,255,255,0.45);font-size:14px;max-width:460px;margin:0 auto;line-height:1.7}
+
+.flow{max-width:620px;margin:0 auto;padding:24px 20px 80px;display:flex;flex-direction:column;gap:16px}
+
+/* Timeline — L&T built this */
+.timeline-card{background:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 4px 18px rgba(0,0,0,0.08)}
+.tl-title{font-size:15px;font-weight:700;margin-bottom:4px}
+.tl-sub{font-size:12px;color:#6a6a6a;margin-bottom:16px}
+.tl-items{display:flex;flex-direction:column;gap:0}
+.tl-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #f0f0f0;cursor:pointer;transition:all 0.2s;border-radius:0}
+.tl-item:last-child{border-bottom:none}
+.tl-item:hover{background:#fff8f5;margin:0 -8px;padding:14px 8px;border-radius:10px}
+.tl-item.revealed{background:#fff5ee;margin:0 -8px;padding:14px 8px;border-radius:10px}
+.tl-dot{width:36px;height:36px;border-radius:50%;background:#f0f0f0;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;transition:all 0.3s}
+.tl-item.revealed .tl-dot{background:#ff6b00}
+.tl-content{flex:1}
+.tl-what{font-size:14px;font-weight:700;margin-bottom:3px}
+.tl-where{font-size:12px;color:#6a6a6a}
+.tl-reveal{font-size:12px;color:#ff6b00;font-weight:700;margin-top:6px;display:none;line-height:1.5}
+.tl-item.revealed .tl-reveal{display:block}
+.tl-cta{font-size:11px;color:#aaa;font-style:italic;align-self:center;flex-shrink:0}
+.tl-item.revealed .tl-cta{display:none}
+.tl-progress{margin-top:14px;background:#f0f0f0;border-radius:999px;height:6px;overflow:hidden}
+.tl-bar{height:100%;background:linear-gradient(90deg,#ff6b00,#ff9a50);border-radius:999px;transition:width 0.4s ease;width:0%}
+.tl-count{font-size:12px;color:#aaa;margin-top:6px}
+
+/* Tribute form */
+.ocard{background:#fff;border-radius:18px;padding:22px 24px;box-shadow:0 4px 18px rgba(0,0,0,0.07)}
+.ocard-title{font-size:15px;font-weight:700;margin-bottom:14px}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt-btn{padding:13px 10px;border-radius:12px;border:1.5px solid #e8e8e8;background:#f8f5f0;cursor:pointer;text-align:center;font-family:'Inter';font-size:12px;font-weight:600;color:#0a0a0a;transition:all 0.18s}
+.opt-btn:hover{border-color:#ff6b00}
+.opt-btn.active{background:#1a1a1a;border-color:#1a1a1a;color:#ff9a50}
+.opt-ico{font-size:24px;display:block;margin-bottom:4px}
+
+/* TRIBUTE CARD */
+.tribute-card{background:#1a1a1a;border-radius:20px;overflow:hidden;box-shadow:0 8px 36px rgba(0,0,0,0.2)}
+.tc-top{background:linear-gradient(150deg,#0a0a0a,#1a0808);padding:28px 24px;text-align:center;position:relative;overflow:hidden}
+.tc-top-bg{position:absolute;font-family:'Teko';font-size:110px;font-weight:700;color:rgba(255,255,255,0.03);bottom:-20px;right:0;text-transform:uppercase;letter-spacing:-2px}
+.tc-date{font-size:11px;font-weight:700;color:#ff9a50;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px}
+.tc-headline{font-family:'Teko';font-size:32px;font-weight:700;color:#fff;letter-spacing:1px;text-transform:uppercase;line-height:1;position:relative;z-index:2}
+.tc-flag-row{display:flex;justify-content:center;gap:6px;margin:12px 0;font-size:20px;letter-spacing:2px;position:relative;z-index:2}
+.tc-sub{font-size:13px;color:rgba(255,255,255,0.45);position:relative;z-index:2}
+
+/* Stats row */
+.stats-row{display:flex;gap:0;background:#111}
+.stat{flex:1;text-align:center;padding:14px 8px;border-right:1px solid #222}
+.stat:last-child{border-right:none}
+.stat-num{font-family:'Teko';font-size:24px;font-weight:700;color:#ff9a50;letter-spacing:1px}
+.stat-lbl{font-size:10px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px}
+
+.tc-body{padding:18px 24px}
+.tribute-text{background:rgba(255,107,0,0.08);border:1px solid rgba(255,107,0,0.2);border-radius:12px;padding:16px;margin-bottom:14px}
+.tribute-lbl{font-size:11px;font-weight:700;color:#ff9a50;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.tribute-content{font-size:14px;color:rgba(255,255,255,0.8);line-height:1.7;font-style:italic}
+
+/* Lt infra reveal */
+.infra-built{background:rgba(255,255,255,0.04);border:1px solid #2a2a2a;border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.ib-title{font-size:11px;font-weight:700;color:#ff9a50;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.ib-items{display:flex;flex-direction:column;gap:6px}
+.ib-item{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,0.7)}
+.ib-check{color:#ff6b00;font-size:12px;flex-shrink:0}
+
+.act-row{display:flex;gap:10px;padding:0 24px 22px}
+.act-btn{flex:1;padding:14px;border-radius:12px;border:none;cursor:pointer;font-family:'Inter';font-size:14px;font-weight:800;transition:all 0.18s}
+.act-p{background:#ff6b00;color:#fff}
+.act-p:hover{background:#c84f00}
+.act-s{background:rgba(255,255,255,0.06);color:#fff;border:1px solid #2a2a2a}
+.coup{background:linear-gradient(135deg,#0a0a0a,#1a0808);border:1px solid #ff9a50;border-radius:18px;padding:26px;text-align:center;display:none}
+.coup.show{display:block;animation:pop 0.45s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes pop{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
+.coup-ico{font-size:38px;margin-bottom:10px}
+.coup-title{font-family:'Teko';font-size:28px;color:#fff;letter-spacing:1px;margin-bottom:6px;text-transform:uppercase}
+.coup-sub{font-size:13px;color:rgba(255,255,255,0.45);margin-bottom:16px;line-height:1.5}
+.coup-code{background:rgba(255,255,255,0.06);border:1.5px dashed #ff9a50;border-radius:10px;padding:12px;font-family:monospace;font-size:22px;color:#ff9a50;letter-spacing:5px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px}
+.coup-note{font-size:11px;color:rgba(255,255,255,0.25)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><div class="lt-badge">L&T</div><div class="logo-txt">Larsen & Toubro</div></div>
+  <div class="hpill">🇮🇳 Kargil Vijay Diwas · 26 Jul</div>
+</header>
+<div class="hero">
+  <div class="hero-flag">🇮🇳</div>
+  <div class="hero-tag">Kargil Vijay Diwas · 26 July 2025</div>
+  <h1>BUILT FOR<br><span>BHARAT</span></h1>
+  <p>25 years since Kargil. Our soldiers defended every inch of India — the roads, bridges, power grids, and command centres that L&T built for this nation. Explore the infrastructure behind the victory. Then create your tribute.</p>
+</div>
+<div class="flow">
+  <!-- L&T built this — interactive reveal -->
+  <div class="timeline-card">
+    <div class="tl-title">🏗️ L&T Built the Backbone Soldiers Defend</div>
+    <div class="tl-sub">Tap each to reveal how L&T's infrastructure powered India's defence</div>
+    <div class="tl-items" id="tlItems"></div>
+    <div class="tl-progress"><div class="tl-bar" id="tlBar"></div></div>
+    <div class="tl-count" id="tlCount">Tap to explore · 0 of 5 revealed</div>
+  </div>
+
+  <!-- Who are you paying tribute to -->
+  <div class="ocard">
+    <div class="ocard-title">I am paying tribute to —</div>
+    <div class="opt-grid" id="tributeGrid"></div>
+  </div>
+
+  <!-- Region -->
+  <div class="ocard">
+    <div class="ocard-title">Region I'm sending this tribute from</div>
+    <div class="opt-grid" id="regionGrid"></div>
+  </div>
+
+  <!-- Message -->
+  <div class="ocard">
+    <div class="ocard-title">Choose your tribute message</div>
+    <div class="opt-grid" id="msgGrid"></div>
+  </div>
+
+  <!-- TRIBUTE CARD -->
+  <div class="tribute-card">
+    <div class="tc-top">
+      <div class="tc-top-bg">VIJAY</div>
+      <div class="tc-date">26 July 2025 · Kargil Vijay Diwas</div>
+      <div class="tc-headline">Operation Vijay<br>25th Anniversary</div>
+      <div class="tc-flag-row">🇮🇳 🫡 🇮🇳</div>
+      <div class="tc-sub" id="tcSub">A tribute from the heart of India</div>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num">527</div><div class="stat-lbl">Bravehearts</div></div>
+      <div class="stat"><div class="stat-num">1999</div><div class="stat-lbl">Year of Victory</div></div>
+      <div class="stat"><div class="stat-num">160+</div><div class="stat-lbl">Days of War</div></div>
+      <div class="stat"><div class="stat-num">18,000ft</div><div class="stat-lbl">Peak Height</div></div>
+    </div>
+    <div class="tc-body">
+      <div class="tribute-text">
+        <div class="tribute-lbl">Your Tribute</div>
+        <div class="tribute-content" id="tcMsg">"Their courage became our freedom. We remember. We are grateful. Jai Hind."</div>
+      </div>
+      <div class="infra-built">
+        <div class="ib-title">L&T Built for This Nation</div>
+        <div class="ib-items" id="ibItems"></div>
+      </div>
+    </div>
+    <div class="act-row">
+      <button class="act-btn act-p" onclick="shareTribute()">🇮🇳 Share This Tribute</button>
+      <button class="act-btn act-s" onclick="learnMore()">🏗️ L&T Nation Building</button>
+    </div>
+  </div>
+
+  <div class="coup" id="coup">
+    <div class="coup-ico">🫡</div>
+    <div class="coup-title">JAI HIND</div>
+    <div class="coup-sub">Your tribute is shared. L&T salutes every soldier.<br>Use this code — 26% off L&T home services this week.</div>
+    <div class="coup-code" onclick="cc(this,'VIJAY26')">VIJAY26</div>
+    <div class="coup-note">Valid 24–28 Jul 2025 · 26% = 26 July · Tap to copy</div>
+  </div>
+</div>
+<script>
+const TL_ITEMS=[
+  {ico:'🛣️',what:'NH-1D — The Kargil Highway',where:'Jammu & Kashmir',reveal:'L&T built and maintains the critical national highway connecting Srinagar to Leh — the very road that carried our troops, ammunition, and supplies to the Kargil frontline in 1999.'},
+  {ico:'⚡',what:'J&K Power Transmission Grid',where:'Jammu & Kashmir',reveal:'L&T constructed high-voltage transmission lines across Jammu & Kashmir — powering military bases, radar stations, and command posts at altitudes of 15,000+ feet.'},
+  {ico:'🏗️',what:'Border Roads & Bridges',where:'Ladakh & Siachen',reveal:'L&T\'s construction expertise built reinforced bridges over the Indus and Shyok rivers — ensuring 24/7 supply lines to our soldiers defending the most extreme terrain on Earth.'},
+  {ico:'🛡️',what:'Defence Ministry Facilities',where:'Across India',reveal:'L&T is one of India\'s primary defence manufacturers — supplying artillery systems, radar infrastructure, and submarine components to the Indian Armed Forces.'},
+  {ico:'🏔️',what:'High-Altitude Military Stations',where:'Siachen, Dras, Batalik',reveal:'L&T engineered specialised shelters and prefab structures for extreme altitude military posts — where temperatures drop to -50°C. Our soldiers live and fight in what L&T builds.'},
+];
+const TRIBUTES=[{id:'army',ico:'🪖',l:'The Indian Army'},{id:'fallen',ico:'🕯️',l:'The Fallen Heroes'},{id:'family',ico:'❤️',l:'A Soldier\'s Family'},{id:'nation',ico:'🇮🇳',l:'The Entire Nation'}];
+const REGIONS=[{id:'north',ico:'🏔️',l:'North India'},{id:'south',ico:'🌴',l:'South India'},{id:'east',ico:'🌊',l:'East India'},{id:'west',ico:'🏜️',l:'West India'}];
+const MESSAGES=[
+  {id:'m1',ico:'🫡',l:'"We remember. We are grateful."',msg:'Their courage became our freedom. We remember every name, every peak, every dawn they never saw. We are forever grateful. Jai Hind.'},
+  {id:'m2',ico:'❤️',l:'"Their sacrifice, our pride."',msg:'527 bravehearts gave everything on those frozen peaks. Their sacrifice is not history — it is the ground we walk on and the sky we breathe freely under. Our eternal pride.'},
+  {id:'m3',ico:'🏔️',l:'"No hill too high for India."',msg:'At 18,000 feet, in -50°C cold, our soldiers chose India over everything. No mountain was too high, no enemy too strong, no sacrifice too great. Vijay belongs to them forever.'},
+  {id:'m4',ico:'🇮🇳',l:'"India stands tall because they did."',msg:'India stands tall today because 527 soldiers stood taller on Kargil\'s peaks. Built on their sacrifice, built by this nation, this land will never forget what was paid for it.'},
+];
+let revealed=new Set(),selTribute=TRIBUTES[0],selRegion=REGIONS[0],selMsg=MESSAGES[0],couponShown=false,interacted=0;
+const tli=document.getElementById('tlItems');
+TL_ITEMS.forEach((item,i)=>{
+  const el=document.createElement('div');el.className='tl-item';
+  el.innerHTML=`<div class="tl-dot">${item.ico}</div><div class="tl-content"><div class="tl-what">${item.what}</div><div class="tl-where">📍 ${item.where}</div><div class="tl-reveal">${item.reveal}</div></div><div class="tl-cta">Tap to reveal</div>`;
+  el.onclick=()=>{
+    if(!revealed.has(i)){revealed.add(i);el.classList.add('revealed');document.getElementById('tlBar').style.width=(revealed.size/5*100)+'%';document.getElementById('tlCount').textContent='Tap to explore · '+revealed.size+' of 5 revealed';updateInfra();track();}
+  };tli.appendChild(el);
+});
+function updateInfra(){
+  const revArr=Array.from(revealed).map(i=>TL_ITEMS[i]);
+  document.getElementById('ibItems').innerHTML=revArr.length?revArr.map(r=>`<div class="ib-item"><div class="ib-check">🔸</div><div>${r.what} — ${r.where}</div></div>`).join(''):'<div class="ib-item" style="color:rgba(255,255,255,0.4)">Reveal items above to see L&T\'s contribution</div>';
+}
+function buildGrid(id,arr,onSel,ai=0){const g=document.getElementById(id);arr.forEach((x,i)=>{const b=document.createElement('div');b.className='opt-btn'+(i===ai?' active':'');b.innerHTML=`<span class="opt-ico">${x.ico}</span>${x.l||x.l}`;b.onclick=()=>{document.querySelectorAll('#'+id+' .opt-btn').forEach(e=>e.classList.remove('active'));b.classList.add('active');onSel(x);updateCard();track();};g.appendChild(b);});}
+buildGrid('tributeGrid',TRIBUTES,x=>selTribute=x);
+buildGrid('regionGrid',REGIONS,x=>selRegion=x);
+buildGrid('msgGrid',MESSAGES,x=>selMsg=x);
+function updateCard(){
+  document.getElementById('tcSub').textContent='A tribute to '+selTribute.l+' from '+selRegion.l;
+  document.getElementById('tcMsg').textContent='"'+selMsg.msg+'"';
+}
+function track(){interacted++;if(interacted>=3&&!couponShown){couponShown=true;document.getElementById('coup').classList.add('show');}}
+function cc(el,code){navigator.clipboard.writeText(code).catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+function shareTribute(){alert('🇮🇳 Sharing your Kargil Vijay Diwas tribute!\n\n"Operation Vijay — 25 Years\nA tribute to '+selTribute.l+'\n'+selMsg.msg.substring(0,80)+'..."\n\nSharing to WhatsApp, Instagram & X...\n\nJai Hind! 🫡');}
+function learnMore(){alert('🏗️ L&T has built over ₹2 lakh crore of critical infrastructure across India — highways, defence systems, power grids, nuclear plants, and strategic military facilities.\n\nVisiting L&T nation building page...');}
+updateCard();updateInfra();
+</script>
+</body>
+</html>

@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dussehra — Bajaj Auto</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#050208;--card:#0c0514;--border:#1a0c28;--fire:#ff3800;--ember:#ff8800;--gold:#ffbb00;--muted:rgba(255,255,255,0.4)}
+body{background:var(--bg);font-family:'Nunito',sans-serif;color:#fff;overflow-x:hidden}
+
+header{background:#080410;border-bottom:1px solid var(--border);padding:13px 36px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Bebas Neue';font-size:26px;color:#fff;letter-spacing:3px}
+.logo em{color:var(--fire);font-style:normal}
+.hpill{background:rgba(255,56,0,0.1);border:1px solid rgba(255,56,0,0.35);color:var(--ember);font-size:11px;font-weight:700;padding:6px 14px;border-radius:999px}
+
+.hero{padding:44px 24px 32px;text-align:center;position:relative;overflow:hidden}
+.hero-glow{position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(255,56,0,0.14),transparent 65%)}
+.hero-ember{position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(0deg,rgba(255,56,0,0.08),transparent)}
+.hero-tag{position:relative;z-index:2;font-size:10px;font-weight:800;letter-spacing:5px;text-transform:uppercase;color:var(--ember);margin-bottom:14px}
+.hero h1{position:relative;z-index:2;font-family:'Bebas Neue';font-size:clamp(48px,10vw,96px);line-height:0.9;letter-spacing:3px;margin-bottom:16px}
+.hero h1 .h-fire{color:var(--fire);display:block}
+.hero p{position:relative;z-index:2;font-size:13px;color:var(--muted);max-width:400px;margin:0 auto;line-height:1.75}
+
+/* PHASE 1 */
+.section{max-width:540px;margin:0 auto;padding:28px 20px 0}
+
+/* Multi-select hint banner */
+.multi-hint{background:rgba(255,136,0,0.08);border:1px solid rgba(255,136,0,0.25);border-radius:12px;padding:10px 14px;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.mh-ico{font-size:18px;flex-shrink:0}
+.mh-text{font-size:12px;color:rgba(255,255,255,0.6);line-height:1.5}
+.mh-text strong{color:var(--ember)}
+
+.ph-lbl{text-align:center;font-size:10px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.evil-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.evil-card{background:var(--card);border:1.5px solid var(--border);border-radius:18px;padding:18px 14px;cursor:pointer;text-align:center;transition:all 0.25s;position:relative;overflow:hidden}
+.evil-card:hover{border-color:rgba(255,56,0,0.45);transform:translateY(-3px)}
+.evil-card.sel{border-color:var(--fire);background:rgba(255,56,0,0.12);transform:translateY(-2px)}
+.evil-card.sel::after{content:'✓';position:absolute;top:9px;right:12px;font-size:14px;font-weight:900;color:var(--fire)}
+.ec-ico{font-size:36px;display:block;margin-bottom:8px}
+.ec-name{font-family:'Bebas Neue';font-size:19px;letter-spacing:1px}
+.ec-sub{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4}
+
+/* Selection counter */
+.sel-counter{text-align:center;margin-bottom:16px;min-height:28px}
+.sc-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:8px}
+.sc-pill{background:rgba(255,56,0,0.15);border:1px solid rgba(255,56,0,0.4);color:var(--ember);border-radius:999px;padding:4px 12px;font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px;animation:pillPop 0.25s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes pillPop{from{transform:scale(0.6);opacity:0}to{transform:scale(1);opacity:1}}
+.sc-pill-x{cursor:pointer;opacity:0.6;font-size:10px;margin-left:2px}
+.sc-pill-x:hover{opacity:1}
+.sc-note{font-size:11px;color:var(--muted)}
+
+.go-btn{width:100%;padding:16px;border-radius:14px;border:none;cursor:pointer;font-family:'Bebas Neue';font-size:22px;letter-spacing:2px;background:linear-gradient(135deg,var(--fire),var(--ember));color:#fff;opacity:0.3;pointer-events:none;transition:all 0.22s;margin-bottom:40px}
+.go-btn.ready{opacity:1;pointer-events:auto}
+.go-btn.ready:hover{transform:scale(1.02);box-shadow:0 8px 28px rgba(255,56,0,0.35)}
+
+/* PHASE 2 */
+.burn-phase{display:none;max-width:540px;margin:0 auto;padding:28px 20px 0;text-align:center}
+.burn-phase.show{display:block;animation:fadeUp 0.4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* Multi-evil burning box */
+.chosen-box{background:linear-gradient(135deg,#200800,#3a1000);border:1px solid rgba(255,56,0,0.3);border-radius:18px;padding:18px;margin-bottom:20px}
+.cb-lbl{font-size:9px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:rgba(255,136,0,0.6);margin-bottom:10px}
+.cb-evils-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.cb-evil-tag{background:rgba(255,56,0,0.15);border:1px solid rgba(255,56,0,0.35);border-radius:10px;padding:6px 12px;display:flex;align-items:center;gap:6px}
+.cbet-ico{font-size:16px}
+.cbet-name{font-family:'Bebas Neue';font-size:14px;letter-spacing:1px;color:var(--fire)}
+
+/* Multiple Ravan fires */
+.ravan-wrap{position:relative;width:180px;height:180px;margin:0 auto 16px;cursor:pointer}
+.ravan-ring{position:absolute;border-radius:50%;border:1.5px solid rgba(255,56,0,0.1)}
+.rr1{inset:0;animation:ring 2.5s ease-in-out infinite}
+.rr2{inset:18px;animation:ring 2.5s ease-in-out infinite 0.8s}
+.rr3{inset:36px;animation:ring 2.5s ease-in-out infinite 1.6s}
+@keyframes ring{0%,100%{opacity:0.1;transform:scale(0.9)}50%{opacity:0.3;transform:scale(1.05)}}
+.ravan-effigy{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:76px;filter:drop-shadow(0 0 20px rgba(255,56,0,0.35));transition:all 0.5s}
+.ravan-effigy.burning{animation:burnAway 0.9s ease forwards}
+@keyframes burnAway{0%{transform:scale(1)}30%{transform:scale(1.3);filter:drop-shadow(0 0 60px rgba(255,56,0,1))}100%{transform:scale(0) rotate(25deg);opacity:0}}
+
+/* Arrows to shoot */
+.arrows-row{display:flex;justify-content:center;gap:6px;margin-bottom:12px;min-height:24px}
+.arrow-tag{background:rgba(255,56,0,0.12);border:1px solid rgba(255,56,0,0.3);border-radius:8px;padding:3px 10px;font-size:11px;font-weight:700;color:var(--ember)}
+
+.tap-hint{font-size:13px;color:var(--muted);margin-bottom:18px;animation:breathe 1.8s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:0.4}50%{opacity:1}}
+.back-btn{background:transparent;border:1px solid var(--border);color:var(--muted);font-family:'Nunito';font-size:13px;padding:9px 20px;border-radius:10px;cursor:pointer;margin-bottom:40px}
+
+/* PHASE 3 */
+.victory-phase{display:none;max-width:540px;margin:0 auto;padding:28px 20px 0}
+.victory-phase.show{display:block;animation:victoryBurst 0.6s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes victoryBurst{from{transform:scale(0.8) translateY(20px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+
+.victory-banner{background:linear-gradient(135deg,#1e0800,#2a1000);border:1px solid rgba(255,136,0,0.3);border-radius:22px;padding:26px 22px;text-align:center;margin-bottom:14px;position:relative;overflow:hidden}
+.vb-ember{position:absolute;bottom:0;left:0;right:0;height:50px;background:linear-gradient(0deg,rgba(255,56,0,0.12),transparent)}
+.vb-ico{font-size:52px;display:block;margin-bottom:10px;position:relative;z-index:2;animation:victFloat 2.5s ease-in-out infinite}
+@keyframes victFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.vb-tag{font-size:9px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;position:relative;z-index:2}
+.vb-title{font-family:'Bebas Neue';font-size:26px;letter-spacing:2px;position:relative;z-index:2;line-height:1.1}
+.vb-title span{color:var(--fire)}
+.vb-sub{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.7;position:relative;z-index:2}
+
+/* Conquered evils recap */
+.conquered-row{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:14px 0 0;position:relative;z-index:2}
+.conquered-tag{background:rgba(255,56,0,0.15);border:1px solid rgba(255,56,0,0.3);border-radius:8px;padding:5px 11px;font-size:11px;font-weight:700;color:rgba(255,255,255,0.65);display:flex;align-items:center;gap:5px}
+.ct-strike{text-decoration:line-through;opacity:0.5;margin-right:3px}
+
+.bike-card{background:var(--card);border-radius:20px;border:1px solid var(--border);overflow:hidden;margin-bottom:12px}
+.bk-header{background:linear-gradient(135deg,#1e0800,#0c0514);padding:22px 22px 16px;display:flex;align-items:center;gap:16px}
+.bk-big-ico{font-size:58px;filter:drop-shadow(0 6px 20px rgba(255,56,0,0.45))}
+.bk-info{flex:1}
+.bk-badge{font-size:9px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--ember);margin-bottom:5px}
+.bk-name{font-family:'Bebas Neue';font-size:26px;letter-spacing:1px;line-height:1}
+.bk-tagline{font-size:12px;color:var(--muted);margin-top:4px}
+.bk-price{font-size:15px;font-weight:800;color:var(--ember);margin-top:6px}
+.bk-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 22px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.spec{background:rgba(255,56,0,0.07);border:1px solid rgba(255,56,0,0.15);border-radius:10px;padding:10px 6px;text-align:center}
+.spec-val{font-family:'Bebas Neue';font-size:18px;letter-spacing:1px}
+.spec-lbl{font-size:9px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+.bk-why{padding:12px 22px;border-bottom:1px solid var(--border)}
+.bk-why-lbl{font-size:9px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--ember);margin-bottom:8px}
+.why-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:7px;font-size:12px;color:rgba(255,255,255,0.6);line-height:1.5}
+.why-ico{font-size:13px;flex-shrink:0;margin-top:1px}
+.bk-pledge{padding:14px 22px;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.72;font-style:italic}
+.bk-pledge strong{color:var(--gold);font-style:normal}
+.act-row{display:flex;gap:10px;padding:0 22px 20px}
+.act-btn{flex:1;padding:14px;border-radius:13px;border:none;cursor:pointer;font-family:'Bebas Neue';font-size:17px;letter-spacing:1px;transition:all 0.2s}
+.act-p{background:linear-gradient(135deg,var(--fire),var(--ember));color:#fff}
+.act-p:hover{opacity:0.88}
+.act-s{background:rgba(255,255,255,0.06);color:#fff;border:1px solid var(--border)}
+.restart-btn{width:100%;margin-bottom:14px;padding:12px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'Nunito';font-size:13px;cursor:pointer}
+
+.coup-wrap{display:none;max-width:540px;margin:0 auto;padding:0 20px 80px}
+.coup-wrap.show{display:block;animation:popBoom 0.5s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes popBoom{from{transform:scale(0.82);opacity:0}to{transform:scale(1);opacity:1}}
+.coup-inner{background:linear-gradient(135deg,#050208,#0c0514);border:1.5px solid var(--ember);border-radius:20px;padding:28px;text-align:center;position:relative;overflow:hidden}
+.coup-flame{position:absolute;bottom:0;left:0;right:0;height:50px;background:linear-gradient(0deg,rgba(255,56,0,0.1),transparent)}
+.coup-ico{font-size:40px;margin-bottom:10px;position:relative;z-index:2}
+.coup-title{font-family:'Bebas Neue';font-size:26px;color:var(--ember);letter-spacing:2px;margin-bottom:6px;position:relative;z-index:2}
+.coup-sub{font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.6;position:relative;z-index:2}
+.coup-code{background:rgba(255,136,0,0.08);border:1.5px dashed var(--ember);border-radius:12px;padding:14px;font-family:monospace;font-size:24px;color:var(--ember);letter-spacing:6px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px;position:relative;z-index:2}
+.coup-note{font-size:11px;color:rgba(255,255,255,0.2);position:relative;z-index:2}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">BAJAJ <em>AUTO</em></div>
+  <div class="hpill">🏹 Dussehra · 20 Oct</div>
+</header>
+
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-ember"></div>
+  <div class="hero-tag">Dussehra · Vijayadashami · 20 October 2025</div>
+  <h1>BURN THE EVIL.<br><span class="h-fire">RIDE INTO VICTORY.</span></h1>
+  <p>Every Dussehra, Ravan burns. Every warrior deserves a machine worthy of their conquest. Pick the evils you slay today — we'll match you to your Bajaj.</p>
+</div>
+
+<!-- PHASE 1 -->
+<div class="section" id="phase1">
+  <div class="multi-hint">
+    <div class="mh-ico">🏹</div>
+    <div class="mh-text"><strong>Select one or more evils</strong> you are conquering this Dussehra — tap as many as you need to burn today</div>
+  </div>
+  <div class="ph-lbl">Step 1 — What evils do you conquer today?</div>
+  <div class="evil-grid" id="evilGrid"></div>
+
+  <!-- Selected pills -->
+  <div class="sel-counter" id="selCounter">
+    <div class="sc-pills" id="selPills"></div>
+    <div class="sc-note" id="selNote">Select at least one evil to continue</div>
+  </div>
+
+  <button class="go-btn" id="goBtn" onclick="toPhase2()">🏹 DRAW THE ARROWS →</button>
+</div>
+
+<!-- PHASE 2 -->
+<div class="burn-phase" id="phase2">
+  <div class="ph-lbl">Step 2 — Release all your arrows</div>
+  <div class="chosen-box">
+    <div class="cb-lbl">You are burning these evils today</div>
+    <div class="cb-evils-list" id="cbEvilsList"></div>
+  </div>
+  <div class="arrows-row" id="arrowsRow"></div>
+  <div class="ravan-wrap" onclick="fireArrow()">
+    <div class="ravan-ring rr1"></div>
+    <div class="ravan-ring rr2"></div>
+    <div class="ravan-ring rr3"></div>
+    <div class="ravan-effigy" id="ravanFig">🪆</div>
+  </div>
+  <p class="tap-hint">Tap Ravan to release all your arrows 🏹</p>
+  <button class="back-btn" onclick="toPhase1()">← Change my selection</button>
+</div>
+
+<!-- PHASE 3 -->
+<div class="victory-phase" id="phase3">
+  <div class="victory-banner">
+    <div class="vb-ember"></div>
+    <span class="vb-ico" id="vbIco">🔥</span>
+    <div class="vb-tag">Vijayadashami Mubarak 2025</div>
+    <div class="vb-title" id="vbTitle">—</div>
+    <div class="vb-sub" id="vbSub">—</div>
+    <div class="conquered-row" id="conqueredRow"></div>
+  </div>
+
+  <div class="bike-card">
+    <div class="bk-header">
+      <div class="bk-big-ico" id="bkIco">🏍️</div>
+      <div class="bk-info">
+        <div class="bk-badge">🏍️ Your Bajaj Victory Ride</div>
+        <div class="bk-name" id="bkName">—</div>
+        <div class="bk-tagline" id="bkTagline">—</div>
+        <div class="bk-price" id="bkPrice">—</div>
+      </div>
+    </div>
+    <div class="bk-specs" id="bkSpecs"></div>
+    <div class="bk-why" id="bkWhy" style="display:none">
+      <div class="bk-why-lbl">🔥 Why this bike for your battles</div>
+      <div id="bkWhyLines"></div>
+    </div>
+    <div class="bk-pledge" id="bkPledge">—</div>
+    <div class="act-row">
+      <button class="act-btn act-p" onclick="testRide()">🏍️ Book Test Ride</button>
+      <button class="act-btn act-s" onclick="shareVic()">🔥 Share Victory</button>
+    </div>
+  </div>
+  <button class="restart-btn" onclick="restart()">↩ Conquer more evils</button>
+</div>
+
+<div class="coup-wrap" id="coup">
+  <div class="coup-inner">
+    <div class="coup-flame"></div>
+    <div class="coup-ico">🏹</div>
+    <div class="coup-title">VICTORY RIDE UNLOCKED</div>
+    <div class="coup-sub">₹5,000 off on your Bajaj bike this Dussehra<br>— every warrior deserves a ride as fierce as their spirit</div>
+    <div class="coup-code" onclick="cc(this,'VIJAY5K')">VIJAY5K</div>
+    <div class="coup-note">Valid 19–26 Oct 2025 · All Bajaj dealerships · Tap to copy</div>
+  </div>
+</div>
+
+<script>
+const EVILS = [
+  {id:'fear',     ico:'😰', name:'Fear & Self-Doubt',       sub:'The voice that says you cannot',      weight:'power'},
+  {id:'comfort',  ico:'🛋️', name:'Comfortable Mediocrity',  sub:'The trap of "good enough"',           weight:'ambition'},
+  {id:'anger',    ico:'🔥', name:'Anger & Impatience',       sub:'The fire that burns the wrong things', weight:'calm'},
+  {id:'procras',  ico:'⏰', name:'Procrastination',          sub:'The tomorrow that never arrives',      weight:'action'},
+  {id:'distract', ico:'📱', name:'Distraction & Noise',      sub:'Everything that steals your focus',   weight:'focus'},
+  {id:'negative', ico:'🌧️', name:'Negativity & Pessimism',   sub:'The storm cloud in your mind',        weight:'positivity'},
+];
+
+const BIKES = [
+  {
+    id:'ns200', ico:'⚡', name:'Bajaj Pulsar NS200',
+    tagline:'Built for those who refuse to hesitate', price:'₹1.50 Lakh onwards',
+    specs:[{v:'200cc',l:'Engine'},{v:'24.5 PS',l:'Power'},{v:'Dual Channel',l:'ABS'}],
+    pledge:'NS200 was built for riders who attack the road — no second-guessing, no hesitation. Pure power and direction. Like you today.',
+    bestFor:['fear','procras'],
+    whyLines:{
+      fear:'Conquers fear with raw forward power — the NS200 never asks permission before launching.',
+      procras:'No more waiting — this bike has been ready since the day you ordered it.',
+      comfort:'Redefines what a ride can feel like — good enough was never enough for this machine.',
+      distract:'Single-minded power delivery that demands your full attention and rewards it.',
+      anger:'Channel that energy into controlled acceleration — NS200 turns fire into momentum.',
+      negative:'Hard to be pessimistic at 100 km/h with 24.5 PS pulling you forward.',
+    }
+  },
+  {
+    id:'dominar', ico:'🏆', name:'Bajaj Dominar 400',
+    tagline:'For those who demand more from every mile', price:'₹2.42 Lakh onwards',
+    specs:[{v:'373cc',l:'Engine'},{v:'40 PS',l:'Power'},{v:'160+ km/h',l:'Top Speed'}],
+    pledge:'Dominar 400 is not built for riders who settle. The GT tourer for those who decided ordinary is no longer acceptable.',
+    bestFor:['comfort','ambition'],
+    whyLines:{
+      comfort:'The Dominar exists for people who outgrew comfortable mediocrity — it demands more from you.',
+      fear:'40 PS of confidence — the Dominar makes every road feel like your territory.',
+      procras:'A GT tourer worth planning a trip for. The bike that turns "someday" into departure day.',
+      distract:'Long highway rides require total presence — the Dominar rewards those who show up fully.',
+      anger:'The Dominar\'s refined power delivery teaches patience — and then rewards it spectacularly.',
+      negative:'The kind of machine that makes you optimistic about Monday morning commutes.',
+    }
+  },
+  {
+    id:'chetak', ico:'🕊️', name:'Bajaj Chetak Electric',
+    tagline:'Quiet power. Zero noise. Pure composure.', price:'₹1.23 Lakh onwards',
+    specs:[{v:'Electric',l:'Motor'},{v:'108 km',l:'Range'},{v:'Zero',l:'Emissions'}],
+    pledge:'Chetak moves without noise, without fury — pure quiet power forward. The most composed vehicle on any road.',
+    bestFor:['anger','negative'],
+    whyLines:{
+      anger:'No engine noise, no aggression — Chetak moves in pure silence. Anger has no fuel here.',
+      negative:'Zero emissions, zero complaints — the most optimistic vehicle Bajaj has ever built.',
+      distract:'The hushed ride strips away all noise and puts you in a meditative state.',
+      fear:'Silently powerful — the Chetak proves you don\'t need to be loud to be formidable.',
+      procras:'Plug in, charge up, leave — the Chetak removes every possible reason to wait.',
+      comfort:'You\'ll never settle for the auto again once you\'ve ridden the Chetak.',
+    }
+  },
+  {
+    id:'pulsar150', ico:'🚀', name:'Bajaj Pulsar 150',
+    tagline:'India\'s most-ridden reason to start today', price:'₹1.06 Lakh onwards',
+    specs:[{v:'149cc',l:'Engine'},{v:'DTS-i',l:'Tech'},{v:'Since 2001',l:'Legacy'}],
+    pledge:'Pulsar 150 has been on India\'s roads since 2001 — it was never the one waiting to start. Today, neither are you.',
+    bestFor:['procras','action'],
+    whyLines:{
+      procras:'The Pulsar 150 has shipped millions of people to their destinations — it never waited for perfect conditions.',
+      fear:'Proven, trusted, 20+ years on Indian roads — fear has no grip on this legacy.',
+      comfort:'The bike that upgraded an entire generation from "enough" to "excellent".',
+      distract:'Simple, reliable, focused — the Pulsar 150 doesn\'t try to do everything, just everything right.',
+      anger:'Smooth DTS-i engine with zero temperament — it runs cool even when the traffic doesn\'t.',
+      negative:'Two decades of positive reviews. The Pulsar 150 has earned its optimism.',
+    }
+  },
+  {
+    id:'avenger', ico:'🎯', name:'Bajaj Avenger Street 160',
+    tagline:'Strip it back. Find your direction. Ride.', price:'₹1.20 Lakh onwards',
+    specs:[{v:'160cc',l:'Engine'},{v:'Cruiser',l:'Style'},{v:'Relaxed',l:'Geometry'}],
+    pledge:'Avenger strips away everything unnecessary — no excess, just rider, road, and direction. The ride you always meant to take.',
+    bestFor:['distract','focus'],
+    whyLines:{
+      distract:'The Avenger\'s cruiser posture removes all urgency — just you, the road, and nothing else.',
+      anger:'The low, relaxed riding position is physiologically calming. Hard to stay angry at 40 km/h cruising.',
+      comfort:'Comfortable enough to lull you — until you realise how far you\'ve ridden.',
+      procras:'The Avenger is for long rides you\'ve been putting off. No more putting off.',
+      fear:'A low seat, relaxed geometry, and an approachable power curve — the Avenger meets you where you are.',
+      negative:'Cruising through a city at golden hour on an Avenger is a clinically proven mood elevator.',
+    }
+  },
+  {
+    id:'platina', ico:'☀️', name:'Bajaj Platina 110',
+    tagline:'Steady, optimistic, unstoppably forward', price:'₹63,000 onwards',
+    specs:[{v:'115cc',l:'Engine'},{v:'70+ km/l',l:'Mileage'},{v:'CBS',l:'Safety'}],
+    pledge:'Platina has carried millions of Indians through tough roads with a consistent smile. Like your conquered negativity — it never surrenders.',
+    bestFor:['negative','positive'],
+    whyLines:{
+      negative:'Platina\'s optimism is engineered — 70+ km/l, CBS safety, and a ComforTec suspension that absorbs every bad road.',
+      procras:'The most fuel-efficient reason to stop hesitating and just go.',
+      fear:'Simple, safe, CBS-equipped — the Platina removes every rational reason not to ride.',
+      distract:'Stripped of excess, focused on the fundamentals — the Platina knows exactly what it is.',
+      comfort:'Redefines comfort — this is what "good enough" looks like when it\'s actually good.',
+      anger:'The Platina\'s gentle 115cc power delivery is meditative. You\'ll arrive calmer than you left.',
+    }
+  },
+];
+
+// Scoring: each evil selected contributes to a bike affinity score
+const AFFINITY = {
+  fear:     {ns200:3, dominar:2, pulsar150:1, avenger:1, chetak:1, platina:1},
+  comfort:  {dominar:3, ns200:2, pulsar150:2, chetak:1, avenger:1, platina:1},
+  anger:    {chetak:3, avenger:2, platina:2, ns200:1, dominar:1, pulsar150:1},
+  procras:  {pulsar150:3, ns200:2, dominar:2, chetak:1, avenger:1, platina:1},
+  distract: {avenger:3, chetak:2, platina:2, dominar:1, pulsar150:1, ns200:1},
+  negative: {platina:3, chetak:3, avenger:2, dominar:1, pulsar150:1, ns200:1},
+};
+
+let chosen = new Set();
+
+// Build grid
+const grid = document.getElementById('evilGrid');
+EVILS.forEach(e => {
+  const card = document.createElement('div'); card.className = 'evil-card'; card.id = 'ec_'+e.id;
+  card.innerHTML = `<span class="ec-ico">${e.ico}</span><div class="ec-name">${e.name}</div><div class="ec-sub">${e.sub}</div>`;
+  card.onclick = () => toggleEvil(e.id);
+  grid.appendChild(card);
+});
+
+function toggleEvil(id) {
+  const card = document.getElementById('ec_'+id);
+  if(chosen.has(id)) {
+    chosen.delete(id);
+    card.classList.remove('sel');
+  } else {
+    chosen.add(id);
+    card.classList.add('sel');
+  }
+  updatePills();
+  document.getElementById('goBtn').classList.toggle('ready', chosen.size > 0);
+}
+
+function updatePills() {
+  const pils = document.getElementById('selPills');
+  const note = document.getElementById('selNote');
+  pils.innerHTML = '';
+  chosen.forEach(id => {
+    const e = EVILS.find(x => x.id === id);
+    const pill = document.createElement('div'); pill.className = 'sc-pill';
+    pill.innerHTML = `<span>${e.ico}</span><span>${e.name}</span><span class="sc-pill-x" onclick="toggleEvil('${id}')">✕</span>`;
+    pils.appendChild(pill);
+  });
+  if(chosen.size === 0) note.textContent = 'Select at least one evil to continue';
+  else if(chosen.size === 1) note.textContent = 'Good — or add more evils to burn together';
+  else if(chosen.size === 6) note.textContent = '🔥 The ultimate warrior — burning all 6!';
+  else note.textContent = `🔥 ${chosen.size} evils selected — burn them all`;
+}
+
+function getBestBike() {
+  const scores = {};
+  BIKES.forEach(b => scores[b.id] = 0);
+  chosen.forEach(evil => {
+    const aff = AFFINITY[evil];
+    if(aff) Object.entries(aff).forEach(([bikeId, score]) => { scores[bikeId] = (scores[bikeId]||0) + score; });
+  });
+  const bestId = Object.entries(scores).sort((a,b) => b[1]-a[1])[0][0];
+  return BIKES.find(b => b.id === bestId);
+}
+
+function toPhase2() {
+  if(chosen.size === 0) return;
+  document.getElementById('phase1').style.display = 'none';
+  // Show evils list in burn phase
+  const list = document.getElementById('cbEvilsList');
+  list.innerHTML = '';
+  chosen.forEach(id => {
+    const e = EVILS.find(x => x.id === id);
+    const tag = document.createElement('div'); tag.className = 'cb-evil-tag';
+    tag.innerHTML = `<span class="cbet-ico">${e.ico}</span><span class="cbet-name">${e.name}</span>`;
+    list.appendChild(tag);
+  });
+  // Arrows row — one per evil
+  const arrowsRow = document.getElementById('arrowsRow');
+  arrowsRow.innerHTML = '';
+  chosen.forEach(id => {
+    const e = EVILS.find(x => x.id === id);
+    const tag = document.createElement('div'); tag.className = 'arrow-tag';
+    tag.textContent = '🏹 ' + e.ico;
+    arrowsRow.appendChild(tag);
+  });
+  document.getElementById('phase2').classList.add('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toPhase1() {
+  document.getElementById('phase2').classList.remove('show');
+  document.getElementById('phase2').style.display = '';
+  document.getElementById('phase1').style.display = 'block';
+}
+
+function fireArrow() {
+  const fig = document.getElementById('ravanFig');
+  fig.classList.add('burning');
+  setTimeout(() => {
+    document.getElementById('phase2').classList.remove('show');
+    showVictory();
+  }, 1000);
+}
+
+function showVictory() {
+  const bike = getBestBike();
+  const chosenList = [...chosen].map(id => EVILS.find(e => e.id===id));
+
+  // Banner
+  document.getElementById('vbIco').textContent = bike.ico;
+  if(chosen.size === 1) {
+    const e = chosenList[0];
+    document.getElementById('vbTitle').innerHTML = `You conquered <span>${e.name}</span>`;
+    document.getElementById('vbSub').textContent = 'The arrow hit its mark. ' + e.name + ' burns tonight. Now ride into the victory you have earned.';
+  } else {
+    document.getElementById('vbTitle').innerHTML = `You conquered <span>${chosen.size} evils</span> tonight`;
+    document.getElementById('vbSub').textContent = 'Every arrow hit its mark. All ' + chosen.size + ' evils burn tonight. The warrior who fights on multiple fronts — and wins — deserves a machine as versatile as they are.';
+  }
+
+  // Conquered tags
+  const conqueredRow = document.getElementById('conqueredRow');
+  conqueredRow.innerHTML = chosenList.map(e =>
+    `<div class="conquered-tag"><span class="ct-strike">${e.ico} ${e.name}</span>🔥</div>`
+  ).join('');
+
+  // Bike
+  document.getElementById('bkIco').textContent = bike.ico;
+  document.getElementById('bkName').textContent = bike.name;
+  document.getElementById('bkTagline').textContent = bike.tagline;
+  document.getElementById('bkPrice').textContent = bike.price;
+  document.getElementById('bkSpecs').innerHTML = bike.specs.map(s =>
+    `<div class="spec"><div class="spec-val">${s.v}</div><div class="spec-lbl">${s.l}</div></div>`
+  ).join('');
+
+  // Why this bike — multi-evil reasons
+  if(chosen.size > 1) {
+    const whyDiv = document.getElementById('bkWhy');
+    whyDiv.style.display = 'block';
+    document.getElementById('bkWhyLines').innerHTML = chosenList.map(e => {
+      const reason = bike.whyLines[e.id] || 'A machine built for warriors who fight on every front.';
+      return `<div class="why-row"><span class="why-ico">${e.ico}</span><span><strong style="color:var(--ember)">${e.name}:</strong> ${reason}</span></div>`;
+    }).join('');
+  }
+
+  document.getElementById('bkPledge').innerHTML = `<strong>Your Dussehra Pledge:</strong> ${bike.pledge}`;
+  document.getElementById('phase3').classList.add('show');
+  setTimeout(() => document.getElementById('coup').classList.add('show'), 600);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function restart() {
+  chosen.clear();
+  ['phase3','coup'].forEach(id => document.getElementById(id).classList.remove('show'));
+  document.querySelectorAll('.evil-card').forEach(x => x.classList.remove('sel'));
+  document.getElementById('goBtn').classList.remove('ready');
+  document.getElementById('bkWhy').style.display = 'none';
+  const fig = document.getElementById('ravanFig'); fig.classList.remove('burning'); fig.textContent = '🪆';
+  document.getElementById('phase2').classList.remove('show');
+  document.getElementById('phase1').style.display = 'block';
+  updatePills();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function cc(el,code){navigator.clipboard.writeText(code).catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+function testRide(){const b=getBestBike();alert('🏍️ Booking test ride for '+b.name+'!\n\n'+b.price+'\n🏷️ Apply VIJAY5K for ₹5,000 off!\n\nVijayadashami Mubarak! 🏹');}
+function shareVic(){
+  const b=getBestBike();
+  const names=[...chosen].map(id=>EVILS.find(e=>e.id===id).name).join(', ');
+  alert('🔥 "This Dussehra I conquered:\n'+names+'\n\nMy victory ride: '+b.name+' 🏍️\n\nUse VIJAY5K for ₹5,000 off!\n#Dussehra #BajajAuto #VIJAY5K"');
+}
+</script>
+</body>
+</html>

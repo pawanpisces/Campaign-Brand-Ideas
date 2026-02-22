@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ganesh Chaturthi — Adani</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#fffdf5;font-family:'Inter',sans-serif;color:#1a0a00}
+header{background:#003f7a;padding:14px 40px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:22px;font-weight:900;color:#fff;letter-spacing:-0.5px}
+.logo span{color:rgba(255,255,255,0.5);font-size:13px;font-weight:400}
+.hpill{background:rgba(255,200,50,0.2);border:1px solid rgba(255,200,50,0.5);color:#ffc832;font-size:12px;font-weight:700;padding:6px 16px;border-radius:999px}
+.hero{background:linear-gradient(150deg,#001a3a,#003f7a,#001a3a);padding:48px 24px 40px;text-align:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;font-size:180px;opacity:0.05;top:50%;left:50%;transform:translate(-50%,-50%)}
+.hero-tag{color:#ffc832;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-size:clamp(28px,5vw,56px);font-weight:900;color:#fff;line-height:1.1;margin-bottom:12px}
+.hero h1 span{color:#ffc832}
+.hero p{color:rgba(255,255,255,0.48);font-size:14px;max-width:460px;margin:0 auto;line-height:1.7}
+.flow{max-width:620px;margin:0 auto;padding:24px 20px 80px;display:flex;flex-direction:column;gap:14px}
+.ocard{background:#fff;border-radius:18px;padding:20px 22px;box-shadow:0 4px 18px rgba(0,0,0,0.07)}
+.ocard-title{font-size:15px;font-weight:700;margin-bottom:14px}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt-btn{padding:13px 10px;border-radius:12px;border:1.5px solid #ffe0a0;background:#fffdf5;cursor:pointer;text-align:center;font-family:'Inter';font-size:12px;font-weight:600;color:#1a0a00;transition:all 0.18s}
+.opt-btn:hover{border-color:#003f7a}
+.opt-btn.active{background:#003f7a;border-color:#003f7a;color:#ffc832}
+.opt-ico{font-size:24px;display:block;margin-bottom:4px}
+
+/* Eco pledge */
+.pledge-card{background:#fff;border-radius:18px;padding:20px 22px;box-shadow:0 4px 18px rgba(0,0,0,0.07)}
+.pledge-title{font-size:15px;font-weight:700;margin-bottom:4px}
+.pledge-sub{font-size:12px;color:#5a7a5a;margin-bottom:14px}
+.pledge-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pledge-chip{padding:14px 10px;border-radius:12px;border:1.5px solid #d0e8c0;background:#f5fdf0;cursor:pointer;text-align:center;transition:all 0.2s;position:relative}
+.pledge-chip:hover{border-color:#1a7a00;transform:translateY(-2px)}
+.pledge-chip.on{background:#1a7a00;border-color:#1a7a00}
+.pledge-chip.on .pc-lbl{color:#fff}
+.pledge-chip.on .pc-sub{color:rgba(255,255,255,0.7)}
+.pledge-chip.on::after{content:'✓';position:absolute;top:6px;right:8px;font-size:11px;font-weight:800;color:#a0ff70}
+.pc-ico{font-size:26px;display:block;margin-bottom:5px}
+.pc-lbl{font-size:12px;font-weight:700;color:#0a1a00}
+.pc-sub{font-size:10px;color:#5a7a5a;margin-top:2px}
+.pledge-note{font-size:12px;color:#5a7a5a;margin-top:10px;text-align:center}
+
+/* Adani story reveals */
+.adani-card{background:#fff;border-radius:18px;padding:20px 22px;box-shadow:0 4px 18px rgba(0,0,0,0.07)}
+.ac-title{font-size:15px;font-weight:700;margin-bottom:4px}
+.ac-sub{font-size:12px;color:#5a6a9a;margin-bottom:14px}
+.project-list{display:flex;flex-direction:column;gap:10px}
+.proj-item{display:flex;gap:14px;padding:14px;border-radius:12px;border:1.5px solid #dce8ff;background:#f5f8ff;cursor:pointer;transition:all 0.2s}
+.proj-item:hover{border-color:#003f7a}
+.proj-item.open{border-color:#003f7a;background:#fff}
+.pi-ico{font-size:30px;flex-shrink:0}
+.pi-content{flex:1}
+.pi-title{font-size:13px;font-weight:700}
+.pi-loc{font-size:11px;color:#5a6a9a;margin-top:2px}
+.pi-detail{font-size:12px;color:#003f7a;margin-top:6px;line-height:1.55;display:none;font-weight:500}
+.proj-item.open .pi-detail{display:block}
+.pi-cta{font-size:10px;color:#aaa;font-style:italic;flex-shrink:0;align-self:center}
+.proj-item.open .pi-cta{display:none}
+
+/* Result */
+.result-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 36px rgba(0,0,0,0.1)}
+.r-banner{background:linear-gradient(135deg,#001a3a,#003f7a);padding:24px;position:relative;overflow:hidden}
+.rb-bg{position:absolute;font-size:100px;opacity:0.07;right:-10px;bottom:-20px}
+.rb-title{font-size:20px;font-weight:900;color:#ffc832;position:relative;z-index:2}
+.rb-sub{font-size:13px;color:rgba(255,255,255,0.48);margin-top:4px;position:relative;z-index:2}
+.r-body{padding:16px 22px 0}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.plan-item{background:#fffdf5;border-radius:12px;padding:12px 14px;border:1.5px solid #ffe0a0}
+.plan-lbl{font-size:10px;color:#8a6a3a;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;margin-bottom:4px}
+.plan-val{font-size:14px;font-weight:700}
+.pledge-result{margin-bottom:12px;background:linear-gradient(135deg,#f0fde8,#e8f8e0);border:1px solid #b0d890;border-radius:12px;padding:14px 16px}
+.pr-title{font-size:11px;font-weight:700;color:#1a7a00;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.pr-items{display:flex;flex-wrap:wrap;gap:6px}
+.pr-tag{background:#1a7a00;color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700}
+.sum-box{margin:0 22px 12px;padding:14px 16px;background:linear-gradient(135deg,#fff8e8,#fff0d0);border:1px solid #ffc832;border-radius:14px}
+.sum-hd{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#003f7a;margin-bottom:10px}
+.sum-row{display:flex;justify-content:space-between;align-items:center}
+.sum-val{font-size:22px;font-weight:900;color:#003f7a}
+.sum-sub{font-size:12px;color:#8a6a3a}
+.act-row{display:flex;gap:10px;padding:0 22px 20px}
+.act-btn{flex:1;padding:14px;border-radius:12px;border:none;cursor:pointer;font-family:'Inter';font-size:14px;font-weight:700;transition:all 0.18s}
+.act-p{background:#003f7a;color:#ffc832}
+.act-p:hover{background:#001a3a}
+.act-s{background:#fffdf5;color:#1a0a00;border:1.5px solid #ffe0a0}
+.coup{background:linear-gradient(135deg,#001a3a,#003f7a);border:1px solid #ffc832;border-radius:18px;padding:26px;text-align:center;display:none}
+.coup.show{display:block;animation:pop 0.45s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes pop{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
+.coup-ico{font-size:38px;margin-bottom:10px}
+.coup-title{font-size:22px;font-weight:800;color:#ffc832;margin-bottom:6px}
+.coup-sub{font-size:13px;color:rgba(255,255,255,0.48);margin-bottom:16px;line-height:1.5}
+.coup-code{background:rgba(255,255,255,0.08);border:1.5px dashed #ffc832;border-radius:10px;padding:12px;font-family:monospace;font-size:22px;color:#ffc832;letter-spacing:5px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px}
+.coup-note{font-size:11px;color:rgba(255,255,255,0.28)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Adani <span>Group</span></div>
+  <div class="hpill">🐘 Ganesh Chaturthi · 14 Sept</div>
+</header>
+<div class="hero">
+  <div class="hero-bg">🐘</div>
+  <div class="hero-tag">Ganesh Chaturthi · 14 September 2025</div>
+  <h1>Before Every<br><span>Great Beginning</span></h1>
+  <p>Every Adani project begins with Ganesh's blessing. The remover of obstacles builds nations — so does Adani. Plan your Ganpati puja and discover India's biggest new beginnings.</p>
+</div>
+<div class="flow">
+  <div class="ocard">
+    <div class="ocard-title">How many days is your Ganpati this year?</div>
+    <div class="opt-grid" id="daysGrid"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">What type of celebration?</div>
+    <div class="opt-grid" id="typeGrid"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">How many visitors expected?</div>
+    <div class="opt-grid" id="visitGrid"></div>
+  </div>
+
+  <!-- Eco pledge -->
+  <div class="pledge-card">
+    <div class="pledge-title">🌱 Your Eco-Ganpati Pledge</div>
+    <div class="pledge-sub">Ganesh loves the earth. Choose your green commitments this year</div>
+    <div class="pledge-grid" id="pledgeGrid"></div>
+    <div class="pledge-note" id="pledgeNote">Pick your eco commitments — every pledge counts</div>
+  </div>
+
+  <!-- Adani projects — obstacle removed -->
+  <div class="adani-card">
+    <div class="ac-title">🏗️ Adani: Removing India's Biggest Obstacles</div>
+    <div class="ac-sub">Tap each project to see how Adani is building the India of tomorrow</div>
+    <div class="project-list" id="projectList"></div>
+  </div>
+
+  <!-- RESULT PLAN -->
+  <div class="result-card">
+    <div class="r-banner">
+      <div class="rb-bg">🐘</div>
+      <div class="rb-title" id="rTitle">Your Ganpati Celebration Plan</div>
+      <div class="rb-sub" id="rSub">Ganesh bless every moment of your festival</div>
+    </div>
+    <div class="r-body">
+      <div class="plan-grid" id="planGrid"></div>
+      <div class="pledge-result" id="pledgeResult">
+        <div class="pr-title">🌱 Your Eco Pledges</div>
+        <div class="pr-items" id="prItems"><span style="font-size:13px;color:#5a7a5a">Choose pledges above to see them here</span></div>
+      </div>
+    </div>
+    <div class="sum-box">
+      <div class="sum-hd">🐘 Ganpati Bappa Morya!</div>
+      <div class="sum-row">
+        <div><div class="sum-sub">Your celebration</div><div class="sum-val" id="sumVal">Planning...</div></div>
+        <div style="text-align:right"><div class="sum-sub">Eco pledges made</div><div class="sum-val" id="sumPledges">0</div></div>
+      </div>
+    </div>
+    <div class="act-row">
+      <button class="act-btn act-p" onclick="sharePlan()">🐘 Share My Plan</button>
+      <button class="act-btn act-s" onclick="exploreAdani()">🏗️ Adani Projects</button>
+    </div>
+  </div>
+
+  <div class="coup" id="coup">
+    <div class="coup-ico">🐘</div>
+    <div class="coup-title">Ganpati Bappa Morya!</div>
+    <div class="coup-sub">Adani Green Energy celebrates India's new beginnings.<br>Share this pledge code and plant a tree in Ganesh's name.</div>
+    <div class="coup-code" onclick="cc(this,'BAPPA14')">BAPPA14</div>
+    <div class="coup-note">Valid 14–23 Sept 2025 · Each share = 1 tree planted · Tap to copy</div>
+  </div>
+</div>
+<script>
+const DAYS=[{id:'1',ico:'1️⃣',l:'1.5 days (Dertiya)'},{id:'5',ico:'5️⃣',l:'5 days'},{id:'7',ico:'7️⃣',l:'7 days'},{id:'10',ico:'🔟',l:'10 days (Anant)}'}];
+const TYPES=[{id:'home',ico:'🏠',l:'Home celebration'},{id:'society',ico:'🏘️',l:'Society Ganpati'},{id:'mandal',ico:'🎺',l:'Mandal (large public)'},{id:'office',ico:'💼',l:'Office Ganpati'}];
+const VISITS=[{id:'family',ico:'👨‍👩‍👧',l:'Family only (under 20)'},{id:'friends',ico:'👥',l:'50–100 visitors'},{id:'locality',ico:'🏘️',l:'100–500 visitors'},{id:'thousands',ico:'🌆',l:'1000+ (Mandal)'}];
+const PLEDGES=[
+  {id:'clay',ico:'🏺',lbl:'Eco-friendly Ganesh',sub:'Clay or natural idol'},
+  {id:'flowers',ico:'🌸',lbl:'Natural decoration',sub:'Flowers not plastic'},
+  {id:'water',ico:'💧',lbl:'Home immersion',sub:'Bucket instead of lake'},
+  {id:'lights',ico:'💡',lbl:'LED lighting only',sub:'Reduce power use'},
+  {id:'prasad',ico:'🍊',lbl:'Zero-waste prasad',sub:'No plastic packaging'},
+  {id:'solar',ico:'☀️',lbl:'Solar-powered stage',sub:'Support clean energy'},
+];
+const PROJECTS=[
+  {ico:'⚡',title:'Adani Green Energy — 20GW Solar',loc:'Rajasthan & Gujarat',detail:'Adani Green Energy is building the world\'s largest solar power plant — 20 gigawatts in the Rajasthan desert. This single project will power 16 million homes with clean energy.'},
+  {ico:'✈️',title:'Adani Airports — 7 Cities Transformed',loc:'Mumbai, Ahmedabad, Lucknow & more',detail:'Adani manages 7 major Indian airports, connecting 200+ million passengers annually. The modernisation of Mumbai\'s CSIA is one of the biggest airport transformations in Asia.'},
+  {ico:'🚢',title:'Mundra Port — India\'s Largest Port',loc:'Gujarat',detail:'Adani Ports operates Mundra — India\'s largest commercial port — handling over 100 million tonnes of cargo annually, powering India\'s trade with the world.'},
+  {ico:'🔋',title:'Green Hydrogen Mission',loc:'Pan-India',detail:'Adani New Industries is investing ₹2 lakh crore in green hydrogen — positioning India to become the world\'s largest green hydrogen exporter by 2030.'},
+  {ico:'🌾',title:'Adani Agri — Cold Chain Revolution',loc:'Pan-India Rural',detail:'Adani Agri Logistics is building India\'s largest cold-chain infrastructure network — reducing post-harvest food waste and connecting farmers directly to national markets.'},
+];
+let selDays=DAYS[3],selType=TYPES[0],selVisit=VISITS[0],selPledges=new Set(),interacted=0,couponShown=false;
+function buildGrid(id,arr,onSel,ai=0){const g=document.getElementById(id);arr.forEach((x,i)=>{const b=document.createElement('div');b.className='opt-btn'+(i===ai?' active':'');b.innerHTML=`<span class="opt-ico">${x.ico}</span>${x.l}`;b.onclick=()=>{document.querySelectorAll('#'+id+' .opt-btn').forEach(e=>e.classList.remove('active'));b.classList.add('active');onSel(x);updateResult();track();};g.appendChild(b);});}
+buildGrid('daysGrid',DAYS,x=>selDays=x,3);
+buildGrid('typeGrid',TYPES,x=>selType=x);
+buildGrid('visitGrid',VISITS,x=>selVisit=x);
+const pg=document.getElementById('pledgeGrid');
+PLEDGES.forEach(p=>{
+  const el=document.createElement('div');el.className='pledge-chip';
+  el.innerHTML=`<span class="pc-ico">${p.ico}</span><div class="pc-lbl">${p.lbl}</div><div class="pc-sub">${p.sub}</div>`;
+  el.onclick=()=>{
+    if(selPledges.has(p.id)){selPledges.delete(p.id);el.classList.remove('on');}
+    else{selPledges.add(p.id);el.classList.add('on');}
+    document.getElementById('pledgeNote').textContent=selPledges.size===0?'Pick your eco commitments — every pledge counts':selPledges.size+' pledge'+(selPledges.size!==1?'s':'')+' made 🌱';
+    updateResult();track();
+  };pg.appendChild(el);
+});
+const pl=document.getElementById('projectList');
+PROJECTS.forEach(p=>{
+  const el=document.createElement('div');el.className='proj-item';
+  el.innerHTML=`<div class="pi-ico">${p.ico}</div><div class="pi-content"><div class="pi-title">${p.title}</div><div class="pi-loc">📍 ${p.loc}</div><div class="pi-detail">${p.detail}</div></div><div class="pi-cta">Tap to explore</div>`;
+  el.onclick=()=>{el.classList.toggle('open');track();};pl.appendChild(el);
+});
+function updateResult(){
+  document.getElementById('rTitle').textContent=selType.l+' · '+selDays.l+' Day'+(selDays.id==='1'?'':'s');
+  document.getElementById('rSub').textContent='Expecting '+selVisit.l+' · '+selPledges.size+' eco pledges made';
+  document.getElementById('planGrid').innerHTML=[
+    {l:'Duration',v:selDays.l},{l:'Type',v:selType.l},{l:'Visitors',v:selVisit.l},{l:'Eco Pledges',v:selPledges.size+' made 🌱'}
+  ].map(x=>`<div class="plan-item"><div class="plan-lbl">${x.l}</div><div class="plan-val">${x.v}</div></div>`).join('');
+  const pledgedArr=PLEDGES.filter(p=>selPledges.has(p.id));
+  document.getElementById('prItems').innerHTML=pledgedArr.length?pledgedArr.map(p=>`<span class="pr-tag">${p.ico} ${p.lbl}</span>`).join(''):'<span style="font-size:13px;color:#5a7a5a">Choose pledges above</span>';
+  document.getElementById('sumVal').textContent=selDays.l+' '+selType.l.toLowerCase();
+  document.getElementById('sumPledges').textContent=selPledges.size;
+}
+function track(){interacted++;if(interacted>=5&&!couponShown&&selPledges.size>0){couponShown=true;document.getElementById('coup').classList.add('show');}}
+function cc(el,code){navigator.clipboard.writeText(code).catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+function sharePlan(){alert('🐘 Ganpati Bappa Morya!\n\nMy Ganesh Chaturthi plan:\n'+selDays.l+' days · '+selType.l+'\nEco pledges: '+selPledges.size+'\n\nAdani — removing India\'s obstacles, one project at a time.\n🏗️ Use BAPPA14 to plant a tree! #GaneshChaturthi\n\nSharing to WhatsApp...');}
+function exploreAdani(){alert('🏗️ Exploring Adani Group projects...\n\nBuilding India\'s future — ports, airports, solar, hydrogen.\n\nVisiting adani.com...');}
+updateResult();
+</script>
+</body>
+</html>

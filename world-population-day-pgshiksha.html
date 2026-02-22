@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Population Day — P&G Shiksha</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#f0f4ff;font-family:'Inter',sans-serif;color:#0a1a3a}
+header{background:#0057a8;padding:14px 40px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px}
+.pg{background:#fff;color:#0057a8;font-weight:900;font-size:15px;padding:4px 10px;border-radius:6px}
+.logo-txt{font-size:18px;font-weight:800;color:#fff}
+.hpill{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;font-size:12px;font-weight:700;padding:6px 16px;border-radius:999px}
+.hero{background:linear-gradient(150deg,#003070,#0057a8,#003070);padding:48px 24px 40px;text-align:center;position:relative;overflow:hidden}
+.hero-globe{position:absolute;font-size:200px;opacity:0.04;top:50%;left:50%;transform:translate(-50%,-50%)}
+.hero-tag{color:#a8c8ff;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-family:'Sora';font-size:clamp(28px,5vw,52px);color:#fff;line-height:1.1;margin-bottom:12px;font-weight:800}
+.hero h1 span{color:#ffcc02}
+.hero p{color:rgba(255,255,255,0.55);font-size:14px;max-width:460px;margin:0 auto;line-height:1.7}
+
+/* Progress */
+.prog-wrap{max-width:600px;margin:0 auto;padding:20px 20px 0}
+.prog-top{display:flex;justify-content:space-between;margin-bottom:8px}
+.prog-lbl{font-size:13px;font-weight:700;color:#0057a8}
+.prog-score{font-size:13px;font-weight:700;color:#f57c00}
+.prog-bar{background:#d0dcf0;border-radius:999px;height:8px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#0057a8,#f57c00);border-radius:999px;transition:width 0.5s ease;width:20%}
+
+.flow{max-width:600px;margin:0 auto;padding:16px 20px 80px;display:flex;flex-direction:column;gap:14px}
+
+/* Kit badges */
+.kits-card{background:#fff;border-radius:18px;padding:20px 24px;box-shadow:0 4px 18px rgba(0,0,0,0.08)}
+.kits-title{font-size:14px;font-weight:700;margin-bottom:12px}
+.kits-row{display:flex;gap:8px;flex-wrap:wrap}
+.kit{background:#e8f0ff;border:1.5px solid #b0c8f0;border-radius:10px;padding:8px 12px;text-align:center;min-width:80px;transition:all 0.4s}
+.kit.earned{background:#1a7a2a;border-color:#1a7a2a}
+.kit-ico{font-size:22px;display:block;margin-bottom:3px}
+.kit-lbl{font-size:10px;font-weight:700;color:#5a6a8a}
+.kit.earned .kit-lbl{color:#fff}
+
+/* Quiz card */
+.quiz-card{background:#fff;border-radius:20px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,0.1);display:none}
+.quiz-card.active{display:block;animation:fadeUp 0.3s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.q-num{font-size:11px;font-weight:700;color:#0057a8;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.q-ico{font-size:44px;display:block;margin-bottom:12px}
+.q-text{font-size:16px;font-weight:700;line-height:1.5;margin-bottom:18px}
+.q-opts{display:flex;flex-direction:column;gap:10px}
+.q-opt{padding:14px 16px;border-radius:12px;border:1.5px solid #d0dcf0;background:#f0f4ff;cursor:pointer;font-size:14px;font-weight:600;transition:all 0.2s;text-align:left}
+.q-opt:hover:not(.reveal){border-color:#0057a8;background:#e8f0ff}
+.q-opt.correct{background:#e8f8e8;border-color:#1a7a2a;color:#1a7a2a}
+.q-opt.wrong{background:#fce8e8;border-color:#cc0000;color:#cc0000}
+.q-opt.reveal{pointer-events:none}
+.q-fb{margin-top:14px;padding:14px;border-radius:12px;font-size:13px;line-height:1.6;display:none}
+.q-fb.show{display:block}
+.q-fb.ok{background:#e8f8e8;border:1px solid #b0d8b0;color:#1a5a1a}
+.q-fb.no{background:#fff8e8;border:1px solid #f0d080;color:#7a4a00}
+.q-next{margin-top:14px;width:100%;padding:13px;border-radius:12px;border:none;background:#0057a8;color:#fff;font-family:'Inter';font-size:14px;font-weight:700;cursor:pointer;display:none;transition:all 0.2s}
+.q-next.show{display:block}
+.q-next:hover{background:#003f7a}
+
+/* Result */
+.result-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 36px rgba(0,0,0,0.12);display:none}
+.result-card.show{display:block;animation:fadeUp 0.4s ease}
+.r-stage{padding:32px 24px;text-align:center;background:linear-gradient(150deg,#003070,#0057a8)}
+.r-score{font-family:'Sora';font-size:70px;font-weight:800;color:#ffcc02;line-height:1}
+.r-lbl{font-size:15px;color:rgba(255,255,255,0.55);margin-top:4px}
+.r-title{font-family:'Sora';font-size:22px;font-weight:800;color:#fff;margin-top:12px}
+.r-sub{font-size:13px;color:rgba(255,255,255,0.5);margin-top:4px}
+.r-body{padding:20px 24px}
+.impact-box{background:linear-gradient(135deg,#e8f0ff,#f0f8ff);border:1px solid #b0c8f0;border-radius:14px;padding:18px;margin-bottom:16px}
+.imp-title{font-size:11px;font-weight:700;color:#0057a8;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+.imp-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.imp-ico{font-size:28px;flex-shrink:0}
+.imp-main{font-size:14px;font-weight:700}
+.imp-sub{font-size:12px;color:#5a6a8a}
+.act-row{display:flex;gap:10px;padding:0 24px 22px}
+.act-btn{flex:1;padding:14px;border-radius:12px;border:none;cursor:pointer;font-family:'Inter';font-size:14px;font-weight:700;transition:all 0.18s}
+.act-p{background:#0057a8;color:#fff}
+.act-p:hover{background:#003f7a}
+.act-s{background:#f0f4ff;color:#0a1a3a;border:1.5px solid #d0dcf0}
+
+/* Coupon */
+.coup{background:linear-gradient(135deg,#003070,#0057a8);border:1px solid #ffcc02;border-radius:18px;padding:26px;text-align:center;display:none}
+.coup.show{display:block;animation:pop 0.45s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes pop{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
+.coup-ico{font-size:38px;margin-bottom:10px}
+.coup-title{font-family:'Sora';font-size:22px;color:#fff;margin-bottom:6px}
+.coup-sub{font-size:13px;color:rgba(255,255,255,0.55);margin-bottom:16px;line-height:1.5}
+.coup-code{background:rgba(255,255,255,0.1);border:1.5px dashed #ffcc02;border-radius:10px;padding:12px;font-family:monospace;font-size:22px;color:#ffcc02;letter-spacing:5px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px}
+.coup-note{font-size:11px;color:rgba(255,255,255,0.3)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><div class="pg">P&G</div><div class="logo-txt">Shiksha</div></div>
+  <div class="hpill">🌍 Population Day · 11 Jul</div>
+</header>
+<div class="hero">
+  <div class="hero-globe">🌏</div>
+  <div class="hero-tag">World Population Day · 11 July 2025</div>
+  <h1>Every Child Educated<br>is a <span>Future Saved</span></h1>
+  <p>India has 1.4 billion people — and millions of children still out of school. Answer 5 questions correctly and P&G Shiksha pledges a real school kit for each right answer.</p>
+</div>
+<div class="prog-wrap">
+  <div class="prog-top"><span class="prog-lbl" id="progLbl">Question 1 of 5</span><span class="prog-score" id="progScore">0 kits pledged 📚</span></div>
+  <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+</div>
+<div class="flow">
+  <div class="kits-card">
+    <div class="kits-title">📚 School Kits P&G Will Pledge (1 per correct answer)</div>
+    <div class="kits-row" id="kitsRow"></div>
+  </div>
+  <div id="quizWrap"></div>
+  <div class="result-card" id="resultCard">
+    <div class="r-stage">
+      <div class="r-score" id="rScore">0</div>
+      <div class="r-lbl">out of 5 correct</div>
+      <div class="r-title" id="rTitle">Well Done!</div>
+      <div class="r-sub" id="rSub">You've pledged school kits for underprivileged children</div>
+    </div>
+    <div class="r-body">
+      <div class="impact-box">
+        <div class="imp-title">Your Total Impact Today</div>
+        <div class="imp-row"><div class="imp-ico">📚</div><div><div class="imp-main" id="impKits">— school kits pledged</div><div class="imp-sub">Books, stationery, bag for underprivileged children</div></div></div>
+        <div class="imp-row"><div class="imp-ico">👦</div><div><div class="imp-main" id="impKids">— children supported</div><div class="imp-sub">Will receive education support this year via P&G Shiksha</div></div></div>
+        <div class="imp-row"><div class="imp-ico">🌍</div><div><div class="imp-main">P&G Shiksha: 2.5 crore+ children helped</div><div class="imp-sub">Across India since the programme began</div></div></div>
+      </div>
+    </div>
+    <div class="act-row">
+      <button class="act-btn act-p" onclick="donatePG()">💙 Donate to Shiksha</button>
+      <button class="act-btn act-s" onclick="shareImpact()">📤 Share My Impact</button>
+    </div>
+  </div>
+  <div class="coup" id="coup">
+    <div class="coup-ico">📚</div>
+    <div class="coup-title">Thank You, Champion!</div>
+    <div class="coup-sub">P&G is matching your pledges with real school kits.<br>Share this code — each share adds 1 more kit.</div>
+    <div class="coup-code" onclick="cc(this,'SHIKSHA11')">SHIKSHA11</div>
+    <div class="coup-note">Valid 11 Jul 2025 · Each share = 1 extra kit · Tap to copy</div>
+  </div>
+</div>
+<script>
+const QS=[
+  {ico:'🌏',q:'India\'s population crossed 1.4 billion in 2023. What % of India\'s population is under age 25?',opts:['20%','35%','47%','60%'],ans:2,ok:'Correct! 47% — nearly half of India is under 25. That\'s 660 million young people whose education shapes everything.',no:'It\'s 47%! Nearly half of India is under 25 — 660 million young people. Their education defines India\'s future.'},
+  {ico:'📚',q:'How many school-age children in India are currently out of school?',opts:['500,000','2 million','6 million','32 million'],ans:2,ok:'Correct! About 6 million children in India still lack access to school — mostly girls and children from marginalised communities.',no:'The answer is ~6 million. Approximately 6 million school-age children in India still don\'t have access to education.'},
+  {ico:'🌱',q:'Educating girls is proven to be the single most effective way to ensure sustainable population growth. True or False?',opts:['True — education empowers women','False — economic growth matters more','False — healthcare is more important','True — but only in urban India'],ans:0,ok:'Correct! Every extra year of girls\' schooling reduces birth rates by 5–10%. Education is the most powerful population policy.',no:'It\'s True! Every extra year of girls\' schooling reduces birth rates by 5–10%. Education is the most powerful population policy ever tested.'},
+  {ico:'💰',q:'P&G Shiksha has supported education for how many children across India?',opts:['5 lakh','50 lakh','2.5 crore','10 crore'],ans:2,ok:'Correct! P&G Shiksha has reached 2.5 crore (25 million) children across India through school construction and education support.',no:'The answer is 2.5 crore! P&G Shiksha has helped 25 million children across India access quality education.'},
+  {ico:'🔮',q:'By 2047 (India\'s centenary), how many Indians could enter the formal workforce — if today\'s children get quality education?',opts:['300 million','500 million','800 million','1.2 billion'],ans:2,ok:'Correct! 800 million — India\'s demographic dividend. But only if today\'s children receive quality education. That\'s why Shiksha matters.',no:'The answer is 800 million! India\'s demographic dividend could deliver 800 million in the formal workforce by 2047 — with education today.'},
+];
+let cur=0,score=0,done=[];
+const kr=document.getElementById('kitsRow');
+for(let i=0;i<5;i++){const b=document.createElement('div');b.className='kit';b.id='k'+i;b.innerHTML=`<span class="kit-ico">📚</span><span class="kit-lbl">Kit ${i+1}</span>`;kr.appendChild(b);}
+const qw=document.getElementById('quizWrap');
+QS.forEach((q,qi)=>{
+  const c=document.createElement('div');c.className='quiz-card'+(qi===0?' active':'');c.id='qc'+qi;
+  c.innerHTML=`<div class="q-num">Question ${qi+1} of 5</div><span class="q-ico">${q.ico}</span><div class="q-text">${q.q}</div><div class="q-opts" id="qo${qi}">${q.opts.map((o,oi)=>`<button class="q-opt" onclick="ans(${qi},${oi})">${o}</button>`).join('')}</div><div class="q-fb" id="qf${qi}"></div><button class="q-next" id="qn${qi}" onclick="nxt(${qi})">${qi<4?'Next Question →':'See My Impact 🎓'}</button>`;
+  qw.appendChild(c);
+});
+function ans(qi,ch){
+  if(done.includes(qi))return;done.push(qi);
+  const q=QS[qi];
+  document.querySelectorAll('#qo'+qi+' .q-opt').forEach((o,i)=>{o.classList.add('reveal');if(i===q.ans)o.classList.add('correct');else if(i===ch&&ch!==q.ans)o.classList.add('wrong');});
+  const fb=document.getElementById('qf'+qi);const good=ch===q.ans;
+  if(good){score++;document.getElementById('k'+(score-1)).classList.add('earned');}
+  fb.className='q-fb show '+(good?'ok':'no');
+  fb.textContent=(good?'✅ ':'❌ ')+(good?q.ok:q.no);
+  document.getElementById('qn'+qi).classList.add('show');
+  document.getElementById('progScore').textContent=score+' kit'+(score!==1?'s':'')+' pledged 📚';
+}
+function nxt(qi){
+  document.getElementById('qc'+qi).classList.remove('active');
+  if(qi<4){cur=qi+1;document.getElementById('qc'+cur).classList.add('active');document.getElementById('progLbl').textContent='Question '+(cur+1)+' of 5';document.getElementById('progFill').style.width=(((cur+1)/5)*100)+'%';}
+  else showResult();
+}
+function showResult(){
+  const titles=['Keep Learning!','Good Effort!','Well Done!','Great Knowledge!','Champion of Change!'];
+  document.getElementById('rScore').textContent=score+'/5';
+  document.getElementById('rTitle').textContent=titles[score];
+  document.getElementById('rSub').textContent='You\'ve pledged '+score+' school kit'+(score!==1?'s':'')+' for underprivileged children';
+  document.getElementById('impKits').textContent=score+' school kit'+(score!==1?'s':'')+' pledged';
+  document.getElementById('impKids').textContent=score+' child'+(score!==1?'ren':'')+' supported';
+  document.getElementById('resultCard').classList.add('show');
+  document.getElementById('coup').classList.add('show');
+}
+function cc(el,code){navigator.clipboard.writeText(code).catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+function donatePG(){alert('💙 Thank you!\nYour score: '+score+'/5 · Kits pledged: '+score+'\n\nVisiting P&G Shiksha donation page...\nEvery rupee educates a child. 📚');}
+function shareImpact(){alert('📤 "I just pledged '+score+' school kits by answering a quiz on World Population Day!\nP&G Shiksha matches every correct answer.\n\nJoin me → use code SHIKSHA11 🎓"\n\nSharing to WhatsApp...');}
+</script>
+</body>
+</html>

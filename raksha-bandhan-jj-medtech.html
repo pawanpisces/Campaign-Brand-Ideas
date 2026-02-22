@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raksha Bandhan — J&J MedTech</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#fff5f8;font-family:'Inter',sans-serif;color:#1a0008}
+header{background:#c0003a;padding:14px 40px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:18px;font-weight:800;color:#fff;letter-spacing:-0.5px}
+.logo span{color:rgba(255,255,255,0.6);font-size:13px;font-weight:400}
+.hpill{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;font-size:12px;font-weight:700;padding:6px 16px;border-radius:999px}
+.hero{background:linear-gradient(150deg,#6a0020,#c0003a,#6a0020);padding:48px 24px 40px;text-align:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;font-size:180px;opacity:0.05;top:50%;left:50%;transform:translate(-50%,-50%)}
+.hero-tag{color:#ffb0c8;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-family:'Cormorant Garamond';font-size:clamp(30px,5.5vw,58px);color:#fff;line-height:1.1;margin-bottom:12px;font-weight:700}
+.hero h1 em{color:#ffb0c8;font-style:italic}
+.hero p{color:rgba(255,255,255,0.5);font-size:14px;max-width:440px;margin:0 auto;line-height:1.7}
+.flow{max-width:600px;margin:0 auto;padding:24px 20px 80px;display:flex;flex-direction:column;gap:14px}
+.ocard{background:#fff;border-radius:18px;padding:20px 22px;box-shadow:0 4px 18px rgba(0,0,0,0.08)}
+.ocard-title{font-size:15px;font-weight:700;margin-bottom:14px}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt-btn{padding:13px 10px;border-radius:12px;border:1.5px solid #ffd0dc;background:#fff5f8;cursor:pointer;text-align:center;font-family:'Inter';font-size:12px;font-weight:600;color:#1a0008;transition:all 0.18s}
+.opt-btn:hover{border-color:#c0003a}
+.opt-btn.active{background:#c0003a;border-color:#c0003a;color:#fff}
+.opt-ico{font-size:24px;display:block;margin-bottom:4px}
+
+/* Promise cards */
+.promise-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.promise-card{padding:14px 12px;border-radius:14px;border:1.5px solid #ffd0dc;background:#fff5f8;cursor:pointer;text-align:center;transition:all 0.2s;position:relative}
+.promise-card:hover{border-color:#c0003a;transform:translateY(-2px)}
+.promise-card.on{background:#c0003a;border-color:#c0003a}
+.promise-card.on .pc-ico,.promise-card.on .pc-text{color:#fff}
+.promise-card.on .pc-sub{color:rgba(255,176,200,0.9)}
+.promise-card.on::after{content:'✓';position:absolute;top:7px;right:9px;font-size:12px;font-weight:800;color:#ffb0c8}
+.pc-ico{font-size:26px;display:block;margin-bottom:5px}
+.pc-text{font-size:12px;font-weight:700;color:#1a0008}
+.pc-sub{font-size:10px;color:#8a5a6a;margin-top:2px}
+.promise-note{font-size:12px;color:#8a5a6a;margin-top:10px;text-align:center}
+
+/* RAKSHA CARD */
+.raksha-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 36px rgba(0,0,0,0.12)}
+.rc-top{background:linear-gradient(150deg,#6a0020,#c0003a);padding:28px 24px;text-align:center;position:relative;overflow:hidden}
+.rc-bg{position:absolute;font-size:100px;opacity:0.06;right:-10px;bottom:-20px}
+.rc-tag{font-size:10px;font-weight:700;color:#ffb0c8;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;position:relative;z-index:2}
+.rc-title{font-family:'Cormorant Garamond';font-size:26px;font-weight:700;color:#fff;position:relative;z-index:2;line-height:1.2}
+.rc-thread{display:flex;justify-content:center;gap:4px;font-size:22px;margin:10px 0;position:relative;z-index:2;letter-spacing:2px}
+.rc-names{font-size:14px;color:rgba(255,255,255,0.55);position:relative;z-index:2}
+
+/* Promises display */
+.rc-body{padding:18px 22px 0}
+.promises-section{margin-bottom:14px}
+.ps-title{font-size:11px;font-weight:700;color:#c0003a;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.promise-list{display:flex;flex-direction:column;gap:8px}
+.promise-row{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:11px;background:#fff5f8;border:1px solid #ffd0dc}
+.pr-ico{font-size:22px;flex-shrink:0}
+.pr-text{font-size:13px;font-weight:600;flex:1}
+.pr-promise{font-family:'Cormorant Garamond';font-size:13px;font-style:italic;color:#8a5a6a;margin-top:2px}
+
+/* J&J product */
+.product-rec{margin:0 22px 12px;background:linear-gradient(135deg,#fff0f4,#ffd0dc);border:1px solid #ffc0d0;border-radius:14px;overflow:hidden}
+.prod-top{background:linear-gradient(135deg,#c0003a,#8a0028);padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.prod-top-title{font-size:13px;font-weight:700;color:#fff}
+.prod-badge{background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px}
+.prod-body{padding:14px 16px;display:flex;align-items:center;gap:14px}
+.prod-ico{font-size:38px;flex-shrink:0}
+.prod-info{flex:1}
+.prod-name{font-size:14px;font-weight:800}
+.prod-desc{font-size:12px;color:#8a5a6a;margin-top:3px;line-height:1.5}
+.prod-price{font-size:17px;font-weight:800;color:#c0003a;flex-shrink:0}
+
+/* Share card */
+.share-prev{margin:0 22px 12px;background:linear-gradient(150deg,#6a0020,#c0003a);border-radius:14px;padding:16px 18px;position:relative;overflow:hidden}
+.sp-bg{position:absolute;font-size:80px;opacity:0.06;right:-5px;bottom:-10px}
+.sp-tag{font-size:10px;font-weight:700;color:rgba(255,176,200,0.6);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.sp-title{font-family:'Cormorant Garamond';font-size:18px;font-weight:700;color:#ffb0c8;position:relative;z-index:2}
+.sp-text{font-size:13px;color:rgba(255,255,255,0.55);margin-top:6px;line-height:1.55;position:relative;z-index:2;font-style:italic}
+
+.act-row{display:flex;gap:10px;padding:0 22px 20px}
+.act-btn{flex:1;padding:14px;border-radius:12px;border:none;cursor:pointer;font-family:'Inter';font-size:14px;font-weight:700;transition:all 0.18s}
+.act-p{background:#c0003a;color:#fff}
+.act-p:hover{background:#8a0028}
+.act-s{background:#fff5f8;color:#1a0008;border:1.5px solid #ffd0dc}
+.coup{background:linear-gradient(135deg,#6a0020,#c0003a);border:1px solid #ffb0c8;border-radius:18px;padding:26px;text-align:center;display:none}
+.coup.show{display:block;animation:pop 0.45s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes pop{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
+.coup-ico{font-size:38px;margin-bottom:10px}
+.coup-title{font-family:'Cormorant Garamond';font-size:24px;color:#ffb0c8;margin-bottom:6px;font-weight:700}
+.coup-sub{font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:16px;line-height:1.5}
+.coup-code{background:rgba(255,255,255,0.08);border:1.5px dashed #ffb0c8;border-radius:10px;padding:12px;font-family:monospace;font-size:22px;color:#ffb0c8;letter-spacing:5px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px}
+.coup-note{font-size:11px;color:rgba(255,255,255,0.3)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Johnson &amp; Johnson <span>MedTech</span></div>
+  <div class="hpill">🪢 Raksha Bandhan · 28 Aug</div>
+</header>
+<div class="hero">
+  <div class="hero-bg">🪢</div>
+  <div class="hero-tag">Raksha Bandhan · 28 August 2025</div>
+  <h1>The Greatest Raksha<br>is <em>Their Health</em></h1>
+  <p>This Raksha Bandhan, go beyond the thread. Make a real health promise to your sibling — and get a J&J MedTech health kit to back it up.</p>
+</div>
+<div class="flow">
+  <div class="ocard">
+    <div class="ocard-title">You are the —</div>
+    <div class="opt-grid" id="roleGrid"></div>
+  </div>
+  <div class="ocard">
+    <div class="ocard-title">Your sibling's age group</div>
+    <div class="opt-grid" id="ageGrid"></div>
+  </div>
+
+  <!-- Promise picker -->
+  <div class="ocard">
+    <div class="ocard-title">Choose your health promises (pick any)</div>
+    <div class="promise-grid" id="promiseGrid"></div>
+    <div class="promise-note" id="promiseNote">Pick the promises you'll keep this year</div>
+  </div>
+
+  <!-- RAKSHA PROMISE CARD -->
+  <div class="raksha-card">
+    <div class="rc-top">
+      <div class="rc-bg">🪢</div>
+      <div class="rc-tag">🪢 Raksha Bandhan 2025 · Health Promise Card</div>
+      <div class="rc-title" id="rcTitle">A Promise of Protection</div>
+      <div class="rc-thread">🪢 ❤️ 🪢</div>
+      <div class="rc-names" id="rcNames">A sibling's promise of health</div>
+    </div>
+    <div class="rc-body">
+      <div class="promises-section">
+        <div class="ps-title">Your Health Promises</div>
+        <div class="promise-list" id="promiseList">
+          <div style="padding:14px;text-align:center;color:#8a5a6a;font-size:13px">Pick promises above to build your card ↑</div>
+        </div>
+      </div>
+    </div>
+    <div class="product-rec">
+      <div class="prod-top">
+        <div class="prod-top-title">💊 J&J MedTech Recommended</div>
+        <div class="prod-badge" id="prodBadge">Health Kit</div>
+      </div>
+      <div class="prod-body">
+        <div class="prod-ico" id="prodIco">🩺</div>
+        <div class="prod-info">
+          <div class="prod-name" id="prodName">J&J Family Health Monitor</div>
+          <div class="prod-desc" id="prodDesc">Complete home health monitoring for every family.</div>
+        </div>
+        <div class="prod-price" id="prodPrice">₹2,499</div>
+      </div>
+    </div>
+    <div class="share-prev">
+      <div class="sp-bg">🪢</div>
+      <div class="sp-tag">Shareable Raksha Card</div>
+      <div class="sp-title" id="spTitle">"I promise to protect your health this year"</div>
+      <div class="sp-text" id="spText">This Raksha Bandhan, I tied a health promise — not just a thread. J&J MedTech is helping me keep it. 🪢 #RakshaBandhan #HealthPromise</div>
+    </div>
+    <div class="act-row">
+      <button class="act-btn act-p" onclick="shareCard()">🪢 Share Promise Card</button>
+      <button class="act-btn act-s" onclick="shopKit()">💊 Shop J&J MedTech</button>
+    </div>
+  </div>
+
+  <div class="coup" id="coup">
+    <div class="coup-ico">🪢</div>
+    <div class="coup-title">Raksha Bandhan Special!</div>
+    <div class="coup-sub">20% off all J&J MedTech health kits<br>— because real protection starts with health</div>
+    <div class="coup-code" onclick="cc(this,'RAKSHA20')">RAKSHA20</div>
+    <div class="coup-note">Valid 26–30 Aug 2025 · Tap to copy</div>
+  </div>
+</div>
+<script>
+const ROLES=[{id:'brother',ico:'👦',l:'Brother'},{id:'sister',ico:'👧',l:'Sister'},{id:'elder',ico:'🌟',l:'Elder Sibling'},{id:'younger',ico:'💫',l:'Younger Sibling'}];
+const AGES=[{id:'child',ico:'🧒',l:'Under 18'},{id:'young',ico:'⚡',l:'18–30 years'},{id:'adult',ico:'🌿',l:'30–50 years'},{id:'senior',ico:'👑',l:'50+ years'}];
+const PROMISES=[
+  {id:'checkup',ico:'🩺',text:'Annual Health Checkup',sub:'I promise to take you every year',promise:'I will make sure you get a full health checkup every year. No excuses.'},
+  {id:'bp',ico:'💓',text:'Monitor Blood Pressure',sub:'Check together monthly',promise:'We will check our blood pressure together every month and act on what we find.'},
+  {id:'sugar',ico:'🩸',text:'Track Blood Sugar',sub:'Stay ahead of diabetes',promise:'I promise to help monitor your blood sugar so we stay ahead of any risks together.'},
+  {id:'fitness',ico:'🏃',text:'Walk Together Weekly',sub:'30 mins every week',promise:'Every week, we walk 30 minutes together. Rain or shine. No cancelling.'},
+  {id:'mental',ico:'🧠',text:'Check In Monthly',sub:'Mental health matters',promise:'I will call you every month — not to talk about everything, but to truly ask how you are.'},
+  {id:'diet',ico:'🥗',text:'Eat Better Together',sub:'Home-cooked meals',promise:'I promise to cook a healthy meal for you at least once a month and make healthy choices together.'},
+];
+const PRODUCTS={
+  child:{ico:'🧸',name:'J&J Child Health Starter Kit',desc:'Thermometer, band-aids, safe antiseptic — essential care for kids at home.',price:'₹1,299',badge:'Child Safe'},
+  young:{ico:'💪',name:'J&J Fitness Recovery Kit',desc:'Sports wrap, muscle therapy gel, hydration support for active young adults.',price:'₹1,799',badge:'Active Care'},
+  adult:{ico:'🩺',name:'J&J Family Monitor Set',desc:'Blood pressure monitor, glucose test strips, and health log for complete home monitoring.',price:'₹2,999',badge:'Home Health'},
+  senior:{ico:'👑',name:'J&J Senior Care Bundle',desc:'Daily pill organiser, BP monitor, heating pad, mobility support — all in one care kit.',price:'₹3,499',badge:'Senior Care'},
+};
+let selRole=ROLES[0],selAge=AGES[1],pickedPromises=new Set(),interacted=0,couponShown=false;
+function buildGrid(id,arr,onSel,ai=0){const g=document.getElementById(id);arr.forEach((x,i)=>{const b=document.createElement('div');b.className='opt-btn'+(i===ai?' active':'');b.innerHTML=`<span class="opt-ico">${x.ico}</span>${x.l}`;b.onclick=()=>{document.querySelectorAll('#'+id+' .opt-btn').forEach(e=>e.classList.remove('active'));b.classList.add('active');onSel(x);updateCard();track();};g.appendChild(b);});}
+buildGrid('roleGrid',ROLES,x=>selRole=x);
+buildGrid('ageGrid',AGES,x=>selAge=x,1);
+const pg=document.getElementById('promiseGrid');
+PROMISES.forEach(p=>{
+  const el=document.createElement('div');el.className='promise-card';
+  el.innerHTML=`<span class="pc-ico">${p.ico}</span><div class="pc-text">${p.text}</div><div class="pc-sub">${p.sub}</div>`;
+  el.onclick=()=>{
+    if(pickedPromises.has(p.id)){pickedPromises.delete(p.id);el.classList.remove('on');}
+    else{pickedPromises.add(p.id);el.classList.add('on');}
+    const n=pickedPromises.size;
+    document.getElementById('promiseNote').textContent=n===0?'Pick the promises you\'ll keep this year':n+' promise'+(n!==1?'s':'')+' chosen';
+    updateCard();track();
+  };pg.appendChild(el);
+});
+function updateCard(){
+  const picked=PROMISES.filter(p=>pickedPromises.has(p.id));
+  document.getElementById('rcTitle').textContent='A '+(selRole.l==='Brother'?'Brother\'s':selRole.l==='Sister'?'Sister\'s':'Sibling\'s')+' Promise of Protection';
+  document.getElementById('rcNames').textContent='A '+selRole.l.toLowerCase()+'\'s health promise for their '+selAge.l+' sibling';
+  document.getElementById('promiseList').innerHTML=picked.length?picked.map(p=>`<div class="promise-row"><div class="pr-ico">${p.ico}</div><div><div class="pr-text">${p.text}</div><div class="pr-promise">"${p.promise}"</div></div></div>`).join(''):'<div style="padding:14px;text-align:center;color:#8a5a6a;font-size:13px">Pick promises above to build your card ↑</div>';
+  const prod=PRODUCTS[selAge.id];
+  document.getElementById('prodBadge').textContent=prod.badge;
+  document.getElementById('prodIco').textContent=prod.ico;
+  document.getElementById('prodName').textContent=prod.name;
+  document.getElementById('prodDesc').textContent=prod.desc;
+  document.getElementById('prodPrice').textContent=prod.price;
+  const promiseStr=picked.length?picked.map(p=>p.text).join(', '):'protect your health this year';
+  document.getElementById('spTitle').textContent='"I promise to '+promiseStr+'"';
+  document.getElementById('spText').textContent='This Raksha Bandhan, I tied a health promise — not just a thread. J&J MedTech is helping me keep it. 🪢 #RakshaBandhan #HealthPromise';
+}
+function track(){interacted++;if(interacted>=5&&!couponShown){couponShown=true;document.getElementById('coup').classList.add('show');}}
+function cc(el,code){navigator.clipboard.writeText(code).catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+function shareCard(){const picked=PROMISES.filter(p=>pickedPromises.has(p.id));alert('🪢 Sharing your Raksha Promise Card!\n\nPromises: '+(picked.map(p=>p.text).join(', ')||'Protection & Health')+'\n\n#RakshaBandhan #HealthPromise\n\nSharing to WhatsApp...');}
+function shopKit(){const prod=PRODUCTS[selAge.id];alert('💊 Opening J&J MedTech store!\n\n'+prod.name+'\n💰 '+prod.price+'\n🏷️ Apply RAKSHA20 for 20% off!\n\nRaksha Bandhan Mubarak! 🪢');}
+updateCard();
+</script>
+</body>
+</html>
