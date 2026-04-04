@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Mental Health Day — Amaha · Ground Yourself</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a1a08;font-family:'Inter',sans-serif;color:#fff;min-height:100vh}
+header{background:#0f2a0c;border-bottom:1px solid #1a3a18;padding:14px 40px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:20px;font-weight:900;color:#a0e870;letter-spacing:-0.5px}
+.logo span{color:rgba(160,232,112,0.45);font-size:13px;font-weight:400}
+.hpill{background:rgba(160,232,112,0.1);border:1px solid rgba(160,232,112,0.3);color:#a0e870;font-size:12px;font-weight:700;padding:6px 16px;border-radius:999px}
+.hero{background:linear-gradient(160deg,#050e04,#0f2a0c,#050e04);padding:44px 24px 32px;text-align:center}
+.hero-tag{color:#a0e870;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-family:'Cormorant Garamond';font-size:clamp(30px,5.5vw,58px);color:#fff;line-height:1.1;margin-bottom:12px}
+.hero h1 em{color:#a0e870;font-style:italic}
+.hero p{color:rgba(255,255,255,0.45);font-size:14px;max-width:440px;margin:0 auto;line-height:1.7}
+
+.tool-wrap{max-width:540px;margin:0 auto;padding:28px 20px 80px}
+
+.step-dots{display:flex;justify-content:center;gap:10px;margin-bottom:24px}
+.step-dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.15);transition:all 0.4s}
+.step-dot.active{background:#a0e870;transform:scale(1.3)}
+.step-dot.done{background:rgba(160,232,112,0.5)}
+
+.step-card{background:#0f2a0c;border-radius:22px;padding:32px 24px;border:1px solid #1a3a18;text-align:center;display:none;flex-direction:column;align-items:center}
+.step-card.active{display:flex;animation:fadeUp 0.4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.step-num{font-size:11px;font-weight:700;color:#a0e870;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px}
+.step-ico{font-size:60px;display:block;margin-bottom:14px}
+.breath-label{font-family:'Cormorant Garamond';font-size:22px;color:#a0e870;font-style:italic;margin-bottom:8px}
+.step-sub{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.65;max-width:320px;margin:0 auto 20px}
+
+/* Breathing */
+.cycle-dots{display:flex;gap:10px;justify-content:center;margin-bottom:14px}
+.cycle-dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,0.15);transition:all 0.4s}
+.cycle-dot.done{background:#a0e870}
+.breath-ring{width:140px;height:140px;border-radius:50%;border:3px solid rgba(160,232,112,0.2);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.breath-inner{width:88px;height:88px;border-radius:50%;background:rgba(160,232,112,0.12);border:2px solid rgba(160,232,112,0.35);display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;transition:transform 0.3s,background 0.3s}
+.breath-inner.expanding{animation:expandR 3s ease-in-out forwards}
+.breath-inner.holding{transform:scale(1.45)!important;background:rgba(160,232,112,0.28)!important}
+.breath-inner.shrinking{animation:shrinkR 4s ease-in-out forwards}
+@keyframes expandR{from{transform:scale(1)}to{transform:scale(1.45)}}
+@keyframes shrinkR{from{transform:scale(1.45)}to{transform:scale(1)}}
+.bi-text{font-size:11px;font-weight:700;color:#a0e870;line-height:1.3}
+.bi-count{font-size:24px;font-weight:800;color:#fff;margin-top:2px}
+.breath-status{font-size:12px;color:rgba(255,255,255,0.38);margin-bottom:16px;min-height:18px}
+
+/* Sense tiles */
+.sense-group{width:100%;margin-bottom:14px;text-align:left}
+.sg-label{font-size:11px;font-weight:700;color:#a0e870;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.sense-tiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.sense-tile{padding:10px 8px;border-radius:10px;border:1.5px solid #1a3a18;background:rgba(255,255,255,0.03);cursor:pointer;font-size:11px;font-weight:600;color:rgba(255,255,255,0.55);transition:all 0.2s;text-align:center;line-height:1.4}
+.sense-tile:hover{border-color:rgba(160,232,112,0.4);color:#fff}
+.sense-tile.picked{background:rgba(160,232,112,0.15);border-color:#a0e870;color:#fff}
+
+/* Release tiles */
+.release-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-bottom:16px}
+.rel-tile{padding:14px 10px;border-radius:14px;border:1.5px solid #1a3a18;background:rgba(255,255,255,0.03);cursor:pointer;text-align:center;transition:all 0.2s}
+.rel-tile:hover{border-color:rgba(160,232,112,0.4);transform:translateY(-2px)}
+.rel-tile.picked{background:rgba(160,232,112,0.12);border-color:#a0e870}
+.rt-ico{font-size:26px;display:block;margin-bottom:5px}
+.rt-lbl{font-size:12px;font-weight:700;color:rgba(255,255,255,0.75)}
+.rt-sub{font-size:10px;color:rgba(255,255,255,0.32);margin-top:2px}
+.rel-tile.picked .rt-lbl{color:#fff}
+
+/* Intent tiles */
+.intent-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-bottom:16px}
+.int-tile{padding:14px 10px;border-radius:14px;border:1.5px solid #1a3a18;background:rgba(255,255,255,0.03);cursor:pointer;text-align:center;transition:all 0.2s}
+.int-tile:hover{border-color:rgba(160,232,112,0.4);transform:translateY(-2px)}
+.int-tile.picked{background:rgba(160,232,112,0.12);border-color:#a0e870}
+.it-ico{font-size:26px;display:block;margin-bottom:5px}
+.it-lbl{font-size:12px;font-weight:700;color:rgba(255,255,255,0.75);line-height:1.4}
+.int-tile.picked .it-lbl{color:#fff}
+
+/* Wisdom */
+.wisdom-box{background:rgba(160,232,112,0.06);border:1px solid rgba(160,232,112,0.18);border-radius:14px;padding:15px 17px;margin:0 0 16px;text-align:left;width:100%}
+.wb-tag{font-size:10px;font-weight:700;color:#a0e870;letter-spacing:2px;text-transform:uppercase;margin-bottom:7px}
+.wb-quote{font-family:'Cormorant Garamond';font-size:15px;color:#fff;font-style:italic;line-height:1.65;margin-bottom:5px}
+.wb-attr{font-size:11px;color:rgba(255,255,255,0.32);font-weight:600}
+
+.nav-row{display:flex;gap:10px;width:100%;margin-top:4px}
+.nav-btn{flex:1;padding:13px;border-radius:13px;border:none;cursor:pointer;font-family:'Inter';font-size:14px;font-weight:700;transition:all 0.18s}
+.nav-next{background:#a0e870;color:#0a1a08}
+.nav-next:hover{background:#80c850}
+.nav-next:disabled{opacity:0.3;cursor:not-allowed}
+.nav-back{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.5);border:1px solid #1a3a18}
+
+/* Completion */
+.completion{display:none;text-align:center}
+.completion.show{display:block;animation:fadeUp 0.5s ease}
+.comp-card{background:#0f2a0c;border-radius:22px;padding:32px 22px;border:1px solid #1a3a18;margin-bottom:14px}
+.comp-ico{font-size:56px;margin-bottom:12px;display:block}
+.comp-title{font-family:'Cormorant Garamond';font-size:28px;color:#a0e870;margin-bottom:8px;font-weight:700}
+.comp-sub{font-size:14px;color:rgba(255,255,255,0.45);line-height:1.65;margin-bottom:20px;max-width:380px;margin-left:auto;margin-right:auto}
+.comp-summary{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;text-align:left}
+.cs-item{display:flex;gap:12px;padding:12px 14px;background:rgba(160,232,112,0.06);border:1px solid rgba(160,232,112,0.14);border-radius:12px}
+.cs-ico{font-size:20px;flex-shrink:0;margin-top:2px}
+.cs-label{font-size:10px;font-weight:700;color:#a0e870;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px}
+.cs-val{font-size:13px;color:rgba(255,255,255,0.72)}
+.comp-wisdoms{display:flex;flex-direction:column;gap:10px;margin-bottom:20px;text-align:left}
+.comp-act{display:flex;gap:10px}
+.comp-btn{flex:1;padding:14px;border-radius:13px;border:none;cursor:pointer;font-family:'Inter';font-size:13px;font-weight:700}
+.cb-p{background:#a0e870;color:#0a1a08}
+.cb-s{background:rgba(255,255,255,0.07);color:#fff;border:1px solid #1a3a18}
+.coup-wrap{display:none;margin-bottom:80px}
+.coup-wrap.show{display:block;animation:pop 0.45s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes pop{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
+.coup-inner{background:linear-gradient(135deg,#050e04,#0f2a0c);border:1px solid #a0e870;border-radius:18px;padding:26px;text-align:center}
+.coup-ico{font-size:38px;margin-bottom:10px}
+.coup-title{font-family:'Cormorant Garamond';font-size:24px;color:#a0e870;margin-bottom:6px;font-weight:700}
+.coup-sub{font-size:13px;color:rgba(255,255,255,0.42);margin-bottom:16px;line-height:1.5}
+.coup-code{background:rgba(255,255,255,0.06);border:1.5px dashed #a0e870;border-radius:10px;padding:12px;font-family:monospace;font-size:22px;color:#a0e870;letter-spacing:5px;font-weight:800;cursor:pointer;user-select:all;margin-bottom:8px}
+.coup-note{font-size:11px;color:rgba(255,255,255,0.25)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">amaha <span>Mental Health &amp; Emotional Wellness</span></div>
+  <div class="hpill">🌿 World Mental Health Day · 10 Oct</div>
+</header>
+<div class="hero">
+  <div class="hero-tag">World Mental Health Day · 10 October 2025</div>
+  <h1>Ground Yourself.<br><em>Like the Earth Does.</em></h1>
+  <p>Amaha believes healing is not a destination — it is a daily practice. Take 4 minutes today. Breathe, ground yourself, release what is heavy, and plant one small intention. Your mental health matters every day — not just today.</p>
+</div>
+
+<div class="tool-wrap">
+  <div class="step-dots">
+    <div class="step-dot active" id="dot0"></div>
+    <div class="step-dot" id="dot1"></div>
+    <div class="step-dot" id="dot2"></div>
+    <div class="step-dot" id="dot3"></div>
+  </div>
+
+  <!-- STEP 1: BREATHE -->
+  <div class="step-card active" id="step0">
+    <div class="step-num">Step 1 of 4 · Breathe</div>
+    <span class="step-ico">🌾</span>
+    <div class="breath-label">Begin with your breath</div>
+    <div class="step-sub">The simplest act of self-care is breathing with full attention. Tap the circle and let it guide you through 2 gentle breathing cycles.</div>
+    <div class="cycle-dots">
+      <div class="cycle-dot" id="cd0"></div>
+      <div class="cycle-dot" id="cd1"></div>
+    </div>
+    <div class="breath-ring">
+      <div class="breath-inner" id="breathInner" onclick="startBreath()">
+        <div class="bi-text" id="biText">Tap to<br>begin</div>
+        <div class="bi-count" id="biCount"></div>
+      </div>
+    </div>
+    <div class="breath-status" id="breathStatus">Tap the circle to begin breathing</div>
+    <div class="wisdom-box">
+      <div class="wb-tag">🌿 Amaha Insight</div>
+      <div class="wb-quote">"Breath is the only thing the mind and body share. When you breathe with intention, you are already healing."</div>
+      <div class="wb-attr">— Amaha Mental Health, World Mental Health Day</div>
+    </div>
+    <div class="nav-row" style="justify-content:flex-end">
+      <button class="nav-btn nav-next" id="step0next" onclick="goStep(1)" disabled style="flex:none;padding:13px 28px">I've breathed ✓ &nbsp;Continue →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: GROUND — tap tiles, no text input -->
+  <div class="step-card" id="step1">
+    <div class="step-num">Step 2 of 4 · Ground</div>
+    <span class="step-ico">🌱</span>
+    <div class="breath-label">Anchor yourself to right now</div>
+    <div class="step-sub">Anxiety lives in the future. Depression lives in the past. This moment is safe. Tap one answer for each sense — pull yourself back to the present.</div>
+    <div class="sense-group">
+      <div class="sg-label">👁️ Something you can SEE</div>
+      <div class="sense-tiles" id="seeTiles"></div>
+    </div>
+    <div class="sense-group">
+      <div class="sg-label">👂 Something you can HEAR</div>
+      <div class="sense-tiles" id="hearTiles"></div>
+    </div>
+    <div class="sense-group">
+      <div class="sg-label">🤚 Something you can FEEL</div>
+      <div class="sense-tiles" id="feelTiles"></div>
+    </div>
+    <div class="wisdom-box">
+      <div class="wb-tag">🌿 Amaha Insight</div>
+      <div class="wb-quote">"The mind cannot be in crisis and fully present at the same time. Grounding through your senses is one of the fastest ways to interrupt anxiety."</div>
+      <div class="wb-attr">— Amaha therapist insight</div>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn nav-back" onclick="goStep(0)">← Back</button>
+      <button class="nav-btn nav-next" id="step1next" onclick="goStep(2)" disabled>I'm grounded → Continue</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: RELEASE — tap to pick -->
+  <div class="step-card" id="step2">
+    <div class="step-num">Step 3 of 4 · Release</div>
+    <span class="step-ico">🍂</span>
+    <div class="breath-label">What are you carrying?</div>
+    <div class="step-sub">You cannot heal what you do not name. Tap the one thing that has been weighing on you today — acknowledging it is the first step to releasing it.</div>
+    <div class="release-tiles" id="releaseTiles"></div>
+    <div class="wisdom-box">
+      <div class="wb-tag">🌿 Amaha Insight</div>
+      <div class="wb-quote">"Naming your burden does not make it heavier — it makes it smaller. What you can see clearly, you can begin to set down."</div>
+      <div class="wb-attr">— Amaha therapist insight</div>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn nav-back" onclick="goStep(1)">← Back</button>
+      <button class="nav-btn nav-next" id="step2next" onclick="doRelease()" disabled>Release it → Continue</button>
+    </div>
+  </div>
+
+  <!-- STEP 4: PLANT — tap to pick intention -->
+  <div class="step-card" id="step3">
+    <div class="step-num">Step 4 of 4 · Plant</div>
+    <span class="step-ico">🌻</span>
+    <div class="breath-label">Plant one intention for today</div>
+    <div class="step-sub">Healing happens in small, repeated acts. Tap one intention to carry into your day — not a goal, not a promise. Just a direction.</div>
+    <div class="intent-tiles" id="intentTiles"></div>
+    <div class="wisdom-box">
+      <div class="wb-tag">🌿 Amaha Insight</div>
+      <div class="wb-quote">"You do not need to fix everything today. One small, kind act toward yourself — repeated every day — is how real healing is built."</div>
+      <div class="wb-attr">— Amaha Mental Health</div>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn nav-back" onclick="goStep(2)">← Back</button>
+      <button class="nav-btn nav-next" id="step3next" onclick="complete()" disabled>Complete my grounding ✓</button>
+    </div>
+  </div>
+
+  <!-- COMPLETION -->
+  <div class="completion" id="completion">
+    <div class="comp-card">
+      <span class="comp-ico">🌻</span>
+      <div class="comp-title">You have grounded yourself.</div>
+      <div class="comp-sub">In 4 steps, you breathed with intention, named your present moment, released what was heavy, and planted one small act of care. That is what mental health looks like — not grand gestures, but this, repeated daily.</div>
+      <div class="comp-summary" id="compSummary"></div>
+      <div class="comp-wisdoms">
+        <div class="wisdom-box"><div class="wb-tag">🌿 On Breathing</div><div class="wb-quote">"Breath is the only thing the mind and body share. When you breathe with intention, you are already healing."</div><div class="wb-attr">— Amaha Mental Health</div></div>
+        <div class="wisdom-box"><div class="wb-tag">🌱 On Grounding</div><div class="wb-quote">"The mind cannot be in crisis and fully present at the same time. Grounding through your senses is one of the fastest ways to interrupt anxiety."</div><div class="wb-attr">— Amaha therapist insight</div></div>
+        <div class="wisdom-box"><div class="wb-tag">🍂 On Releasing</div><div class="wb-quote">"Naming your burden does not make it heavier — it makes it smaller. What you can see clearly, you can begin to set down."</div><div class="wb-attr">— Amaha therapist insight</div></div>
+        <div class="wisdom-box"><div class="wb-tag">🌻 On Intention</div><div class="wb-quote">"You do not need to fix everything today. One small, kind act toward yourself — repeated every day — is how real healing is built."</div><div class="wb-attr">— Amaha Mental Health</div></div>
+      </div>
+      <div class="comp-act">
+        <button class="comp-btn cb-p" onclick="shareGrounding()">🌿 Share My Grounding</button>
+        <button class="comp-btn cb-s" onclick="learnAmaha()">💚 Explore Amaha</button>
+      </div>
+    </div>
+    <div class="coup-wrap" id="coup">
+      <div class="coup-inner">
+        <div class="coup-ico">💚</div>
+        <div class="coup-title">You showed up for yourself.</div>
+        <div class="coup-sub">Amaha connects you to licensed therapists, psychiatrists, and mental health coaches — online, in your language, at your pace.<br>Share this grounding tool and help someone else breathe today.</div>
+        <div class="coup-code" onclick="cc(this,'GROUND10')">GROUND10</div>
+        <div class="coup-note">World Mental Health Day 2025 · Share this code · Tap to copy</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Data ──
+const SEE_OPTS=['A plant','The sky','Something blue','A light','Someone nearby','My hands'];
+const HEAR_OPTS=['Ambient sound','Music or TV','Wind or rain','My breath','Traffic','Silence'];
+const FEEL_OPTS=['Chair beneath me','Feet on floor','Warmth on skin','My clothing','A breeze','My heartbeat'];
+
+const RELEASE_ITEMS=[
+  {ico:'😰',lbl:'Work pressure',sub:'Deadlines & demands'},
+  {ico:'💔',lbl:'A relationship',sub:'Tension or distance'},
+  {ico:'💸',lbl:'Money worries',sub:'Financial stress'},
+  {ico:'🏥',lbl:'Health anxiety',sub:'Body or someone I love'},
+  {ico:'🌀',lbl:'Overthinking',sub:"Thoughts that won't stop"},
+  {ico:'😔',lbl:'Self-doubt',sub:'Not feeling enough'},
+];
+
+const INTENT_ITEMS=[
+  {ico:'🤍',lbl:'Be kinder to myself'},
+  {ico:'😴',lbl:'Rest without guilt'},
+  {ico:'📵',lbl:'Disconnect from phone'},
+  {ico:'🚶',lbl:'Take a walk outside'},
+  {ico:'💬',lbl:'Appreciate someone'},
+  {ico:'🎯',lbl:'Do one avoided thing'},
+];
+
+// ── State ──
+let seeChoice=null,hearChoice=null,feelChoice=null,releaseChoice=null,intentChoice=null;
+let breathRunning=false,breathDone=false,cyclesDone=0,breathTimer=null,currentStep=0;
+
+// ── Build tiles ──
+function buildSense(id,opts,key){
+  const g=document.getElementById(id);
+  opts.forEach(opt=>{
+    const el=document.createElement('div');el.className='sense-tile';el.textContent=opt;
+    el.onclick=()=>{
+      document.querySelectorAll('#'+id+' .sense-tile').forEach(t=>t.classList.remove('picked'));
+      el.classList.add('picked');
+      if(key==='see')seeChoice=opt;else if(key==='hear')hearChoice=opt;else feelChoice=opt;
+      if(seeChoice&&hearChoice&&feelChoice)document.getElementById('step1next').disabled=false;
+    };g.appendChild(el);
+  });
+}
+buildSense('seeTiles',SEE_OPTS,'see');
+buildSense('hearTiles',HEAR_OPTS,'hear');
+buildSense('feelTiles',FEEL_OPTS,'feel');
+
+const rg=document.getElementById('releaseTiles');
+RELEASE_ITEMS.forEach(item=>{
+  const el=document.createElement('div');el.className='rel-tile';
+  el.innerHTML=`<span class="rt-ico">${item.ico}</span><div class="rt-lbl">${item.lbl}</div><div class="rt-sub">${item.sub}</div>`;
+  el.onclick=()=>{document.querySelectorAll('.rel-tile').forEach(t=>t.classList.remove('picked'));el.classList.add('picked');releaseChoice=item;document.getElementById('step2next').disabled=false;};
+  rg.appendChild(el);
+});
+
+const ig=document.getElementById('intentTiles');
+INTENT_ITEMS.forEach(item=>{
+  const el=document.createElement('div');el.className='int-tile';
+  el.innerHTML=`<span class="it-ico">${item.ico}</span><div class="it-lbl">${item.lbl}</div>`;
+  el.onclick=()=>{document.querySelectorAll('.int-tile').forEach(t=>t.classList.remove('picked'));el.classList.add('picked');intentChoice=item;document.getElementById('step3next').disabled=false;};
+  ig.appendChild(el);
+});
+
+// ── Breathing — 2 cycles, shorter durations ──
+const PHASES=[
+  {label:'Breathe in',dur:3,cls:'expanding'},
+  {label:'Hold',dur:2,cls:'holding'},
+  {label:'Breathe out',dur:4,cls:'shrinking'},
+  {label:'Rest',dur:1,cls:''},
+];
+let phaseIdx=0;
+
+function startBreath(){
+  if(breathRunning||breathDone)return;
+  breathRunning=true;
+  document.getElementById('breathInner').onclick=null;
+  cyclesDone=0;phaseIdx=0;runPhase();
+}
+
+function runPhase(){
+  if(cyclesDone>=2){finishBreath();return;}
+  const p=PHASES[phaseIdx];
+  const inner=document.getElementById('breathInner');
+  inner.className='breath-inner'+(p.cls?' '+p.cls:'');
+  document.getElementById('biText').textContent=p.label;
+  document.getElementById('biCount').textContent=p.dur;
+  document.getElementById('breathStatus').textContent=
+    phaseIdx===0?'Inhale slowly through your nose...':
+    phaseIdx===1?'Hold... feel the earth beneath you...':
+    phaseIdx===2?'Exhale slowly through your mouth...':'Rest gently...';
+  let sec=p.dur;
+  clearInterval(breathTimer);
+  breathTimer=setInterval(()=>{
+    sec--;
+    document.getElementById('biCount').textContent=sec>0?sec:'';
+    if(sec<=0){
+      clearInterval(breathTimer);
+      phaseIdx++;
+      if(phaseIdx>=PHASES.length){phaseIdx=0;cyclesDone++;document.getElementById('cd'+(cyclesDone-1)).classList.add('done');}
+      runPhase();
+    }
+  },1000);
+}
+
+function finishBreath(){
+  breathDone=true;breathRunning=false;
+  document.getElementById('breathInner').className='breath-inner';
+  document.getElementById('biText').textContent='Done ✓';
+  document.getElementById('biCount').textContent='';
+  document.getElementById('breathStatus').textContent='Your body is calmer already.';
+  document.getElementById('step0next').disabled=false;
+}
+
+function doRelease(){
+  const picked=document.querySelector('.rel-tile.picked');
+  if(picked){picked.style.opacity='0.3';setTimeout(()=>{picked.style.opacity='1';goStep(3);},400);}
+  else goStep(3);
+}
+
+function goStep(n){
+  document.getElementById('step'+currentStep).classList.remove('active');
+  document.getElementById('dot'+currentStep).classList.remove('active');
+  document.getElementById('dot'+currentStep).classList.add('done');
+  currentStep=n;
+  document.getElementById('step'+n).classList.add('active');
+  document.getElementById('dot'+n).classList.add('active');
+  document.getElementById('dot'+n).classList.remove('done');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function complete(){
+  document.getElementById('step3').classList.remove('active');
+  document.getElementById('dot3').classList.add('done');
+  document.getElementById('completion').classList.add('show');
+  const summary=[
+    {ico:'🌿',label:'You sensed'    ,val:[seeChoice,hearChoice,feelChoice].filter(Boolean).join(' · ')||'—'},
+    {ico:'🍂',label:'You released'  ,val:releaseChoice?releaseChoice.lbl:'—'},
+    {ico:'🌻',label:'Your intention',val:intentChoice?intentChoice.lbl:'—'},
+  ];
+  document.getElementById('compSummary').innerHTML=summary.map(s=>
+    `<div class="cs-item"><div class="cs-ico">${s.ico}</div><div><div class="cs-label">${s.label}</div><div class="cs-val">${s.val}</div></div></div>`
+  ).join('');
+  setTimeout(()=>document.getElementById('coup').classList.add('show'),800);
+}
+
+function cc(el,code){navigator.clipboard.writeText(code).catch(()=>{});const o=el.textContent;el.textContent='✓ Copied!';setTimeout(()=>el.textContent=o,2000);}
+function shareGrounding(){
+  alert('🌿 "I grounded myself this World Mental Health Day.\n\nReleased: '+(releaseChoice?releaseChoice.lbl:'—')+'\nIntention: '+(intentChoice?intentChoice.lbl:'—')+'\n\nTake 4 minutes to breathe, ground, release, and plant an intention.\n\n#MentalHealthDay #Amaha #GroundYourself #WorldMentalHealthDay"');
+}
+function learnAmaha(){
+  window.open('https://www.linkedin.com/company/amaha/','_blank');
+}
+</script>
+</body>
+</html>
